@@ -94,7 +94,7 @@ Structured instructions reduce guessing and often reduce retries, rework, and ba
 
 03 identity
 
-### Behavioral DNA
+### Genes and rules
 
 Define how AI works, not just what it does. Traits, anti-patterns, and genes that persist across sessions and models.
 
@@ -891,7 +891,7 @@ iLang evolves as three layered generations. Each generation adds a layer without
 # Batch read all markdown files, merge, summarize
 [LIST:@LOCAL|mch=*.md]=>[Π:READ]=>[Σ]=>[SHRT|len=5,sty=bullets]=>[Ω]
 
-# Define behavioral DNA for an AI agent
+# Define a gene for an AI agent
 ::GENE{analyst|conf:confirmed|scope:global}
   T:data_driven|evidence_first
   T:answer_format=table|when:comparison

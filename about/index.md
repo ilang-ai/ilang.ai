@@ -21,7 +21,7 @@ iLang is built to the same standard. It is the ingredient inside the AI products
 
 ### iLang Protocol
 
-The AI-native communication protocol. v5.0 with a trainable judgment layer on top of v4.0 execution semantics and behavioral DNA. The semantic and judgment layer alongside MCP and A2A.
+The AI-native communication protocol. v5.0 with a trainable judgment layer and DNA as executable algorithms, on top of v4.0 execution semantics. The semantic and judgment layer alongside MCP and A2A.
 
 ### AI See
 
@@ -33,7 +33,7 @@ Give any AI model vision. Paste i.ilang.ai/{url} into any AI conversation and th
 
 ### Imprint
 
-AI personality persistence. One portable file across every agent. 312 tokens. Your behavioral DNA.
+AI personality persistence. One portable file across every agent. 312 tokens.
 
 ### AI Text Intelligence
 
