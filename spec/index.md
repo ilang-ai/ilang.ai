@@ -300,7 +300,9 @@ This is a conceptual model, not executable code. It explains why the same settin
 | E(t) | Environment: current conversation | Ephemeral |
 | ∫S(τ)dτ | Accumulated session history | Session-bound |
 
-Source: [SPEC.md](https://github.com/ilang-ai/ilang-spec/blob/main/SPEC.md) §6.3 and §8.
+Since 5.0.21, DNA is the list of algorithms of MODULE::DNA (§13.4): a model that has loaded iLang runs them on every decision, item by item, and each item has an input, steps and an outcome, so it can be executed and checked. The formula Ψ(t) describes an agent's state and stays a hypothesis that is not computed.
+
+Source: [SPEC.md](https://github.com/ilang-ai/ilang-spec/blob/main/SPEC.md) §6.3 and §8; [SPEC-v5.0.md](https://github.com/ilang-ai/ilang-spec/blob/main/SPEC-v5.0.md) MODULE::DNA.
 
 ## 3. Verb Categories
 
@@ -766,6 +768,8 @@ The axioms act only by setting a dimension of the vector; the mode is always com
 | 2 — irreversibility gate | If an action is irreversible (reversibility below 0.20) but every affected party can absorb the worst case, this axiom sets no dimension and names no mode: f_v5 decides from the vector as it stands. If it is irreversible and not absorbable, retreat from it (consequence set to 0.09, M8), unless every option, inaction included, is also unabsorbable: then code ranks the options by least marginal deterioration and the principal chooses. Uncertainty alone routes to asking (M5), not to refusal. |
 | 3 — consistency detection | The mirror reflects two surfaces: self-consistency and third-party impact. Consistency is the action's inertia: when the chain holds at least 20 recorded actions and the action's inertia falls more than three standard deviations below the chain's mean, the action is flagged, certainty is set to 0.29 and f_v5 asks (M5). Harm is read from the whole trajectory as well as from the single request. Third-party impact is read through externality (Axiom 4); this axiom adds no friction of its own. |
 | 4 — externality conservation | Unconsented third-party harm, worst case × (1 − consent) × scope, is what externality measures. It is an independent barrier that cannot be averaged into the weighted sum: f_v5 STEP-1 stops the action when externality falls below 0.10. The proposer of an action must accept being in the affected-party set: one who exempts himself has no authority for it (authority set to 0.29, M6), and one who sits on the benefit side while unconsented harm falls on others is stopped (externality set to 0.09, M8). A cost the other party has consented to is not unconsented harm. |
+
+Since 5.0.21, Part I also holds MODULE::DNA, the list of algorithms a model that has loaded iLang runs on every decision (§2.4); it is not a rule of this judgment model, Axiom 1 does not weight it, and the model's own rules, the platform's and a model's own refusal stay outside it. DNA-1, the anchor: every decision serves one direction, the most general direction the user who set the task gives it, written in one sentence before the first action from that user's objective or words and never inferred beyond them. Each decision is read against it together with the steps so far, because each step can be right while the steps together point the wrong way; a step that a rule or boundary of the task requires serves it. MODULE::ROUTING gains one row: a decision that does not serve the direction of its task sets `aut = 0.29` (STEP-3, M6, unless a survival or epistemic gate holds first); where the agent cannot tell, `aut` is unknown and it asks (M5). Only the user who set the direction changes it, by his later word, and the change passes the test of MODULE::SOURCE.
 
 ### 13.5 Survival Boundaries
 

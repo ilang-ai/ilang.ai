@@ -2,7 +2,7 @@
 
 Two real runs of the Source Book, recorded on 2026-10-30 and replayed here exactly as the engine streamed them: every tool call, every pause while the model thinks, every word of its reply. A pasted tutorial and one Xiaohongshu link each become BOOK.md, an English iLang engineering book any agent can carry out. Nothing runs on this page: no model, no key, no input of yours.
 
-Page: https://ilang.ai/demo/ . Recorded 2026-10-30 with Source Book 2.8 on deepseek-flash; the current Source Book is 2.9 (https://ilang.ai/source-book/), which adds only the feedback entry.
+Page: https://ilang.ai/demo/ . Recorded 2026-10-30 with Source Book 2.8 on deepseek-flash; the current Source Book is 2.10 (https://ilang.ai/source-book/), which adds the feedback entry and one self-check: the steps, together and one by one, serve the goal.
 
 ## Run 1: A pasted tutorial
 
@@ -223,7 +223,7 @@ BOOK.md:
 
 ## Run it yourself
 
-Paste Source Book 2.9 (https://ilang.ai/source-book/) into an agent app that has a shell, files and the web, give the agent a tutorial as text or one link, and it writes BOOK.md the same way. Or connect the iLang MCP (https://mcp.ilang.ai/mcp) and ask for the source_book prompt: the book comes filled in, and ilang_book_check runs the same validator. These runs used Source Book 2.8; 2.9, the current version, adds only the feedback entry.
+Paste Source Book 2.10 (https://ilang.ai/source-book/) into an agent app that has a shell, files and the web, give the agent a tutorial as text or one link, and it writes BOOK.md the same way. Or connect the iLang MCP (https://mcp.ilang.ai/mcp) and ask for the source_book prompt: the book comes filled in, and ilang_book_check runs the same validator. These runs used Source Book 2.8; 2.10, the current version, adds the feedback entry and one self-check: the steps, together and one by one, serve the goal.
 
 ## Feedback
 

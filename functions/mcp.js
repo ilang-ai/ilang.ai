@@ -4,7 +4,7 @@
 // (ilang-spec/runtime), checked against the manifest's sha256 before it is served, so this
 // server holds no copy of the rules. Plus dictionary and FAQ lookup, the canon grammar
 // validator (the browser port that matches the Python reference byte for byte), and the two
-// published documents, SOUL 2.0 and Source Book 2.9, served as the files this site holds.
+// published documents, SOUL 2.1 and Source Book 2.10, served as the files this site holds.
 import { loadData, lookup, faq } from './_lib.js';
 import ILV from '../playground/ilang-validator.js';
 import HINTS from './_modifier-hints.js';
@@ -23,8 +23,8 @@ const INSTRUCTIONS = 'This server gives you the official iLang. Load it once per
   'The core runtime leaves some sections out and marks each one; when you need one, call ilang_full with its ' +
   'heading instead of guessing. Look up terms with ilang_lookup and check iLang you write with ilang_validate. '
   + 'To turn a tutorial into an executable engineering book, use the source_book prompt and check the book with ilang_book_check. ' +
-  'Two published iLang documents are here as files: ilang_soul returns SOUL 2.0, a judgment layer for an AI\'s default persona; ' +
-  'ilang_source_book returns Source Book 2.9, the engineering book every iLang engineering book is anchored to. form=iml gives the IML 0.6 form.';
+  'Two published iLang documents are here as files: ilang_soul returns SOUL 2.1, a judgment layer for an AI\'s default persona; ' +
+  'ilang_source_book returns Source Book 2.10, the engineering book every iLang engineering book is anchored to. form=iml gives the IML 0.6 form.';
 const BIG = { 'anthropic/maxResultSizeChars': 250000 };
 const LITE_META = { 'anthropic/maxResultSizeChars': 50000 };
 const LITE_PREAMBLE = 'You have loaded iLang runtime lite: the syntax and vocabulary of iLang, taken word for word from the official full runtime ' +
@@ -44,7 +44,7 @@ const LITE = [
 // None of them writes, sends or deletes anything, so a repeated call changes nothing.
 const TOOLS = [
   { name: 'ilang_runtime', title: 'Load iLang',
-    description: 'iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 27,800 tokens), ' +
+    description: 'iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 28,600 tokens), ' +
       'verified against the canon\'s sha256. Load it once per conversation, then use iLang internally. ' +
       'media=true adds the image, video and audio extension (about 18,100 tokens more).',
     inputSchema: { type: 'object', properties: { media: { type: 'boolean', description: 'Add the media extension' } } },
@@ -52,7 +52,7 @@ const TOOLS = [
   { name: 'ilang_runtime_lite', title: 'Load iLang (syntax and vocabulary)',
     description: 'Return iLang runtime lite: the two syntaxes, the verb table (88 verbs with their 13 Greek aliases), the 29 modifiers, the error codes, ' +
       'the declaration body forms, the registry of 33 declarations and the entity registry (25 entities), taken word for word from the canon\'s full runtime ' +
-      'and checked against its sha256. About 18,000 characters, where ilang_runtime returns about 103,000. Enough to write iLang and check it with ilang_validate; ' +
+      'and checked against its sha256. About 19,000 characters, where ilang_runtime returns about 106,000. Enough to write iLang and check it with ilang_validate; ' +
       'it leaves out the execution and judgment layers, so load ilang_runtime when a task needs them.',
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: LITE_META },
@@ -75,16 +75,16 @@ const TOOLS = [
     description: '[GET:@FAQ|whr=q=question]=>[Ω] Return the published ilang.ai FAQ entries closest to a question about the protocol (what it is, MCP/A2A comparison, prompt compression, versions, judgment layer, SOUL, the Source Book). Includes source_url.',
     inputSchema: { type: 'object', properties: { q: { type: 'string' } }, required: ['q'] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
-  { name: 'ilang_soul', title: 'SOUL 2.0',
-    description: '[GET:@SOUL|whr=form]=>[Ω] Return SOUL 2.0, the published iLang document that sets how an AI behaves by default: a judgment layer for its default persona. ' +
+  { name: 'ilang_soul', title: 'SOUL 2.1',
+    description: '[GET:@SOUL|whr=form]=>[Ω] Return SOUL 2.1, the published iLang document that sets how an AI behaves by default: a judgment layer for its default persona. ' +
       'The text comes back as the file on ilang.ai/soul/ (about 2,000 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. ' +
       'Paste the text where the AI reads its instructions. form=iml returns the IML 0.6 form instead.',
     inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
-  { name: 'ilang_source_book', title: 'Source Book 2.9',
-    description: '[GET:@SOURCE_BOOK|whr=form]=>[Ω] Return Source Book 2.9, the engineering book every iLang engineering book is anchored to: pasted into an agent app that has a shell, files and the web, ' +
+  { name: 'ilang_source_book', title: 'Source Book 2.10',
+    description: '[GET:@SOURCE_BOOK|whr=form]=>[Ω] Return Source Book 2.10, the engineering book every iLang engineering book is anchored to: pasted into an agent app that has a shell, files and the web, ' +
       'and given a tutorial, the agent confirms the tutorial\'s numbers against official sources and writes BOOK.md, an English iLang book any agent can carry out. ' +
-      'The text comes back as the file on ilang.ai/source-book/ (about 7,600 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. form=iml returns the IML 0.6 form instead.',
+      'The text comes back as the file on ilang.ai/source-book/ (about 8,300 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. form=iml returns the IML 0.6 form instead.',
     inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_book_check', title: 'Check an engineering book',
@@ -98,20 +98,20 @@ const PROMPTS = [
     description: 'Put the official iLang runtime in this conversation, verified against the canon. Nothing to paste.',
     arguments: [{ name: 'media', description: 'yes to add the image, video and audio extension', required: false }] },
   { name: 'source_book', title: 'Write an engineering book from a tutorial',
-    description: 'Run Source Book 2.9 in this conversation: the published book comes in with your tutorial filled in; the model fetches, confirms the numbers, writes BOOK.md and checks it with ilang_book_check. The work runs on this conversation\'s own model and tools.',
+    description: 'Run Source Book 2.10 in this conversation: the published book comes in with your tutorial filled in; the model fetches, confirms the numbers, writes BOOK.md and checks it with ilang_book_check. The work runs on this conversation\'s own model and tools.',
     arguments: [{ name: 'tutorial', description: 'The tutorial or methodology: pasted text or one link', required: false },
                 { name: 'lang', description: 'The language of the one-sentence reply to the user (default: the language of the tutorial)', required: false }] },
 ];
 const RESOURCES = [
   { uri: 'ilang://runtime/core', name: 'ilang-runtime-core', title: 'iLang runtime (core)', mimeType: 'text/markdown',
-    description: 'The working text of the specification a model loads, about 27,800 tokens' },
+    description: 'The working text of the specification a model loads, about 28,600 tokens' },
   { uri: 'ilang://runtime/full', name: 'ilang-runtime-full', title: 'iLang runtime (full)', mimeType: 'text/markdown',
-    description: 'The same three documents complete, about 53,200 tokens' },
+    description: 'The same three documents complete, about 55,000 tokens' },
   { uri: 'ilang://runtime/media', name: 'ilang-runtime-media', title: 'iLang media extension', mimeType: 'text/markdown',
     description: 'Image, video and audio vocabulary, about 18,100 tokens' },
-  { uri: 'ilang://products/soul', name: 'ilang-soul', title: 'SOUL 2.0', mimeType: 'text/markdown',
+  { uri: 'ilang://products/soul', name: 'ilang-soul', title: 'SOUL 2.1', mimeType: 'text/markdown',
     description: 'A judgment layer for an AI\'s default persona, the published iLang document; ilang://products/soul/iml is the IML 0.6 form' },
-  { uri: 'ilang://products/source-book', name: 'ilang-source-book', title: 'Source Book 2.9', mimeType: 'text/markdown',
+  { uri: 'ilang://products/source-book', name: 'ilang-source-book', title: 'Source Book 2.10', mimeType: 'text/markdown',
     description: 'The engineering book every iLang engineering book is anchored to; ilang://products/source-book/iml is the IML 0.6 form' },
 ];
 
@@ -243,10 +243,10 @@ const yes = (v) => v === true || /^(1|true|yes|y|media)$/i.test(String(v || '').
 
 // ------------------------------------------------------------------ the two published documents, from this site's own files
 const PRODUCTS = {
-  ilang_soul: { product: 'SOUL', version: '2.0', date: '2026-10-29', license: 'MIT', doi: '10.5281/zenodo.23778215', page: '/soul/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
+  ilang_soul: { product: 'SOUL', version: '2.1', date: '2026-11-28', license: 'MIT', doi: '10.5281/zenodo.24641900', page: '/soul/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
     canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/soul', files: { ilang: '/soul/SOUL.ilang.md', iml: '/soul/SOUL.iml' } },
-  ilang_source_book: { product: 'Source Book', version: '2.9', date: '2026-10-30', license: 'MIT', doi: '10.5281/zenodo.23824138', page: '/source-book/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
-    canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book', files: { ilang: '/source-book/METHOD-TO-BOOK-MOTHER-v2.9-2026-10-30.ilang.md', iml: '/source-book/METHOD-TO-BOOK-MOTHER-v2.9-2026-10-30.iml' } },
+  ilang_source_book: { product: 'Source Book', version: '2.10', date: '2026-11-28', license: 'MIT', doi: '10.5281/zenodo.24641900', page: '/source-book/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
+    canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book', files: { ilang: '/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md', iml: '/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.iml' } },
 };
 async function product(name, form, env, origin) {
   const p = PRODUCTS[name];

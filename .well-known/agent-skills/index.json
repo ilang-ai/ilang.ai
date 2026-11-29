@@ -4,9 +4,9 @@
     {
       "name": "ilang-lookup",
       "type": "skill-md",
-      "description": "Retrieve actual public information about the iLang protocol from ilang.ai: dictionary lookup, FAQ, and the two published documents SOUL 2.0 and Source Book 2.9, with rules for citing and never inventing terms.",
+      "description": "Retrieve actual public information about the iLang protocol from ilang.ai: dictionary lookup, FAQ, and the two published documents SOUL 2.1 and Source Book 2.10, with rules for citing and never inventing terms.",
       "url": "https://ilang.ai/ai/skills/ilang-lookup/SKILL.md",
-      "digest": "sha256:ab6bbd38ba345d306006672f9caea7549fee49a6b8b009b833f4e875c25fefd1"
+      "digest": "sha256:b1d72bd4acf829dd1a1df63264340c85bdf53ec554ca23e312055101ee975362"
     }
   ]
 }
