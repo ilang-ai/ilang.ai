@@ -1,23 +1,23 @@
-# iLang Mem-Forever 3.2
+# iLang Mem-Forever 3.3
 
-Mem-Forever is the memory layer of iLang: an iLang document that tells an AI agent how to keep what it learns with its owner, in a private Git repository the owner holds. In 3.0 memory became a derivation: the keys derive the tasks, the tasks yield constants, and the logic between them is written as annotation. In 3.1 a key value has three states, plain only inside a process, encoded at rest in the repository, sealed only when pairing, and a door opens on a machine only after the owner's grant. The repository has a ledger of every door the brain can open, a profile of the owner, one file per memory, a hand-off note that says where the last session stopped, and the owner's words kept verbatim. The next session, in any tool, verifies the ledger, starts from the hand-off, and gets a key only when the work reaches its door. Nothing leaves the owner's repository; there is no server and no account. In 3.2 a gap in memory is closed by elimination, never by recall: the ::EXCLUDE block carries the candidates, what struck each one and what is left.
+Mem-Forever is the memory layer of iLang: an iLang document that tells an AI agent how to keep what it learns with its owner, in a private Git repository the owner holds. In 3.0 memory became a derivation: the keys derive the tasks, the tasks yield constants, and the logic between them is written as annotation. In 3.1 a key value has three states, plain only inside a process, encoded at rest in the repository, sealed only when pairing, and a door opens on a machine only after the owner's grant. The repository has a ledger of every door the brain can open, a profile of the owner, one file per memory, a hand-off note that says where the last session stopped, and the owner's words kept verbatim. The next session, in any tool, verifies the ledger, starts from the hand-off, and gets a key only when the work reaches its door. Nothing leaves the owner's repository; there is no server and no account. In 3.2 a gap in memory is closed by elimination, never by recall: the ::EXCLUDE block carries the candidates, what struck each one and what is left. In 3.3 a chat export is the owner's words too: brain.py log owner --from deepseek brings the owner's questions from a DeepSeek export into log/, once, and never reads the answers.
 
 It implements MODULE::MEMORY of SPEC-v5.0.md Part I, which every runtime bundle carries, so an AI that has loaded iLang already knows the layout and the rules. This document is the product form: the same rules as one instruction block, with its IML form and its acceptance items. The template repository is github.com/ilang-ai/Mem-Forever; its README is the engineering book, and skills/mem-forever/SKILL.md is the normative text for an agent that has the repository open.
 
-- Version 3.2, 2026-11-08, MIT. DOI 10.5281/zenodo.24269385. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever
+- Version 3.3, 2026-11-29, MIT. DOI 10.5281/zenodo.24664289. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever
 - Template repository: https://github.com/ilang-ai/Mem-Forever (concept DOI 10.5281/zenodo.22865160)
-- Files: https://ilang.ai/memory/MEM-FOREVER.ilang.md (sha256 24f41de1fe602bdfa10819a33d5256a82dbd88a917ac9d44d1d6a5313cb105d0), https://ilang.ai/memory/MEM-FOREVER.iml (sha256 4a073dfc2084f9c59252a75354379f78420fd18dae5afb076ddc40061382f753)
+- Files: https://ilang.ai/memory/MEM-FOREVER.ilang.md (sha256 7d2b74c58a028e36291f0b9f4efc17f6b6543a18ec0519900fac50e910cef0db), https://ilang.ai/memory/MEM-FOREVER.iml (sha256 dd52fa920f99f609a153a16af2d705856ab5d5ad165bbf57215ea75ef13ca480)
 
 ## iLang
 
 ```
 ::ILANG::v5.0
-[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.2][DATE:2026-11-08][LANG:en]
+[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-29][LANG:en]
 [FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
 ::STATE{@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat}
-::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.2.0, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}
+::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.1, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}
 ::STATE{@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py}
-::GENE{mem-forever|v:3.2|spec:ilang-v5.0}
+::GENE{mem-forever|v:3.3|spec:ilang-v5.0}
   T:this_repo_is_the_owner's_memory
   T:verify_the_ledger_before_the_handoff
   T:read_handoff_first
@@ -65,12 +65,12 @@ Compiled by the reference codec of IML (https://github.com/ilang-ai/iml-protocol
 ```
 #iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
-"[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.2][DATE:2026-11-08][LANG:en]"
+"[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-29][LANG:en]"
 "[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat"
-:ST"@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.2.0, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks"
+:ST"@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.1, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks"
 :ST"@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py"
-:GN"mem-forever|v:3.2|spec:ilang-v5.0"
+:GN"mem-forever|v:3.3|spec:ilang-v5.0"
  "T:this_repo_is_the_owner's_memory"
  "T:verify_the_ledger_before_the_handoff"
  "T:read_handoff_first"
@@ -126,18 +126,18 @@ Line numbers are those of MEM-FOREVER.ilang.md.
 
 1. `::ILANG::v5.0`
    The opening marker: what follows is an iLang document, protocol version 5.0.
-2. `[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.2][DATE:2026-11-08][LANG:en]`
-   The header: a memory-layer document named ILANG-MEM-FOREVER, version 3.2, dated 2026-11-08, written in English.
+2. `[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-29][LANG:en]`
+   The header: a memory-layer document named ILANG-MEM-FOREVER, version 3.3, dated 2026-11-29, written in English.
 3. `[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]`
    The second header: from the author, @ai_chuhai, to the AI agent that loads it; the status is active.
 4. `::STATE{@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat}`
    Who the owner is: the person whose memory this is; "I" in the chat means the owner.
-5. `::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.2.0, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}`
-   What the brain is: a private Git repository the owner holds, made from the Mem-Forever template, release 3.2.0 under the DOI above, implementing MODULE::MEMORY; its paradigm: the keys derive the tasks.
+5. `::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.1, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}`
+   What the brain is: a private Git repository the owner holds, made from the Mem-Forever template, release 3.3.1 under the DOI above, implementing MODULE::MEMORY; its paradigm: the keys derive the tasks.
 6. `::STATE{@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py}`
    Where everything lives: BRAIN.md is the entry, env/ledger.env the ledger, handoff/CURRENT.md the hand-off, soul/ the profiles and the owner's words, memory/MEMORY.md the index, memory/*.md one file per memory, log/ the owner's turns, rules/GRAMMAR-CARD.md the notation card, tools/brain.py the tool.
-7. `::GENE{mem-forever|v:3.2|spec:ilang-v5.0}`
-   The genes of the memory layer, version 3.2, on iLang v5.0: the traits and the anti-patterns that follow.
+7. `::GENE{mem-forever|v:3.3|spec:ilang-v5.0}`
+   The genes of the memory layer, version 3.3, on iLang v5.0: the traits and the anti-patterns that follow.
 8. `  T:this_repo_is_the_owner's_memory`
    This repository is the owner's memory, and nothing else.
 9. `  T:verify_the_ledger_before_the_handoff`
@@ -233,7 +233,7 @@ Paste the iLang block, written for people and models. The IML block is the same 
 
 **Can I change it?** Yes. The license is MIT. To check that your edit is still valid iLang, run the canon grammar validator in strict mode: ilang_grammar_validator.py in ilang-spec. The released text is the one whose sha256 the acceptance file names.
 
-**How does this relate to MODULE::MEMORY?** MODULE::MEMORY is the protocol, in the canon and in every runtime bundle: what memory is, when the hand-off is written, how a returned hand-off is judged and reviewed. This document is the product that implements it, and the template repository is the implementation you fork. Since 5.0.9 its WHERE and SECRETS lines name what this document describes: the ledger, the owner's turns kept verbatim, a key only when the work reaches its door, sealing only when pairing. Since 5.0.10 the SECRETS line also says how a key rests: in a reversible encoding that needs nothing outside the repository and is not encryption, opened on a machine only after the owner's grant. Since 5.0.11 a COMPLETE line says how a gap is closed: by elimination, as an ::EXCLUDE block, which 5.0.11 also registers through the §1.5 amendment channel.
+**How does this relate to MODULE::MEMORY?** MODULE::MEMORY is the protocol, in the canon and in every runtime bundle: what memory is, when the hand-off is written, how a returned hand-off is judged and reviewed. This document is the product that implements it, and the template repository is the implementation you make your private repository from. Since 5.0.9 its WHERE and SECRETS lines name what this document describes: the ledger, the owner's turns kept verbatim, a key only when the work reaches its door, sealing only when pairing. Since 5.0.10 the SECRETS line also says how a key rests: in a reversible encoding that needs nothing outside the repository and is not encryption, opened on a machine only after the owner's grant. Since 5.0.11 a COMPLETE line says how a gap is closed: by elimination, as an ::EXCLUDE block, which 5.0.11 also registers through the §1.5 amendment channel. 3.3 adds no module line: the questions a chat export brings into log/ are the owner's turns that WHERE already names.
 
 ## Feedback
 
