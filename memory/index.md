@@ -243,6 +243,6 @@ Want a rule changed? File an amendment with the fix: https://github.com/ilang-ai
 
 Both run the gates the canon defines and are recorded verbatim at research (https://github.com/ilang-ai/ilang-research/tree/main/records); nothing is merged by a machine.
 
-Want the repository? https://github.com/ilang-ai/Mem-Forever (use it as a template, run one check, and your AI remembers)
+Want the repository? https://github.com/ilang-ai/Mem-Forever (use it as a template and keep it private, run one check, `python -X utf8 tools/brain.py check`, and your AI remembers)
 
 Want a persona for the agent? See SOUL: https://ilang.ai/soul/
