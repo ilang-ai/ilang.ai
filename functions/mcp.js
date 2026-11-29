@@ -44,7 +44,7 @@ const LITE = [
 // None of them writes, sends or deletes anything, so a repeated call changes nothing.
 const TOOLS = [
   { name: 'ilang_runtime', title: 'Load iLang',
-    description: 'iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 28,600 tokens), ' +
+    description: 'iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 30,100 tokens), ' +
       'verified against the canon\'s sha256. Load it once per conversation, then use iLang internally. ' +
       'media=true adds the image, video and audio extension (about 18,100 tokens more).',
     inputSchema: { type: 'object', properties: { media: { type: 'boolean', description: 'Add the media extension' } } },
@@ -52,7 +52,7 @@ const TOOLS = [
   { name: 'ilang_runtime_lite', title: 'Load iLang (syntax and vocabulary)',
     description: 'Return iLang runtime lite: the two syntaxes, the verb table (88 verbs with their 13 Greek aliases), the 29 modifiers, the error codes, ' +
       'the declaration body forms, the registry of 33 declarations and the entity registry (25 entities), taken word for word from the canon\'s full runtime ' +
-      'and checked against its sha256. About 19,000 characters, where ilang_runtime returns about 106,000. Enough to write iLang and check it with ilang_validate; ' +
+      'and checked against its sha256. About 19,000 characters, where ilang_runtime returns about 112,000. Enough to write iLang and check it with ilang_validate; ' +
       'it leaves out the execution and judgment layers, so load ilang_runtime when a task needs them.',
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: LITE_META },
@@ -104,9 +104,9 @@ const PROMPTS = [
 ];
 const RESOURCES = [
   { uri: 'ilang://runtime/core', name: 'ilang-runtime-core', title: 'iLang runtime (core)', mimeType: 'text/markdown',
-    description: 'The working text of the specification a model loads, about 28,600 tokens' },
+    description: 'The working text of the specification a model loads, about 30,100 tokens' },
   { uri: 'ilang://runtime/full', name: 'ilang-runtime-full', title: 'iLang runtime (full)', mimeType: 'text/markdown',
-    description: 'The same three documents complete, about 55,000 tokens' },
+    description: 'The same three documents complete, about 58,000 tokens' },
   { uri: 'ilang://runtime/media', name: 'ilang-runtime-media', title: 'iLang media extension', mimeType: 'text/markdown',
     description: 'Image, video and audio vocabulary, about 18,100 tokens' },
   { uri: 'ilang://products/soul', name: 'ilang-soul', title: 'SOUL 2.1', mimeType: 'text/markdown',
