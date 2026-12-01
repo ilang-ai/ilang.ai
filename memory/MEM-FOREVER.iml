@@ -1,9 +1,9 @@
 #iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
-"[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-29][LANG:en]"
+"[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-30][LANG:en]"
 "[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat"
-:ST"@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.1, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks"
+:ST"@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.2, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks"
 :ST"@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py"
 :GN"mem-forever|v:3.3|spec:ilang-v5.0"
  "T:this_repo_is_the_owner's_memory"

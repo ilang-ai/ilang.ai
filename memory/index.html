@@ -25,14 +25,14 @@
 <meta name="citation_author" content="Zhu, Long Quan">
 <meta name="citation_author_orcid" content="0009-0004-4540-8082">
 <meta name="citation_publication_date" content="2026/11/29">
-<meta name="citation_doi" content="10.5281/zenodo.24664289">
+<meta name="citation_doi" content="10.5281/zenodo.24705184">
 <meta name="citation_publisher" content="iLang Inc.">
 <meta name="citation_language" content="en">
 <meta name="citation_fulltext_html_url" content="https://ilang.ai/memory/">
 <meta name="citation_abstract_html_url" content="https://ilang.ai/memory/">
 <link rel="alternate" type="text/markdown" href="/memory/index.md">
 <link rel="icon" href="/ilang-logo.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"iLang Mem-Forever 3.3","alternateName":"Mem-Forever 3.3","version":"3.3","datePublished":"2026-11-29","inLanguage":"en","description":"The memory layer of iLang, written in iLang: an agent keeps what it learns with its owner in a Git repository the owner holds, with a ledger of every door it can open, a hand-off at every milestone, review before every write and a key only when the work reaches its door. Shipped as an iLang document and as its IML 0.6 form.","programmingLanguage":"iLang","license":"https://opensource.org/licenses/MIT","url":"https://ilang.ai/memory/","codeRepository":"https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever","identifier":"10.5281/zenodo.24664289","isPartOf":{"@type":"SoftwareSourceCode","name":"iLang Protocol Specification","codeRepository":"https://github.com/ilang-ai/ilang-spec","identifier":"10.5281/zenodo.21821452"},"author":{"@type":"Person","name":"Long Quan Zhu","url":"https://orcid.org/0009-0004-4540-8082"},"publisher":{"@type":"Organization","name":"iLang Inc.","url":"https://ilang.ai"},"encoding":[{"@type":"MediaObject","name":"MEM-FOREVER.ilang.md","encodingFormat":"text/markdown","contentUrl":"https://ilang.ai/memory/MEM-FOREVER.ilang.md","sha256":"7d2b74c58a028e36291f0b9f4efc17f6b6543a18ec0519900fac50e910cef0db"},{"@type":"MediaObject","name":"MEM-FOREVER.iml","encodingFormat":"text/plain","contentUrl":"https://ilang.ai/memory/MEM-FOREVER.iml","sha256":"dd52fa920f99f609a153a16af2d705856ab5d5ad165bbf57215ea75ef13ca480"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"iLang Mem-Forever 3.3","alternateName":"Mem-Forever 3.3","version":"3.3","datePublished":"2026-11-30","inLanguage":"en","description":"The memory layer of iLang, written in iLang: an agent keeps what it learns with its owner in a Git repository the owner holds, with a ledger of every door it can open, a hand-off at every milestone, review before every write and a key only when the work reaches its door. Shipped as an iLang document and as its IML 0.6 form.","programmingLanguage":"iLang","license":"https://opensource.org/licenses/MIT","url":"https://ilang.ai/memory/","codeRepository":"https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever","identifier":"10.5281/zenodo.24705184","isPartOf":{"@type":"SoftwareSourceCode","name":"iLang Protocol Specification","codeRepository":"https://github.com/ilang-ai/ilang-spec","identifier":"10.5281/zenodo.21821452"},"author":{"@type":"Person","name":"Long Quan Zhu","url":"https://orcid.org/0009-0004-4540-8082"},"publisher":{"@type":"Organization","name":"iLang Inc.","url":"https://ilang.ai"},"encoding":[{"@type":"MediaObject","name":"MEM-FOREVER.ilang.md","encodingFormat":"text/markdown","contentUrl":"https://ilang.ai/memory/MEM-FOREVER.ilang.md","sha256":"b708641b1c5526b669c2012811ae62048cb211e6719e5f3279ce88aba0450413"},{"@type":"MediaObject","name":"MEM-FOREVER.iml","encodingFormat":"text/plain","contentUrl":"https://ilang.ai/memory/MEM-FOREVER.iml","sha256":"7b33733c01d133af749d821cb4088c1072e7edae4f0a729ff59ef3fa7e4af269"}]}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12100c" media="(prefers-color-scheme: dark)">
@@ -105,7 +105,7 @@
 <p class="sub">Mem-Forever is the memory layer of iLang: an iLang document that tells an AI agent how to keep what it learns with its owner, in a private Git repository the owner holds. In 3.0 memory became a derivation: the keys derive the tasks, the tasks yield constants, and the logic between them is written as annotation. In 3.1 a key value has three states, plain only inside a process, encoded at rest in the repository, sealed only when pairing, and a door opens on a machine only after the owner's grant. The repository has a ledger of every door the brain can open, a profile of the owner, one file per memory, a hand-off note that says where the last session stopped, and the owner's words kept verbatim. The next session, in any tool, verifies the ledger, starts from the hand-off, and gets a key only when the work reaches its door. Nothing leaves the owner's repository; there is no server and no account. In 3.2 a gap in memory is closed by elimination, never by recall: the ::EXCLUDE block carries the candidates, what struck each one and what is left. In 3.3 a chat export is the owner's words too: brain.py log owner --from deepseek brings the owner's questions from a DeepSeek export into log/, once, and never reads the answers.
 
 It implements MODULE::MEMORY of SPEC-v5.0.md Part I, which every runtime bundle carries, so an AI that has loaded iLang already knows the layout and the rules. This document is the product form: the same rules as one instruction block, with its IML form and its acceptance items. The template repository is github.com/ilang-ai/Mem-Forever; its README is the engineering book, and skills/mem-forever/SKILL.md is the normative text for an agent that has the repository open.</p>
-<p class="soul-labels"><span><b>Version</b> 3.3</span><span><b>Date</b> 2026-11-29</span><span><b>License</b> MIT</span><span><a class="lk" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24664289">DOI 10.5281/zenodo.24664289</a></span><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever">ilang-spec / products / mem-forever</a><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/Mem-Forever">Template repository</a></p>
+<p class="soul-labels"><span><b>Version</b> 3.3</span><span><b>Date</b> 2026-11-30</span><span><b>License</b> MIT</span><span><a class="lk" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24705184">DOI 10.5281/zenodo.24705184</a></span><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever">ilang-spec / products / mem-forever</a><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/Mem-Forever">Template repository</a></p>
 </div></section>
 
 <section class="content"><div class="container">
@@ -113,10 +113,10 @@ It implements MODULE::MEMORY of SPEC-v5.0.md Part I, which every runtime bundle 
 <div class="code-win soul-win">
 <div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>MEM-FOREVER.ilang.md</span></div><button type="button" class="code-copy" data-copy="soul-ilang">Copy</button></div>
 <pre id="soul-ilang"><code>::ILANG::v5.0
-[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-29][LANG:en]
+[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-30][LANG:en]
 [FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
 ::STATE{@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat}
-::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.1, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}
+::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.2, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}
 ::STATE{@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py}
 ::GENE{mem-forever|v:3.3|spec:ilang-v5.0}
   T:this_repo_is_the_owner's_memory
@@ -159,16 +159,16 @@ It implements MODULE::MEMORY of SPEC-v5.0.md Part I, which every runtime bundle 
 ::ILANG::v5.0
 </code></pre>
 </div>
-<p class="soul-meta"><span>5990 characters</span><span>sha256 <code>7d2b74c58a028e36</code></span><a class="lk" target="_blank" rel="noopener" href="/memory/MEM-FOREVER.ilang.md">raw file</a><span>iLang v5.0, canon grammar validator: 0 errors, strict</span></p>
+<p class="soul-meta"><span>5990 characters</span><span>sha256 <code>b708641b1c5526b6</code></span><a class="lk" target="_blank" rel="noopener" href="/memory/MEM-FOREVER.ilang.md">raw file</a><span>iLang v5.0, canon grammar validator: 0 errors, strict</span></p>
 <h2 id="iml">IML 0.6</h2>
 <div class="code-win soul-win">
 <div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>MEM-FOREVER.iml</span></div><button type="button" class="code-copy" data-copy="soul-iml">Copy</button></div>
 <pre id="soul-iml"><code>#iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
-"[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-29][LANG:en]"
+"[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-30][LANG:en]"
 "[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat"
-:ST"@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.1, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks"
+:ST"@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.2, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks"
 :ST"@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py"
 :GN"mem-forever|v:3.3|spec:ilang-v5.0"
  "T:this_repo_is_the_owner's_memory"
@@ -211,7 +211,7 @@ CK@{BRAIN}pt=env/ledger.env RD@{BRAIN}pt=handoff/CURRENT.md RD@{BRAIN}pt=soul/ R
 "::ILANG::v5.0"
 </code></pre>
 </div>
-<p class="soul-meta"><span>5871 characters</span><span>sha256 <code>dd52fa920f99f609</code></span><a class="lk" target="_blank" rel="noopener" href="/memory/MEM-FOREVER.iml">raw file</a><span>compiled by the reference codec of IML 0.6; decompiles back to the iLang file byte for byte</span></p>
+<p class="soul-meta"><span>5871 characters</span><span>sha256 <code>7b33733c01d133af</code></span><a class="lk" target="_blank" rel="noopener" href="/memory/MEM-FOREVER.iml">raw file</a><span>compiled by the reference codec of IML 0.6; decompiles back to the iLang file byte for byte</span></p>
 <h2 id="paste">Where to paste it</h2>
 <dl class="soul-paste">
 <div><dt>A coding agent with the brain repository open</dt><dd>It already reads the repository's instruction file (CLAUDE.md, AGENTS.md, GEMINI.md, .cursorrules). Paste this block there, or let the template's own files stand; they say the same thing.</dd></div>
@@ -223,10 +223,10 @@ CK@{BRAIN}pt=env/ledger.env RD@{BRAIN}pt=handoff/CURRENT.md RD@{BRAIN}pt=soul/ R
 <h2 id="lines">Read it line by line</h2>
 <ol class="soul-lines">
 <li id="line-1"><span class="ln" aria-hidden="true">01</span><code>::ILANG::v5.0</code><p>The opening marker: what follows is an iLang document, protocol version 5.0.</p></li>
-<li id="line-2"><span class="ln" aria-hidden="true">02</span><code>[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-29][LANG:en]</code><p>The header: a memory-layer document named ILANG-MEM-FOREVER, version 3.3, dated 2026-11-29, written in English.</p></li>
+<li id="line-2"><span class="ln" aria-hidden="true">02</span><code>[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-30][LANG:en]</code><p>The header: a memory-layer document named ILANG-MEM-FOREVER, version 3.3, dated 2026-11-30, written in English.</p></li>
 <li id="line-3"><span class="ln" aria-hidden="true">03</span><code>[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]</code><p>The second header: from the author, @ai_chuhai, to the AI agent that loads it; the status is active.</p></li>
 <li id="line-4"><span class="ln" aria-hidden="true">04</span><code>::STATE{@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat}</code><p>Who the owner is: the person whose memory this is; "I" in the chat means the owner.</p></li>
-<li id="line-5"><span class="ln" aria-hidden="true">05</span><code>::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.1, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}</code><p>What the brain is: a private Git repository the owner holds, made from the Mem-Forever template, release 3.3.1 under the DOI above, implementing MODULE::MEMORY; its paradigm: the keys derive the tasks.</p></li>
+<li id="line-5"><span class="ln" aria-hidden="true">05</span><code>::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.2, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}</code><p>What the brain is: a private Git repository the owner holds, made from the Mem-Forever template, release 3.3.2 under the DOI above, implementing MODULE::MEMORY; its paradigm: the keys derive the tasks.</p></li>
 <li id="line-6"><span class="ln" aria-hidden="true">06</span><code>::STATE{@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py}</code><p>Where everything lives: BRAIN.md is the entry, env/ledger.env the ledger, handoff/CURRENT.md the hand-off, soul/ the profiles and the owner's words, memory/MEMORY.md the index, memory/*.md one file per memory, log/ the owner's turns, rules/GRAMMAR-CARD.md the notation card, tools/brain.py the tool.</p></li>
 <li id="line-7"><span class="ln" aria-hidden="true">07</span><code>::GENE{mem-forever|v:3.3|spec:ilang-v5.0}</code><p>The genes of the memory layer, version 3.3, on iLang v5.0: the traits and the anti-patterns that follow.</p></li>
 <li id="line-8"><span class="ln" aria-hidden="true">08</span><code>  T:this_repo_is_the_owner's_memory</code><p>This repository is the owner's memory, and nothing else.</p></li>
