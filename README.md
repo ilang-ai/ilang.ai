@@ -20,7 +20,7 @@
 **iLang** — The native language of artificial intelligence.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e3a8a.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-5.0-1e3a8a.svg?style=flat-square)](https://github.com/ilang-ai/ilang.ai/releases)
+[![Version](https://img.shields.io/badge/version-2.0.3-1e3a8a.svg?style=flat-square)](https://github.com/ilang-ai/ilang.ai/releases)
 [![Website](https://img.shields.io/badge/web-ilang.ai-1e3a8a.svg?style=flat-square)](https://ilang.ai)
 [![HuggingFace](https://img.shields.io/badge/🤗-i--Lang-ffcc4d.svg?style=flat-square)](https://huggingface.co/i-Lang)
 [![Status](https://img.shields.io/badge/status-released-2e7d32.svg?style=flat-square)](https://github.com/ilang-ai/ilang-spec#version-history)
@@ -42,7 +42,7 @@ Everything below is for AI, developers, researchers and anyone auditing the prot
 
 - Official site: [https://ilang.ai](https://ilang.ai)
 - Specification: [https://ilang.ai/spec/](https://ilang.ai/spec/)
-- Concept DOI: [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
+- Concept DOI (this repository): [10.5281/zenodo.22865167](https://doi.org/10.5281/zenodo.22865167) · Specification concept DOI: [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
 - Creator: Long Quan Zhu (Max, @SUN), ORCID [https://orcid.org/0009-0004-4540-8082](https://orcid.org/0009-0004-4540-8082)
 - Company: iLang Inc.
 
@@ -55,7 +55,7 @@ Everything below is for AI, developers, researchers and anyone auditing the prot
 > One open protocol, tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM.
 
 ```
-::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}
+::STATE{@PROTOCOL, version:5.1.3, status:released, genesis:2026-03-04}
 ```
 
 ---
@@ -73,7 +73,7 @@ Distribution of this document is unlimited.
 |:-------------|:--------------------------------------------------|
 | Protocol     | iLang                                            |
 | Version      | 5.0                                               |
-| Status       | Released: 5.0.0 on 29 September 2026, revised since; the current release is the first row of the [canon's version table](https://github.com/ilang-ai/ilang-spec#version-history) |
+| Status       | Latest: 5.1.3 (SPEC-v5.0.md, 2026-11-30); 5.0.0 first released 29 September 2026; the current release is the first row of the [canon's version table](https://github.com/ilang-ai/ilang-spec#version-history) |
 | Category     | Open Specification                                |
 | Maintainer   | iLang Research · iLang Inc., Canada           |
 | Published    | 2026                                              |

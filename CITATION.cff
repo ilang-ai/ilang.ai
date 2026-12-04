@@ -19,8 +19,8 @@ authors:
 repository-code: "https://github.com/ilang-ai/ilang.ai"
 url: "https://github.com/ilang-ai/ilang.ai"
 license: MIT
-version: "2.0.2"
-date-released: "2026-09-21"
+version: "2.0.3"
+date-released: "2026-12-04"
 keywords:
   - iLang
   - protocol website
