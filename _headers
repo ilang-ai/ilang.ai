@@ -7,7 +7,17 @@
   Link: </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc", </ai/>; rel="service-doc", </.well-known/ai-catalog.json>; rel="describedby"
 /.well-known/*
   Access-Control-Allow-Origin: *
-/.well-known/*.json
+/.well-known/agent-card.json
+  Content-Type: application/json; charset=utf-8
+/.well-known/agent-skills/index.json
+  Content-Type: application/json; charset=utf-8
+/.well-known/ai-catalog.json
+  Content-Type: application/json; charset=utf-8
+/.well-known/did.json
+  Content-Type: application/json; charset=utf-8
+/.well-known/jwks.json
+  Content-Type: application/json; charset=utf-8
+/.well-known/mcp/server-card.json
   Content-Type: application/json; charset=utf-8
 /.well-known/api-catalog
   Content-Type: application/linkset+json; charset=utf-8
@@ -35,6 +45,9 @@
   Content-Type: text/plain; charset=utf-8
 /*.md
   Content-Type: text/markdown; charset=utf-8
+/index.md
+  Link: </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc", </ai/>; rel="service-doc", </.well-known/ai-catalog.json>; rel="describedby"
+  Access-Control-Allow-Origin: *
 
 /schema/*
   Content-Type: application/schema+json; charset=utf-8

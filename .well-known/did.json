@@ -1,0 +1,51 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1"
+  ],
+  "id": "did:web:ilang.ai",
+  "alsoKnownAs": [
+    "https://ilang.ai/"
+  ],
+  "verificationMethod": [
+    {
+      "id": "did:web:ilang.ai#yOjfJfFKGCHaAjQNXRTCVdTngQosVX8SrJGidGqCdPc",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:ilang.ai",
+      "publicKeyJwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "MfztXOTZEVNVmhqaccYgt2SIDIMUE11MWy8IQPmTnKk",
+        "kid": "yOjfJfFKGCHaAjQNXRTCVdTngQosVX8SrJGidGqCdPc"
+      }
+    }
+  ],
+  "authentication": [
+    "did:web:ilang.ai#yOjfJfFKGCHaAjQNXRTCVdTngQosVX8SrJGidGqCdPc"
+  ],
+  "assertionMethod": [
+    "did:web:ilang.ai#yOjfJfFKGCHaAjQNXRTCVdTngQosVX8SrJGidGqCdPc"
+  ],
+  "service": [
+    {
+      "id": "did:web:ilang.ai#website",
+      "type": "LinkedDomains",
+      "serviceEndpoint": "https://ilang.ai/"
+    },
+    {
+      "id": "did:web:ilang.ai#ai-catalog",
+      "type": "AICatalog",
+      "serviceEndpoint": "https://ilang.ai/.well-known/ai-catalog.json"
+    },
+    {
+      "id": "did:web:ilang.ai#mcp",
+      "type": "MCPServerCard",
+      "serviceEndpoint": "https://ilang.ai/.well-known/mcp/server-card.json"
+    },
+    {
+      "id": "did:web:ilang.ai#api-catalog",
+      "type": "APICatalog",
+      "serviceEndpoint": "https://ilang.ai/.well-known/api-catalog"
+    }
+  ]
+}

@@ -16,6 +16,9 @@ function prefersMarkdown(accept) {
   return md.q > html || (md.q === html && md.pos < htmlPos);
 }
 
+// The discovery links the HTML homepage sends (_headers, rule for /), so a Markdown reply carries the same.
+const LINK = '</.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc", </ai/>; rel="service-doc", </.well-known/ai-catalog.json>; rel="describedby"';
+
 export async function onRequest(context) {
   const { request, next, env } = context;
   const url = new URL(request.url);
@@ -41,6 +44,8 @@ export async function onRequest(context) {
         h.set('x-markdown-tokens', String(Math.ceil(body.length / 4)));
         h.set('Cache-Control', 'public, max-age=0, must-revalidate');
         h.set('Content-Location', md);
+        h.set('Link', LINK);
+        h.set('Access-Control-Allow-Origin', '*');
         return new Response(body, { status: 200, headers: h });
       }
     }
