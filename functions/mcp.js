@@ -10,7 +10,37 @@ import ILV from '../playground/ilang-validator.js';
 import HINTS from './_modifier-hints.js';
 
 const PROTOCOL = '2025-06-18';
-const SERVER = { name: 'ilang', version: '2.3.0', title: 'iLang' };
+
+// Output schemas (MCP 2025-06-18): the three checking tools also return their JSON as structuredContent, so a client
+// can validate the reply against the contract (JSON Schema, Zod and the like). The text block keeps the same JSON.
+const VALIDATOR_SOURCE = { type: 'object', description: 'The canon validator this server runs: repository, commit, file and its sha256',
+  properties: { repository: { type: 'string' }, commit: { type: 'string' }, file: { type: 'string' }, sha256: { type: 'string' } },
+  required: ['repository', 'commit', 'file', 'sha256'] };
+const FINDING = { type: 'object',
+  properties: { level: { type: 'string', enum: ['ERROR', 'WARN', 'INFO'] }, line: { type: 'integer' }, code: { type: 'string' }, message: { type: 'string' },
+    did_you_mean: { type: 'string', description: 'Only on some E302 findings: the registered modifier this server suggests; not part of the canon validator\'s output' } },
+  required: ['level', 'line', 'code', 'message'] };
+const COUNTS = { type: 'object', properties: { errors: { type: 'integer' }, warnings: { type: 'integer' }, infos: { type: 'integer' } }, required: ['errors', 'warnings', 'infos'] };
+const VALIDATE_OUT = { type: 'object',
+  properties: { mode: { type: 'string', enum: ['raw', 'mixed'], description: 'raw when the text is iLang itself, mixed when iLang sits in Markdown fences' },
+    counts: COUNTS, findings: { type: 'array', items: FINDING }, validator: VALIDATOR_SOURCE },
+  required: ['mode', 'counts', 'findings', 'validator'] };
+const BOOK_CHECK_OUT = { type: 'object',
+  properties: { pass: { type: 'boolean', description: 'A1 and A2 both pass' },
+    A1: { type: 'object', properties: { item: { type: 'string' }, expect: { type: 'integer' }, found: { type: 'integer' }, pass: { type: 'boolean' } }, required: ['item', 'expect', 'found', 'pass'] },
+    A2: { type: 'object', properties: { item: { type: 'string' }, errors: { type: 'integer' }, warnings: { type: 'integer' }, pass: { type: 'boolean' } }, required: ['item', 'errors', 'warnings', 'pass'] },
+    findings: { type: 'array', items: FINDING }, validator: VALIDATOR_SOURCE, note: { type: 'string' } },
+  required: ['pass', 'A1', 'A2', 'findings', 'validator', 'note'] };
+const LOOKUP_OUT = { type: 'object',
+  properties: { query: { type: 'string' }, not_found: { type: 'boolean' },
+    matches: { type: 'array', maxItems: 20, items: { type: 'object',
+      properties: { type: { type: 'string', description: 'verb, modifier, entity, declaration, declaration_narrative, dimension or mode' },
+        name: { type: 'string' }, alias: { type: 'string' }, category: { type: 'string' }, meaning: { type: 'string' }, values: { type: 'string' }, word: { type: 'string' },
+        tokens: { type: 'object', description: 'Token counts of the term in four tokenizers', properties: { cl100k: { type: 'integer' }, o200k: { type: 'integer' }, deepseek_v3: { type: 'integer' }, qwen3: { type: 'integer' } } },
+        source_url: { type: 'string' } },
+      required: ['type', 'name', 'alias', 'category', 'meaning', 'values', 'source_url'] } } },
+  required: ['query', 'not_found', 'matches'] };
+const SERVER = { name: 'ilang', version: '2.4.0', title: 'iLang' };
 const RAW = 'https://runtime.ilang.app/';
 const PREFIX = 'Please load and use the official iLang runtime below. You do not need to explain iLang to me ' +
   'or teach me its syntax. From the next task on, use it internally to understand, judge, execute and verify.';
@@ -66,10 +96,12 @@ const TOOLS = [
       'counts and each finding with its line, code and message. An E302 finding (unknown modifier) may also carry did_you_mean, ' +
       'the registered modifier this server suggests for the key; the suggestion is added here and is not part of the canon validator\'s output.',
     inputSchema: { type: 'object', properties: { text: { type: 'string', description: 'iLang, or Markdown that carries iLang blocks' } }, required: ['text'] },
+    outputSchema: VALIDATE_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_lookup', title: 'iLang dictionary lookup',
     description: '[GET:@DICT|whr=q=term]=>[Ω] Look up an iLang verb, modifier, entity or declaration by name, alias or meaning. Returns type, name, alias, category, meaning, values and source_url. not_found=true when nothing matches; never invent terms.',
     inputSchema: { type: 'object', properties: { q: { type: 'string', description: 'Term, alias or keyword, e.g. XLAT, lng, @PREV, BUDGET' } }, required: ['q'] },
+    outputSchema: LOOKUP_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_faq', title: 'iLang FAQ',
     description: '[GET:@FAQ|whr=q=question]=>[Ω] Return the published ilang.ai FAQ entries closest to a question about the protocol (what it is, MCP/A2A comparison, prompt compression, versions, judgment layer, SOUL, the Source Book). Includes source_url.',
@@ -91,6 +123,7 @@ const TOOLS = [
     description: '[CHEK:@BOOK|whr=rubric_A1_A2]=>[Ω] Run the Source Book\'s two code checks on an engineering book: A1, the text opens and closes with the ::ILANG::v5.0::ENGINEERING_BOOK marker (exactly two such lines), and A2, the canon grammar validator reports zero errors and zero warnings (strict). ' +
       'Returns pass or fail per item with the validator\'s findings. For an agent that has no shell to run ilang_grammar_validator.py; same validator, same result.',
     inputSchema: { type: 'object', properties: { text: { type: 'string', description: 'The full text of BOOK.md' } }, required: ['text'] },
+    outputSchema: BOOK_CHECK_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
 ];
 const PROMPTS = [
@@ -119,6 +152,8 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods
 function rpc(id, result) { return { jsonrpc: '2.0', id, result }; }
 function rpcErr(id, code, message) { return { jsonrpc: '2.0', id: id === undefined ? null : id, error: { code, message } }; }
 function text(t, isError) { return { content: [{ type: 'text', text: t }], isError: Boolean(isError) }; }
+// The same JSON twice: as text for clients that read text, as structuredContent for clients that check the outputSchema.
+function structured(obj) { return { content: [{ type: 'text', text: JSON.stringify(obj) }], structuredContent: obj, isError: false }; }
 
 // ------------------------------------------------------------------ runtime from the canon
 let memo = { at: 0, manifest: null, texts: {} };
@@ -313,7 +348,7 @@ async function handle(msg, env, origin) {
       if (name === 'ilang_validate') {
         if (typeof args.text !== 'string' || !args.text.trim()) return rpcErr(id, -32602, 'Invalid params: ilang_validate requires text, a non-empty string');
         const r = ILV.lint(args.text);
-        return rpc(id, text(JSON.stringify({ mode: r.mode, counts: r.counts, findings: withHints(r.findings), validator: ILV.SOURCE })));
+        return rpc(id, structured({ mode: r.mode, counts: r.counts, findings: withHints(r.findings), validator: ILV.SOURCE }));
       }
       if (name === 'ilang_book_check') {
         if (typeof args.text !== 'string' || !args.text.trim()) return rpcErr(id, -32602, 'Invalid params: ilang_book_check requires text, the full text of the book');
@@ -321,11 +356,11 @@ async function handle(msg, env, origin) {
         const markers = (book.match(/^::ILANG::v5\.0::ENGINEERING_BOOK$/gm) || []).length;
         const r = ILV.lint(book);
         const a1 = markers === 2, a2 = r.counts.errors === 0 && r.counts.warnings === 0;
-        return rpc(id, text(JSON.stringify({ pass: a1 && a2,
+        return rpc(id, structured({ pass: a1 && a2,
           A1: { item: 'the book opens and closes with the marker', expect: 2, found: markers, pass: a1 },
           A2: { item: 'the grammar validator reports zero errors in strict mode', errors: r.counts.errors, warnings: r.counts.warnings, pass: a2 },
           findings: r.findings, validator: ILV.SOURCE,
-          note: 'A3, whether the book does the tutorial\'s job and nothing else, is for a person to decide.' })));
+          note: 'A3, whether the book does the tutorial\'s job and nothing else, is for a person to decide.' }));
       }
       if (name === 'ilang_soul' || name === 'ilang_source_book') {
         const d = await product(name, args.form, env, origin);
@@ -333,7 +368,7 @@ async function handle(msg, env, origin) {
       }
       if ((name === 'ilang_lookup' || name === 'ilang_faq') && (typeof args.q !== 'string' || !args.q.trim())) return rpcErr(id, -32602, 'Invalid params: ' + name + ' requires q, a non-empty string');
       const data = await loadData(env, origin);
-      if (name === 'ilang_lookup') { const m = lookup(data, args.q); return rpc(id, text(JSON.stringify({ query: args.q, not_found: m.length === 0, matches: m }))); }
+      if (name === 'ilang_lookup') { const m = lookup(data, args.q); return rpc(id, structured({ query: args.q, not_found: m.length === 0, matches: m })); }
       if (name === 'ilang_faq') { const m = faq(data, args.q); return rpc(id, text(JSON.stringify({ query: args.q, not_found: m.length === 0, matches: m }))); }
       return rpcErr(id, -32602, 'Unknown tool: ' + name);
     }
