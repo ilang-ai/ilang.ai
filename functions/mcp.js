@@ -40,7 +40,7 @@ const LOOKUP_OUT = { type: 'object',
         source_url: { type: 'string' } },
       required: ['type', 'name', 'alias', 'category', 'meaning', 'values', 'source_url'] } } },
   required: ['query', 'not_found', 'matches'] };
-const SERVER = { name: 'ilang', version: '2.5.0', title: 'iLang' };
+const SERVER = { name: 'ilang', version: '2.5.1', title: 'iLang' };
 const RAW = 'https://runtime.ilang.app/';
 // The prompt "ilang" is a message the user sends by choosing it; PREAMBLE heads what ilang_runtime returns.
 // Neither tells the model how to behave: they say what the text is.
@@ -130,6 +130,8 @@ const TOOLS = [
     outputSchema: BOOK_CHECK_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
 ];
+// The tool's title also goes into its annotations (ToolAnnotations.title), where the Claude directory reads it.
+TOOLS.forEach((t) => { t.annotations = Object.assign({ title: t.title }, t.annotations); });
 const PROMPTS = [
   { name: 'ilang', title: 'Load iLang',
     description: 'Put the official iLang runtime in this conversation, verified against the canon. Nothing to paste.',
