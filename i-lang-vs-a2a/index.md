@@ -5,7 +5,7 @@ Source: https://ilang.ai/i-lang-vs-a2a/
 
 A2A handles agent discovery and delegation. iLang handles how agents understand their instructions. Different layers, complementary roles.
 
-Updated 2026-09-14 · Designed by [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082) (Max, @SUN)
+Updated 2026-09-14 · Designed by iLang Inc.
 
 ## Two protocols, two layers
 
@@ -13,7 +13,7 @@ A2A (Agent-to-Agent Protocol) and iLang address different parts of the multi-age
 
 | Dimension | A2A | iLang |
 | --- | --- | --- |
-| Created by | Google (now Linux Foundation) | iLang Research (open community) |
+| Created by | Google (now Linux Foundation) | iLang Inc. (open community) |
 | Primary function | Agent discovery, capability negotiation, task delegation | Instruction structure, behavioral definitions, communication format |
 | Layer | Agent coordination layer | Semantic instruction layer |
 | Requires | Agent Card server, JSON-RPC endpoint | Nothing. Text-native, tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM |

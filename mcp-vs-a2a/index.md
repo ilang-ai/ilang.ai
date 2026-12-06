@@ -5,7 +5,7 @@ Source: https://ilang.ai/mcp-vs-a2a/
 
 Three protocols addressing three different problems. MCP connects AI to tools. A2A connects agents to agents. iLang defines how intelligence communicates. They are complementary, not competing.
 
-Updated 2026-09-14 · Designed by [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082) (Max, @SUN)
+Updated 2026-09-14 · Designed by iLang Inc.
 
 ### MCP
 
@@ -39,7 +39,7 @@ Different Layer
 
 ### iLang
 
-AI-Native Communication Protocol · iLang Research
+AI-Native Communication Protocol · iLang Inc.
 
 **Problem:** Natural language instructions are ambiguous. AI guesses instead of executing.
 
@@ -65,7 +65,7 @@ AI-Native Communication Protocol · iLang Research
 | Formal vocabulary | ✗ Free-form | ✗ Free-form | ✓ 88 verbs, 29 core modifiers plus a 20-key media profile |
 | Token efficiency | N/A (infrastructure) | N/A (infrastructure) | Not its purpose either. A terse request is 58 tokens in English and 55 as a chain (cl100k_base); line for line about the same in four public tokenizers. It reduces ambiguity, not tokens; counts on [ilang.ai/prompt-compression/](https://ilang.ai/prompt-compression/) |
 | Open source | ✓ Apache 2.0 | ✓ Apache 2.0 | ✓ MIT |
-| Backed by | Anthropic | Google + Linux Foundation | iLang Research / iLang Inc. |
+| Backed by | Anthropic | Google + Linux Foundation | iLang Inc. |
 
 ## How They Work Together
 

@@ -43,7 +43,7 @@ Everything below is for AI, developers, researchers and anyone auditing the prot
 - Official site: [https://ilang.ai](https://ilang.ai)
 - Specification: [https://ilang.ai/spec/](https://ilang.ai/spec/)
 - Concept DOI (this repository): [10.5281/zenodo.22865167](https://doi.org/10.5281/zenodo.22865167) · Specification concept DOI: [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
-- Creator: Long Quan Zhu (Max, @SUN), ORCID [https://orcid.org/0009-0004-4540-8082](https://orcid.org/0009-0004-4540-8082)
+- Creator: iLang Inc.
 - Company: iLang Inc.
 
 ---
@@ -75,7 +75,7 @@ Distribution of this document is unlimited.
 | Version      | 5.0                                               |
 | Status       | Latest: 5.1.3 (SPEC-v5.0.md, 2026-11-30); 5.0.0 first released 29 September 2026; the current release is the first row of the [canon's version table](https://github.com/ilang-ai/ilang-spec#version-history) |
 | Category     | Open Specification                                |
-| Maintainer   | iLang Research · iLang Inc., Canada           |
+| Maintainer   | iLang Inc., Canada                            |
 | Published    | 2026                                              |
 | License      | MIT                                               |
 
@@ -553,7 +553,7 @@ a mobile app, a PDF, or an email. The two are complementary.
 ```
 MIT License
 
-Copyright (c) 2026 iLang Research · iLang Inc., Canada
+Copyright (c) 2026 iLang Inc., Canada
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the "Software"),
@@ -576,7 +576,7 @@ Full text in [LICENSE](LICENSE).
 
 **iLang** — *A protocol for human–AI communication.*
 
-Maintained by **iLang Research** · **iLang Inc.**, Canada · 2026
+Maintained by **iLang Inc.**, Canada · 2026
 
 [ilang.ai](https://ilang.ai) · [🤗 Hugging Face](https://huggingface.co/i-Lang) · [GitHub](https://github.com/ilang-ai) · [Reddit r/iLang](https://www.reddit.com/r/iLang/)
 

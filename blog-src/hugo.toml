@@ -9,7 +9,7 @@ enableRobotsTXT = false
 
 [params]
   description = "Building the native language of artificial intelligence. Stories from the iLang protocol team."
-  author = "Long Quan Zhu"
+  author = "iLang Inc."
   mainSite = "https://ilang.ai"
 
 [related]

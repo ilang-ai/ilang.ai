@@ -5,7 +5,7 @@ Source: https://ilang.ai/i-lang-vs-mcp/
 
 MCP connects AI to tools. iLang structures how AI understands instructions. Two protocols at different layers of the stack. Not competing, complementary.
 
-Updated 2026-09-14 · Designed by [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082) (Max, @SUN)
+Updated 2026-09-14 · Designed by iLang Inc.
 
 ## Two protocols, two layers
 
@@ -13,7 +13,7 @@ MCP (Model Context Protocol) and iLang solve different problems at different lay
 
 | Dimension | MCP | iLang |
 | --- | --- | --- |
-| Created by | Anthropic | iLang Research (open community) |
+| Created by | Anthropic | iLang Inc. (open community) |
 | Primary function | Connect AI to external tools and data sources | Structure communication between humans, AI, and agents |
 | Layer | Tool integration layer | Semantic instruction layer |
 | Requires | SDK, server implementation, API endpoints | Nothing. Text-native, paste into ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen or GLM |

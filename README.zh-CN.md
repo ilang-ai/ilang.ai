@@ -80,4 +80,4 @@ i.ilang.ai/https://任意网址
 
 ## 许可证
 
-MIT License. © 2026 iLang Research, iLang Inc., Canada.
+MIT License. © 2026 iLang Inc., Canada.

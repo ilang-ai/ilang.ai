@@ -44,4 +44,4 @@ ChatGPT ✅ | Claude ✅ | Gemini ✅ | DeepSeek ✅ | Kimi ✅ | Qwen ✅ | GLM
 
 ## Licença
 
-MIT License. © 2026 iLang Research, iLang Inc., Canada.
+MIT License. © 2026 iLang Inc., Canada.
