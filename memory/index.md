@@ -4,16 +4,16 @@ Mem-Forever is the memory layer of iLang: an iLang document that tells an AI age
 
 It implements MODULE::MEMORY of SPEC-v5.0.md Part I, which every runtime bundle carries, so an AI that has loaded iLang already knows the layout and the rules. This document is the product form: the same rules as one instruction block, with its IML form and its acceptance items. The template repository is github.com/ilang-ai/Mem-Forever; its README is the engineering book, and skills/mem-forever/SKILL.md is the normative text for an agent that has the repository open.
 
-- Version 3.3, 2026-11-30, MIT. DOI 10.5281/zenodo.24705184. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever
+- Version 3.3, 2026-11-30, MIT. DOI 10.5281/zenodo.24890077. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever
 - Template repository: https://github.com/ilang-ai/Mem-Forever (concept DOI 10.5281/zenodo.22865160)
-- Files: https://ilang.ai/memory/MEM-FOREVER.ilang.md (sha256 b708641b1c5526b669c2012811ae62048cb211e6719e5f3279ce88aba0450413), https://ilang.ai/memory/MEM-FOREVER.iml (sha256 7b33733c01d133af749d821cb4088c1072e7edae4f0a729ff59ef3fa7e4af269)
+- Files: https://ilang.ai/memory/MEM-FOREVER.ilang.md (sha256 eef2d134c6671934f97fd833d908f484a368f9d483d63cd7e2d4f074d09379c1), https://ilang.ai/memory/MEM-FOREVER.iml (sha256 724afcfdf843e59f8ae1ee74fcc82a8d293771e6988ebbe741c7527f2e728350)
 
 ## iLang
 
 ```
 ::ILANG::v5.0
 [TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-30][LANG:en]
-[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:active]
 ::STATE{@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat}
 ::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.2, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}
 ::STATE{@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py}
@@ -66,7 +66,7 @@ Compiled by the reference codec of IML (https://github.com/ilang-ai/iml-protocol
 #iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
 "[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-30][LANG:en]"
-"[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
+"[FROM:iLang Inc.][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat"
 :ST"@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.2, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks"
 :ST"@LAYOUT, entry:BRAIN.md, ledger:env/ledger.env, handoff:handoff/CURRENT.md, soul:soul/, index:memory/MEMORY.md, memories:memory/*.md, log:log/, card:rules/GRAMMAR-CARD.md, tool:tools/brain.py"
@@ -128,8 +128,8 @@ Line numbers are those of MEM-FOREVER.ilang.md.
    The opening marker: what follows is an iLang document, protocol version 5.0.
 2. `[TYPE:memory_layer][ID:ILANG-MEM-FOREVER][VERSION:3.3][DATE:2026-11-30][LANG:en]`
    The header: a memory-layer document named ILANG-MEM-FOREVER, version 3.3, dated 2026-11-30, written in English.
-3. `[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]`
-   The second header: from the author, @ai_chuhai, to the AI agent that loads it; the status is active.
+3. `[FROM:iLang Inc.][TO:@AGENT][STATUS:active]`
+   The second header: from the author, iLang Inc., to the AI agent that loads it; the status is active.
 4. `::STATE{@OWNER, kind:person, role:owner_of_the_brain, alias:the I in this chat}`
    Who the owner is: the person whose memory this is; "I" in the chat means the owner.
 5. `::STATE{@BRAIN, kind:private_git_repository, owner:@OWNER, template:github.com/ilang-ai/Mem-Forever, doi:10.5281/zenodo.22865160, release:3.3.2, module:SPEC-v5.0_Part_I_MODULE::MEMORY, paradigm:keys_derive_tasks}`

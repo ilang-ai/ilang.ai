@@ -305,7 +305,7 @@ const yes = (v) => v === true || /^(1|true|yes|y|media)$/i.test(String(v || '').
 
 // ------------------------------------------------------------------ the two published documents, from this site's own files
 const PRODUCTS = {
-  ilang_soul: { product: 'SOUL', version: '2.1', date: '2026-11-28', license: 'MIT', doi: '10.5281/zenodo.24641900', page: '/soul/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
+  ilang_soul: { product: 'SOUL', version: '2.1', date: '2026-11-28', license: 'MIT', doi: '10.5281/zenodo.24890077', page: '/soul/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
     canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/soul', files: { ilang: '/soul/SOUL.ilang.md', iml: '/soul/SOUL.iml' } },
   ilang_source_book: { product: 'Source Book', version: '2.10', date: '2026-11-28', license: 'MIT', doi: '10.5281/zenodo.24641900', page: '/source-book/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
     canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book', files: { ilang: '/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md', iml: '/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.iml' } },

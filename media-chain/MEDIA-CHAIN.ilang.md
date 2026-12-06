@@ -1,6 +1,6 @@
 ::ILANG::v5.0
 [TYPE:media_chain][ID:ILANG-MEDIA-CHAIN][VERSION:1.2][DATE:2026-11-18][LANG:en]
-[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:active]
 ::STATE{@OWNER, kind:person, role:owner_of_the_artifacts, alias:the I in this chat}
 ::STATE{@ARTIFACT, kind:media_file, targets:IMG_VID_AUD_of_SPEC-v4.1_§5.4, request:one_GEN_line_of_SPEC-v4.1_§4.4, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}
 ::STATE{@CHAIN, kind:the_GEN_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, before_the_platform_signs:a_PNG_text_chunk_or_XMP_inside_the_file, where_we_sign:one_C2PA_custom_assertion_in_JUMBF, no_C2PA_at_all:XMP_sidecar, reader:c2patool_and_any_PNG_or_XMP_reader}

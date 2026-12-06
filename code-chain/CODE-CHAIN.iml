@@ -1,7 +1,7 @@
 #iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
 "[TYPE:code_chain][ID:ILANG-CODE-CHAIN][VERSION:1.1][DATE:2026-11-19][LANG:en]"
-"[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
+"[FROM:iLang Inc.][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_repository, alias:the I in this chat"
 :ST"@ARTIFACT, kind:git_commit, act:one_change_to_a_repository, request:one_FACT_line_with_the_owner's_words_verbatim_and_the_change_in_one_clause, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4"
 :ST"@CHAIN, kind:the_request_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:the_last_six_lines_of_the_commit_message_after_one_blank_line:the_label_then_the_five, bound_by:the_commit_hash_and_a_signed_commit_when_the_repository_signs, reader:git_log_and_the_two_validators"

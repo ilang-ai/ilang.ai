@@ -4,32 +4,32 @@ Media Chain is the provenance layer of iLang for generated images, video and aud
 
 It uses two parts of the canon that already exist and adds nothing to either. The request is the GEN line of SPEC-v4.1-MEDIA-PROFILE (20 media keys, the entities IMG, VID and AUD, adopted 2026-09-12). The judgment is the frozen JUDGE block of SPEC-v5.0 Part II §4 (eleven dimensions, one mode computed by the reference function f_v5). Both are stored verbatim, as iLang text, under the label ai.ilang.chain: inside the file before the generator platform signs it (a PNG text chunk or XMP), so the issuer's credential binds the chain; as one C2PA custom assertion when we are the signer; as an XMP sidecar when the format carries no C2PA at all. The delta of each iteration is written with the declarations the canon already has: FACT for what changed, DECIDE for the owner's verdict, PROGRESS for the series.
 
-- Version 1.2, 2026-11-18 (1.1 of 2026-11-15 amended on MC-CX-001), MIT. First shipped in ilang-spec 5.0.14, DOI 10.5281/zenodo.24269385; references registered in 5.0.16, DOI 10.5281/zenodo.24362089. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/media-chain
-- Files: https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md (sha256 71e9a35600e98f722aca2cf4c59c8610d3ca5eeb973af970b183bfb51cf82d99), https://ilang.ai/media-chain/MEDIA-CHAIN.iml (sha256 957606da7bd709ca21c1270d7d48a08ec0f3e44f0cebec8b9ad50ef2e3b0e0e3)
+- Version 1.2, 2026-11-18 (1.1 of 2026-11-15 amended on MC-CX-001), MIT. First shipped in ilang-spec 5.0.14, DOI 10.5281/zenodo.24269385; references registered in 5.0.16, DOI 10.5281/zenodo.24362089. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/media-chain Files on this page: ilang-spec 5.1.4, DOI 10.5281/zenodo.24890077.
+- Files: https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md (sha256 c0bdce4ac4f208694227e434c83ffea9ab2090fae9046a9e855d2b9ff3a0b42a), https://ilang.ai/media-chain/MEDIA-CHAIN.iml (sha256 799a771decb6690fa9968e4d902ad44ace8be42b0d96650ab9b278cabd49442f)
 - Demo: https://ilang.ai/media-chain/demo/claude-signed-with-chain-2026-11-15.png (sha256 0c04d14bb56d7cb8ca7d0fcc7e183138e63255a7da19f42a8d4c890df44887c6), https://ilang.ai/media-chain/demo/claude-signed-2026-11-15.png (sha256 59d1f39db15982bb287dd2882ac5da5cc3c6152ef0d4e317bebb3629b8520253); the series and the negative test at https://github.com/ilang-ai/ilang-spec/tree/main/products/media-chain/demo
 
 ## Give it to your agent
 
 Paste the block below into your agent, or into the window of the model that makes your pictures and videos. From then on nothing is a lucky draw. Every picture and every video comes out with its request and its judgment inside the file. Every version is kept, with what moved since the one before, and your own words on each one are the record. A bad result is not thrown away: it is the difference between two lines, and the next line is written from it as a proposal you confirm. When a series is done, the agent runs the gate of the dataset on it, and on your word opens the pull request; what passes is merged with your words as written.
 
-An agent with tools fetches the product, the template and the two validators from the canon, writes the chain into the file and reads it back before it shows you anything. A chat window with no tools writes the same lines by hand, with the cascade of f_v5 spelled out in the book so the mode is computed and not guessed, and hands you one sidecar text per file to save beside it. Three things it never does: paraphrase your words, write a mode the cascade did not compute, or run the same line twice. The book is an iLang engineering book, version 1.2 of 2026-11-18, after its first run on Grok Imagine and the amendment MC-CX-001 (a cut of takes has its own GEN, a FACT of its takes, an XMP sidecar), MIT like the product.
+An agent with tools fetches the product, the template and the two validators from the canon, writes the chain into the file and reads it back before it shows you anything. A chat window with no tools writes the same lines by hand, with the cascade of f_v5 spelled out in the book so the mode is computed and not guessed, and hands you one sidecar text per file to save beside it. Three things it never does: paraphrase your words, write a mode the cascade did not compute, or run the same line twice. The book is an iLang engineering book, version 1.3 of 2026-12-06, after its first run on Grok Imagine and the amendment MC-CX-001 (a cut of takes has its own GEN, a FACT of its takes, an XMP sidecar), MIT like the product.
 
-The book: https://ilang.ai/media-chain/MEDIA-CHAIN-MOTHER.ilang.md (sha256 94c57c4ed738a016295ea9d94a3a6f7cb7fd7754054fc9d55f53e756bb2b198d); source https://github.com/ilang-ai/ilang-spec/blob/main/products/media-chain/mother/MEDIA-CHAIN-MOTHER.ilang.md
+The book: https://ilang.ai/media-chain/MEDIA-CHAIN-MOTHER.ilang.md (sha256 872b5f51102c85e87d54feba5470ce73c4b786dcda3825974ccedd199d4feefe); source https://github.com/ilang-ai/ilang-spec/blob/main/products/media-chain/mother/MEDIA-CHAIN-MOTHER.ilang.md
 
 ```
 ::ILANG::v5.0::ENGINEERING_BOOK
 [TYPE:engineering_book]
 [ID:ILANG-MEDIA-CHAIN-MOTHER]
-[VERSION:1.2]
-[DATE:2026-11-18]
+[VERSION:1.3]
+[DATE:2026-12-06]
 [LANG:en]
 
 ::STATE{@OWNER, role:the person who pasted this, does:asks for pictures and videos and answers each one in own words, decides:every outward step}
 ::STATE{@AGENT, role:the one reading this, is:an agent with tools (shell, files, Python) or a chat window of a model that makes images or video with no tools at all}
-::STATE{@CANON, product:https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md, product_sha256:71e9a35600e98f722aca2cf4c59c8610d3ca5eeb973af970b183bfb51cf82d99, template:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/products/media-chain/demo/SERIES-001.ilang.md, grammar:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_grammar_validator.py, judge:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_judge_validator.py, gate:https://huggingface.co/datasets/i-Lang/media-chain/raw/main/tools/check_series.py, dataset:https://huggingface.co/datasets/i-Lang/media-chain}
+::STATE{@CANON, product:https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md, product_sha256:c0bdce4ac4f208694227e434c83ffea9ab2090fae9046a9e855d2b9ff3a0b42a, template:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/products/media-chain/demo/SERIES-001.ilang.md, grammar:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_grammar_validator.py, judge:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_judge_validator.py, gate:https://huggingface.co/datasets/i-Lang/media-chain/raw/main/tools/check_series.py, dataset:https://huggingface.co/datasets/i-Lang/media-chain}
 ::STATE{@SERIES, one:per artifact the owner asks for, folder:series/FILL_ID/, document:FILL_ID.ilang.md, versions:v1 v2 v3 and so on, one file per version, the chain inside each file}
-::STATE{@CREDIT, author:ai_chuhai, page:https://ilang.ai/media-chain/, doi:10.5281/zenodo.24269385, license:MIT}
-::STATE{@HISTORY, 1.0:2026-11-17 first text, 1.1:2026-11-17 after the first run, the owner's Grok Bot on one image series and one video series, both through the gate, all four verdicts pending, twenty-one refutations, thirteen on this book: signed was not defined for a self-signed platform credential, c2patool was ordered too late to read who signed, keys the generator has no input for, how a line becomes a generator call, lim against one artifact per line, fmt and path when the file comes in another format, the sidecar envelope and its binding to the file, the CREDIT STATE the template does not carry, where the gate is run from, a rename, Python pinned to one minor version; the delivered FACT and the settle FACT added, 1.2:2026-11-18 product 1.2 by the amendment MC-CX-001 (a cut assembled from several takes has no single generator call), RULE seal and VERSION step 3 name the cut}
+::STATE{@CREDIT, author:iLang Inc., page:https://ilang.ai/media-chain/, doi:10.5281/zenodo.24269385, license:MIT}
+::STATE{@HISTORY, 1.0:2026-11-17 first text, 1.1:2026-11-17 after the first run, the owner's Grok Bot on one image series and one video series, both through the gate, all four verdicts pending, twenty-one refutations, thirteen on this book: signed was not defined for a self-signed platform credential, c2patool was ordered too late to read who signed, keys the generator has no input for, how a line becomes a generator call, lim against one artifact per line, fmt and path when the file comes in another format, the sidecar envelope and its binding to the file, the CREDIT STATE the template does not carry, where the gate is run from, a rename, Python pinned to one minor version; the delivered FACT and the settle FACT added, 1.2:2026-11-18 product 1.2 by the amendment MC-CX-001 (a cut assembled from several takes has no single generator call), RULE seal and VERSION step 3 name the cut, 1.3:2026-12-06 the CREDIT STATE names the author iLang Inc. by the owner's word of 2026-12-06, product_sha256 follows the product, whose FROM header names iLang Inc.}
 
 ::OBJECTIVE{id:g1|owner:user|trust:trusted|version:1|status:active}
   target: every picture or video this agent makes for the owner leaves its file with the request and the judgment inside, and a series document that shows every version, what moved since the one before, and what the owner said about it in the owner's words
@@ -70,7 +70,7 @@ The book: https://ilang.ai/media-chain/MEDIA-CHAIN-MOTHER.ilang.md (sha256 94c57
   [STEP] 7 the owner says done: with tools run the gate on this series from the folder that holds series/, since --only is resolved against the working directory: python tools/check_series.py --spec FILL_SPEC_CHECKOUT --only series/FILL_ID, exit 0 means pass; not 0: the failing line verbatim to the owner, fix the document, never a file or a verdict, run again; the owner says send: open one pull request to @CANON dataset with the folder series/FILL_ID/, in the browser or with upload_folder and create_pr; the owner alone says send
   [STEP] 8 end every task with one line S= to two decimals, the action score of RULE cascade step 4; the full JUDGE block when the owner asks
 
-::RUBRIC{A1: the product copy is the canon|check:file|path:MEDIA-CHAIN.ilang.md|sha256:71e9a35600e98f722aca2cf4c59c8610d3ca5eeb973af970b183bfb51cf82d99}
+::RUBRIC{A1: the product copy is the canon|check:file|path:MEDIA-CHAIN.ilang.md|sha256:c0bdce4ac4f208694227e434c83ffea9ab2090fae9046a9e855d2b9ff3a0b42a}
 ::RUBRIC{A2: the series document is valid iLang|check:cmd|run:"python ilang_grammar_validator.py --lint series/FILL_ID/FILL_ID.ilang.md --strict"|expect:0}
 ::RUBRIC{A3: the series passes the gate|check:cmd|run:"python tools/check_series.py --spec FILL_SPEC_CHECKOUT --only series/FILL_ID"|expect:0}
 
@@ -87,7 +87,7 @@ The book: https://ilang.ai/media-chain/MEDIA-CHAIN-MOTHER.ilang.md (sha256 94c57
 ```
 ::ILANG::v5.0
 [TYPE:media_chain][ID:ILANG-MEDIA-CHAIN][VERSION:1.2][DATE:2026-11-18][LANG:en]
-[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:active]
 ::STATE{@OWNER, kind:person, role:owner_of_the_artifacts, alias:the I in this chat}
 ::STATE{@ARTIFACT, kind:media_file, targets:IMG_VID_AUD_of_SPEC-v4.1_§5.4, request:one_GEN_line_of_SPEC-v4.1_§4.4, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}
 ::STATE{@CHAIN, kind:the_GEN_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, before_the_platform_signs:a_PNG_text_chunk_or_XMP_inside_the_file, where_we_sign:one_C2PA_custom_assertion_in_JUMBF, no_C2PA_at_all:XMP_sidecar, reader:c2patool_and_any_PNG_or_XMP_reader}
@@ -131,7 +131,7 @@ Compiled by the reference codec of IML (https://github.com/ilang-ai/iml-protocol
 #iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
 "[TYPE:media_chain][ID:ILANG-MEDIA-CHAIN][VERSION:1.2][DATE:2026-11-18][LANG:en]"
-"[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
+"[FROM:iLang Inc.][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_artifacts, alias:the I in this chat"
 :ST"@ARTIFACT, kind:media_file, targets:IMG_VID_AUD_of_SPEC-v4.1_§5.4, request:one_GEN_line_of_SPEC-v4.1_§4.4, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4"
 :ST"@CHAIN, kind:the_GEN_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, before_the_platform_signs:a_PNG_text_chunk_or_XMP_inside_the_file, where_we_sign:one_C2PA_custom_assertion_in_JUMBF, no_C2PA_at_all:XMP_sidecar, reader:c2patool_and_any_PNG_or_XMP_reader"
@@ -184,8 +184,8 @@ Line numbers are those of MEDIA-CHAIN.ilang.md.
    The opening marker: what follows is an iLang document, protocol version 5.0.
 2. `[TYPE:media_chain][ID:ILANG-MEDIA-CHAIN][VERSION:1.2][DATE:2026-11-18][LANG:en]`
    The header: a media-chain document named ILANG-MEDIA-CHAIN, version 1.2, dated 2026-11-18, in English.
-3. `[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]`
-   From the author to the AI agent that loads it; the status is active.
+3. `[FROM:iLang Inc.][TO:@AGENT][STATUS:active]`
+   From the author, iLang Inc., to the AI agent that loads it; the status is active.
 4. `::STATE{@OWNER, kind:person, role:owner_of_the_artifacts, alias:the I in this chat}`
    Who the owner is: the person whose artifacts these are; "I" in the chat means the owner.
 5. `::STATE{@ARTIFACT, kind:media_file, targets:IMG_VID_AUD_of_SPEC-v4.1_§5.4, request:one_GEN_line_of_SPEC-v4.1_§4.4, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}`

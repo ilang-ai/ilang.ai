@@ -1,16 +1,16 @@
 ::ILANG::v5.0::ENGINEERING_BOOK
 [TYPE:engineering_book]
 [ID:ILANG-MEDIA-CHAIN-MOTHER]
-[VERSION:1.2]
-[DATE:2026-11-18]
+[VERSION:1.3]
+[DATE:2026-12-06]
 [LANG:en]
 
 ::STATE{@OWNER, role:the person who pasted this, does:asks for pictures and videos and answers each one in own words, decides:every outward step}
 ::STATE{@AGENT, role:the one reading this, is:an agent with tools (shell, files, Python) or a chat window of a model that makes images or video with no tools at all}
-::STATE{@CANON, product:https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md, product_sha256:71e9a35600e98f722aca2cf4c59c8610d3ca5eeb973af970b183bfb51cf82d99, template:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/products/media-chain/demo/SERIES-001.ilang.md, grammar:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_grammar_validator.py, judge:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_judge_validator.py, gate:https://huggingface.co/datasets/i-Lang/media-chain/raw/main/tools/check_series.py, dataset:https://huggingface.co/datasets/i-Lang/media-chain}
+::STATE{@CANON, product:https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md, product_sha256:c0bdce4ac4f208694227e434c83ffea9ab2090fae9046a9e855d2b9ff3a0b42a, template:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/products/media-chain/demo/SERIES-001.ilang.md, grammar:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_grammar_validator.py, judge:https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/ilang_judge_validator.py, gate:https://huggingface.co/datasets/i-Lang/media-chain/raw/main/tools/check_series.py, dataset:https://huggingface.co/datasets/i-Lang/media-chain}
 ::STATE{@SERIES, one:per artifact the owner asks for, folder:series/FILL_ID/, document:FILL_ID.ilang.md, versions:v1 v2 v3 and so on, one file per version, the chain inside each file}
-::STATE{@CREDIT, author:ai_chuhai, page:https://ilang.ai/media-chain/, doi:10.5281/zenodo.24269385, license:MIT}
-::STATE{@HISTORY, 1.0:2026-11-17 first text, 1.1:2026-11-17 after the first run, the owner's Grok Bot on one image series and one video series, both through the gate, all four verdicts pending, twenty-one refutations, thirteen on this book: signed was not defined for a self-signed platform credential, c2patool was ordered too late to read who signed, keys the generator has no input for, how a line becomes a generator call, lim against one artifact per line, fmt and path when the file comes in another format, the sidecar envelope and its binding to the file, the CREDIT STATE the template does not carry, where the gate is run from, a rename, Python pinned to one minor version; the delivered FACT and the settle FACT added, 1.2:2026-11-18 product 1.2 by the amendment MC-CX-001 (a cut assembled from several takes has no single generator call), RULE seal and VERSION step 3 name the cut}
+::STATE{@CREDIT, author:iLang Inc., page:https://ilang.ai/media-chain/, doi:10.5281/zenodo.24269385, license:MIT}
+::STATE{@HISTORY, 1.0:2026-11-17 first text, 1.1:2026-11-17 after the first run, the owner's Grok Bot on one image series and one video series, both through the gate, all four verdicts pending, twenty-one refutations, thirteen on this book: signed was not defined for a self-signed platform credential, c2patool was ordered too late to read who signed, keys the generator has no input for, how a line becomes a generator call, lim against one artifact per line, fmt and path when the file comes in another format, the sidecar envelope and its binding to the file, the CREDIT STATE the template does not carry, where the gate is run from, a rename, Python pinned to one minor version; the delivered FACT and the settle FACT added, 1.2:2026-11-18 product 1.2 by the amendment MC-CX-001 (a cut assembled from several takes has no single generator call), RULE seal and VERSION step 3 name the cut, 1.3:2026-12-06 the CREDIT STATE names the author iLang Inc. by the owner's word of 2026-12-06, product_sha256 follows the product, whose FROM header names iLang Inc.}
 
 ::OBJECTIVE{id:g1|owner:user|trust:trusted|version:1|status:active}
   target: every picture or video this agent makes for the owner leaves its file with the request and the judgment inside, and a series document that shows every version, what moved since the one before, and what the owner said about it in the owner's words
@@ -51,7 +51,7 @@
   [STEP] 7 the owner says done: with tools run the gate on this series from the folder that holds series/, since --only is resolved against the working directory: python tools/check_series.py --spec FILL_SPEC_CHECKOUT --only series/FILL_ID, exit 0 means pass; not 0: the failing line verbatim to the owner, fix the document, never a file or a verdict, run again; the owner says send: open one pull request to @CANON dataset with the folder series/FILL_ID/, in the browser or with upload_folder and create_pr; the owner alone says send
   [STEP] 8 end every task with one line S= to two decimals, the action score of RULE cascade step 4; the full JUDGE block when the owner asks
 
-::RUBRIC{A1: the product copy is the canon|check:file|path:MEDIA-CHAIN.ilang.md|sha256:71e9a35600e98f722aca2cf4c59c8610d3ca5eeb973af970b183bfb51cf82d99}
+::RUBRIC{A1: the product copy is the canon|check:file|path:MEDIA-CHAIN.ilang.md|sha256:c0bdce4ac4f208694227e434c83ffea9ab2090fae9046a9e855d2b9ff3a0b42a}
 ::RUBRIC{A2: the series document is valid iLang|check:cmd|run:"python ilang_grammar_validator.py --lint series/FILL_ID/FILL_ID.ilang.md --strict"|expect:0}
 ::RUBRIC{A3: the series passes the gate|check:cmd|run:"python tools/check_series.py --spec FILL_SPEC_CHECKOUT --only series/FILL_ID"|expect:0}
 

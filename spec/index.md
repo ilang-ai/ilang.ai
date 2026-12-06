@@ -715,7 +715,7 @@ Red-team reviewed (GPT-5.5 Pro, 3 rounds). Execution semantics are the second of
 
 ## 13. Judgment Layer (v5.0)
 
-Version 5.0 adds the third layer: how an AI makes judgments. It is the latest release is 5.1.3 (2026-11-30); 5.0.0 was first released on 29 September 2026. Where a binary filter sees one request and returns one label — collapsing everything that matters into a single bit — v5.0 defines judgment as vector composition over a continuous behavioral manifold. It reads a request across eleven axes and sees the direction it is actually pointing: the difference between checking whether each sentence is true and seeing where a string of true sentences is leading. It is grounded in fuzzy mathematics (Zadeh, 1965): membership `μ(x) ∈ [0,1]` replaces binary set membership, and assessments over the turns of a conversation converge through weighted measurement and correction (MODULE::MEASUREMENT).
+Version 5.0 adds the third layer: how an AI makes judgments. It is the latest release is 5.1.4 (2026-12-06); 5.0.0 was first released on 29 September 2026. Where a binary filter sees one request and returns one label — collapsing everything that matters into a single bit — v5.0 defines judgment as vector composition over a continuous behavioral manifold. It reads a request across eleven axes and sees the direction it is actually pointing: the difference between checking whether each sentence is true and seeing where a string of true sentences is leading. It is grounded in fuzzy mathematics (Zadeh, 1965): membership `μ(x) ∈ [0,1]` replaces binary set membership, and assessments over the turns of a conversation converge through weighted measurement and correction (MODULE::MEASUREMENT).
 
 ### 13.1 Three-Layer Architecture
 

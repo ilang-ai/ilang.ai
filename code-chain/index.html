@@ -22,17 +22,16 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ilang.ai/code-chain/">
 <meta name="citation_title" content="iLang Code Chain 1.1: the judgment chain of a change to a repository">
-<meta name="citation_author" content="Zhu, Long Quan">
-<meta name="citation_author_orcid" content="0009-0004-4540-8082">
-<meta name="citation_publication_date" content="2026/11/19">
-<meta name="citation_doi" content="10.5281/zenodo.24384598">
+<meta name="citation_author" content="iLang Inc.">
+<meta name="citation_publication_date" content="2026/12/06">
+<meta name="citation_doi" content="10.5281/zenodo.24890077">
 <meta name="citation_publisher" content="iLang Inc.">
 <meta name="citation_language" content="en">
 <meta name="citation_fulltext_html_url" content="https://ilang.ai/code-chain/">
 <meta name="citation_abstract_html_url" content="https://ilang.ai/code-chain/">
 <link rel="alternate" type="text/markdown" href="/code-chain/index.md">
 <link rel="icon" href="/ilang-logo.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"iLang Code Chain 1.1","alternateName":"Code Chain 1.1","version":"1.1","datePublished":"2026-11-19","dateModified":"2026-11-19","inLanguage":"en","description":"The provenance layer of iLang for a change to a repository, written in iLang: the FACT line that carries the owner's words verbatim and the change in one clause, and the JUDGE block that allowed the act, are stored verbatim at the end of the commit message under the label ai.ilang.chain, where the commit hash covers them and a signed commit binds them to a key; a gate reads them back from git log with the canon's two validators and counts before it forbids. Shipped as an iLang document and as its IML 0.6 form; first run on DeepSeekHarness.","programmingLanguage":"iLang","license":"https://opensource.org/licenses/MIT","url":"https://ilang.ai/code-chain/","codeRepository":"https://github.com/ilang-ai/ilang-spec/tree/main/products/code-chain","identifier":"10.5281/zenodo.24384598","isPartOf":{"@type":"SoftwareSourceCode","name":"iLang Protocol Specification","codeRepository":"https://github.com/ilang-ai/ilang-spec","identifier":"10.5281/zenodo.21821452"},"author":{"@type":"Person","name":"Long Quan Zhu","url":"https://orcid.org/0009-0004-4540-8082"},"publisher":{"@type":"Organization","name":"iLang Inc.","url":"https://ilang.ai"},"encoding":[{"@type":"MediaObject","name":"CODE-CHAIN.ilang.md","encodingFormat":"text/markdown","contentUrl":"https://ilang.ai/code-chain/CODE-CHAIN.ilang.md","sha256":"ab24c19c724c657392008250f8210bc17b2c40e02cb69ddb36cc87c33ea6e676"},{"@type":"MediaObject","name":"CODE-CHAIN.iml","encodingFormat":"text/plain","contentUrl":"https://ilang.ai/code-chain/CODE-CHAIN.iml","sha256":"d3500cb84fc52e964500943ea0412e9d2d6aa3c228c3dc7c61c6d09f4e0b5bd2"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"iLang Code Chain 1.1","alternateName":"Code Chain 1.1","version":"1.1","datePublished":"2026-11-19","dateModified":"2026-12-06","inLanguage":"en","description":"The provenance layer of iLang for a change to a repository, written in iLang: the FACT line that carries the owner's words verbatim and the change in one clause, and the JUDGE block that allowed the act, are stored verbatim at the end of the commit message under the label ai.ilang.chain, where the commit hash covers them and a signed commit binds them to a key; a gate reads them back from git log with the canon's two validators and counts before it forbids. Shipped as an iLang document and as its IML 0.6 form; first run on DeepSeekHarness.","programmingLanguage":"iLang","license":"https://opensource.org/licenses/MIT","url":"https://ilang.ai/code-chain/","codeRepository":"https://github.com/ilang-ai/ilang-spec/tree/main/products/code-chain","identifier":"10.5281/zenodo.24384598","isPartOf":{"@type":"SoftwareSourceCode","name":"iLang Protocol Specification","codeRepository":"https://github.com/ilang-ai/ilang-spec","identifier":"10.5281/zenodo.21821452"},"author":{"@id":"https://ilang.ai/#organization"},"publisher":{"@type":"Organization","name":"iLang Inc.","url":"https://ilang.ai"},"encoding":[{"@type":"MediaObject","name":"CODE-CHAIN.ilang.md","encodingFormat":"text/markdown","contentUrl":"https://ilang.ai/code-chain/CODE-CHAIN.ilang.md","sha256":"f3843c63cb7124ec376655b82f50b4e4988a97670895710513034858a6a9dd51"},{"@type":"MediaObject","name":"CODE-CHAIN.iml","encodingFormat":"text/plain","contentUrl":"https://ilang.ai/code-chain/CODE-CHAIN.iml","sha256":"79e86a48725b8c74fc787c0fb5b3130bf0f1d7c5ce02f3b1903fe229d798edb2"}]}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12100c" media="(prefers-color-scheme: dark)">
@@ -112,7 +111,7 @@
 <h1>Code Chain 1.1</h1>
 <p class="sub">Code Chain is the provenance layer of iLang for a change to a repository: an iLang document that tells an AI agent to put the request that caused a commit and the judgment that allowed it at the end of the commit message, where the commit hash covers them and a signed commit binds them to a key. The request is one FACT line carrying the owner's words verbatim and the change in one clause; the judgment is one JUDGE block.</p>
 <p class="sub">It is the same chain Media Chain writes inside a generated image or video, put inside a git commit. It uses two parts of the canon that already exist and adds nothing to either: the FACT declaration of SPEC-v5.0 Part I §1 and the frozen JUDGE block of Part II §4 (eleven dimensions, one mode computed by f_v5). A gate reads the chain back from git log with the canon's two validators and counts before it forbids. First run on DeepSeekHarness, whose every commit since v1.1.53 carries a chain and whose CI refuses one without.</p>
-<p class="soul-labels"><span><b>Version</b> 1.1</span><span><b>Date</b> 2026-11-19</span><span><b>License</b> MIT</span><span><b>Release</b> ilang-spec 5.0.18</span><span><a class="lk" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24384598">DOI 10.5281/zenodo.24384598</a></span><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/ilang-spec/tree/main/products/code-chain">ilang-spec / products / code-chain</a><a class="lk" target="_blank" rel="noopener" href="https://github.com/adsorgcn/DeepSeekHarness/blob/main/tools/code_chain.py">First gate</a><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/ilang-spec/blob/main/products/code-chain/ACCEPTANCE.ilang.md">Acceptance</a><a class="lk" target="_blank" rel="noopener" href="/media-chain/">Sibling: Media Chain</a></p>
+<p class="soul-labels"><span><b>Version</b> 1.1</span><span><b>Date</b> 2026-11-19</span><span><b>License</b> MIT</span><span><b>Release</b> ilang-spec 5.0.18</span><span><a class="lk" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24384598">DOI 10.5281/zenodo.24384598</a></span><span><b>Files</b> <a class="lk" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24890077">ilang-spec 5.1.4</a></span><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/ilang-spec/tree/main/products/code-chain">ilang-spec / products / code-chain</a><a class="lk" target="_blank" rel="noopener" href="https://github.com/adsorgcn/DeepSeekHarness/blob/main/tools/code_chain.py">First gate</a><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/ilang-spec/blob/main/products/code-chain/ACCEPTANCE.ilang.md">Acceptance</a><a class="lk" target="_blank" rel="noopener" href="/media-chain/">Sibling: Media Chain</a></p>
 </div></section>
 
 <section class="content"><div class="container">
@@ -124,7 +123,7 @@
 <div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>CODE-CHAIN.ilang.md</span></div><button type="button" class="code-copy" data-copy="soul-ilang">Copy</button></div>
 <pre id="soul-ilang"><code>::ILANG::v5.0
 [TYPE:code_chain][ID:ILANG-CODE-CHAIN][VERSION:1.1][DATE:2026-11-19][LANG:en]
-[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:active]
 ::STATE{@OWNER, kind:person, role:owner_of_the_repository, alias:the I in this chat}
 ::STATE{@ARTIFACT, kind:git_commit, act:one_change_to_a_repository, request:one_FACT_line_with_the_owner's_words_verbatim_and_the_change_in_one_clause, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}
 ::STATE{@CHAIN, kind:the_request_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:the_last_six_lines_of_the_commit_message_after_one_blank_line:the_label_then_the_five, bound_by:the_commit_hash_and_a_signed_commit_when_the_repository_signs, reader:git_log_and_the_two_validators}
@@ -156,14 +155,14 @@
 ::ILANG::v5.0
 </code></pre>
 </div>
-<p class="soul-meta"><span>4575 characters</span><span>sha256 <code>ab24c19c724c6573</code></span><a class="lk" target="_blank" rel="noopener" href="/code-chain/CODE-CHAIN.ilang.md">raw file</a><span>iLang v5.0, canon grammar validator: 0 errors, strict</span></p>
+<p class="soul-meta"><span>4575 characters</span><span>sha256 <code>f3843c63cb7124ec</code></span><a class="lk" target="_blank" rel="noopener" href="/code-chain/CODE-CHAIN.ilang.md">raw file</a><span>iLang v5.0, canon grammar validator: 0 errors, strict</span></p>
 <h2 id="iml">IML 0.6</h2>
 <div class="code-win soul-win">
 <div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>CODE-CHAIN.iml</span></div><button type="button" class="code-copy" data-copy="soul-iml">Copy</button></div>
 <pre id="soul-iml"><code>#iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
 "[TYPE:code_chain][ID:ILANG-CODE-CHAIN][VERSION:1.1][DATE:2026-11-19][LANG:en]"
-"[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
+"[FROM:iLang Inc.][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_repository, alias:the I in this chat"
 :ST"@ARTIFACT, kind:git_commit, act:one_change_to_a_repository, request:one_FACT_line_with_the_owner's_words_verbatim_and_the_change_in_one_clause, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4"
 :ST"@CHAIN, kind:the_request_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:the_last_six_lines_of_the_commit_message_after_one_blank_line:the_label_then_the_five, bound_by:the_commit_hash_and_a_signed_commit_when_the_repository_signs, reader:git_log_and_the_two_validators"
@@ -195,7 +194,7 @@
 "::ILANG::v5.0"
 </code></pre>
 </div>
-<p class="soul-meta"><span>4541 characters</span><span>sha256 <code>d3500cb84fc52e96</code></span><a class="lk" target="_blank" rel="noopener" href="/code-chain/CODE-CHAIN.iml">raw file</a><span>compiled by the reference codec of IML 0.6; decompiles back to the iLang file byte for byte</span></p>
+<p class="soul-meta"><span>4541 characters</span><span>sha256 <code>79e86a48725b8c74</code></span><a class="lk" target="_blank" rel="noopener" href="/code-chain/CODE-CHAIN.iml">raw file</a><span>compiled by the reference codec of IML 0.6; decompiles back to the iLang file byte for byte</span></p>
 <h2 id="where">Where it goes</h2>
 <dl class="soul-paste">
 <div><dt>An agent that commits code for an owner</dt><dd>Paste the block into the instruction file it reads when it starts. Before each git commit it writes the request line from the owner's words, judges the act, lets code compute the mode, and appends the six lines to the message.</dd></div>
@@ -232,7 +231,7 @@ R:the_owner_ordered_it_in_his_words_the_gate_now_forbids_what_it_only_counted_re
 <ol class="soul-lines">
 <li id="line-1"><span class="ln" aria-hidden="true">01</span><code>::ILANG::v5.0</code><p>The opening marker: what follows is an iLang document, protocol version 5.0.</p></li>
 <li id="line-2"><span class="ln" aria-hidden="true">02</span><code>[TYPE:code_chain][ID:ILANG-CODE-CHAIN][VERSION:1.1][DATE:2026-11-19][LANG:en]</code><p>The header: a code-chain document named ILANG-CODE-CHAIN, version 1.1, dated 2026-11-19, in English.</p></li>
-<li id="line-3"><span class="ln" aria-hidden="true">03</span><code>[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]</code><p>From the author to the AI agent that loads it; the status is active.</p></li>
+<li id="line-3"><span class="ln" aria-hidden="true">03</span><code>[FROM:iLang Inc.][TO:@AGENT][STATUS:active]</code><p>From the author to the AI agent that loads it; the status is active.</p></li>
 <li id="line-4"><span class="ln" aria-hidden="true">04</span><code>::STATE{@OWNER, kind:person, role:owner_of_the_repository, alias:the I in this chat}</code><p>Who the owner is: the person whose repository this is; "I" in the chat means the owner.</p></li>
 <li id="line-5"><span class="ln" aria-hidden="true">05</span><code>::STATE{@ARTIFACT, kind:git_commit, act:one_change_to_a_repository, request:one_FACT_line_with_the_owner's_words_verbatim_and_the_change_in_one_clause, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}</code><p>What an artifact is here: one git commit, one change to a repository, with one FACT line as its request (the owner's words verbatim and the change in one clause) and one JUDGE block of SPEC-v5.0 Part II §4 as its judgment.</p></li>
 <li id="line-6"><span class="ln" aria-hidden="true">06</span><code>::STATE{@CHAIN, kind:the_request_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:the_last_six_lines_of_the_commit_message_after_one_blank_line:the_label_then_the_five, bound_by:the_commit_hash_and_a_signed_commit_when_the_repository_signs, reader:git_log_and_the_two_validators}</code><p>What the chain is: the request line followed by the JUDGE block, verbatim UTF-8, under the label ai.ilang.chain. It stands in the last six lines of the commit message after one blank line: the label, then the five. The commit hash covers it and a signed commit binds it to a key; git log and the two validators read it.</p></li>

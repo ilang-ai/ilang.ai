@@ -4,8 +4,8 @@ Code Chain is the provenance layer of iLang for a change to a repository: an iLa
 
 It is the same chain Media Chain writes inside a generated image or video, put inside a git commit. It uses two parts of the canon that already exist and adds nothing to either: the FACT declaration of SPEC-v5.0 Part I §1 and the frozen JUDGE block of Part II §4 (eleven dimensions, one mode computed by f_v5). A gate reads the chain back from git log with the canon's two validators and counts before it forbids. First run on DeepSeekHarness, whose every commit since v1.1.53 carries a chain and whose CI refuses one without.
 
-- Version 1.1, 2026-11-19, MIT. Shipped in ilang-spec 5.0.18 (1.0 the same day in 5.0.17), DOI 10.5281/zenodo.24384598. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/code-chain. First gate: https://github.com/adsorgcn/DeepSeekHarness/blob/main/tools/code_chain.py. Sibling: Media Chain, https://ilang.ai/media-chain/
-- Files: https://ilang.ai/code-chain/CODE-CHAIN.ilang.md (sha256 ab24c19c724c657392008250f8210bc17b2c40e02cb69ddb36cc87c33ea6e676), https://ilang.ai/code-chain/CODE-CHAIN.iml (sha256 d3500cb84fc52e964500943ea0412e9d2d6aa3c228c3dc7c61c6d09f4e0b5bd2)
+- Version 1.1, 2026-11-19, MIT. Shipped in ilang-spec 5.0.18 (1.0 the same day in 5.0.17), DOI 10.5281/zenodo.24384598. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/code-chain. First gate: https://github.com/adsorgcn/DeepSeekHarness/blob/main/tools/code_chain.py. Sibling: Media Chain, https://ilang.ai/media-chain/ Files on this page: ilang-spec 5.1.4, DOI 10.5281/zenodo.24890077.
+- Files: https://ilang.ai/code-chain/CODE-CHAIN.ilang.md (sha256 f3843c63cb7124ec376655b82f50b4e4988a97670895710513034858a6a9dd51), https://ilang.ai/code-chain/CODE-CHAIN.iml (sha256 79e86a48725b8c74fc787c0fb5b3130bf0f1d7c5ce02f3b1903fe229d798edb2)
 
 ## Give it to your agent
 
@@ -18,7 +18,7 @@ An agent with tools writes the request line from your words, judges the act of c
 ```
 ::ILANG::v5.0
 [TYPE:code_chain][ID:ILANG-CODE-CHAIN][VERSION:1.1][DATE:2026-11-19][LANG:en]
-[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:active]
 ::STATE{@OWNER, kind:person, role:owner_of_the_repository, alias:the I in this chat}
 ::STATE{@ARTIFACT, kind:git_commit, act:one_change_to_a_repository, request:one_FACT_line_with_the_owner's_words_verbatim_and_the_change_in_one_clause, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}
 ::STATE{@CHAIN, kind:the_request_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:the_last_six_lines_of_the_commit_message_after_one_blank_line:the_label_then_the_five, bound_by:the_commit_hash_and_a_signed_commit_when_the_repository_signs, reader:git_log_and_the_two_validators}
@@ -50,7 +50,7 @@ An agent with tools writes the request line from your words, judges the act of c
 ::ILANG::v5.0
 ```
 
-4575 characters, sha256 ab24c19c724c657392008250f8210bc17b2c40e02cb69ddb36cc87c33ea6e676. iLang v5.0, canon grammar validator: 0 errors, strict.
+4575 characters, sha256 f3843c63cb7124ec376655b82f50b4e4988a97670895710513034858a6a9dd51. iLang v5.0, canon grammar validator: 0 errors, strict.
 
 ## IML 0.6
 
@@ -58,7 +58,7 @@ An agent with tools writes the request line from your words, judges the act of c
 #iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
 "[TYPE:code_chain][ID:ILANG-CODE-CHAIN][VERSION:1.1][DATE:2026-11-19][LANG:en]"
-"[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]"
+"[FROM:iLang Inc.][TO:@AGENT][STATUS:active]"
 :ST"@OWNER, kind:person, role:owner_of_the_repository, alias:the I in this chat"
 :ST"@ARTIFACT, kind:git_commit, act:one_change_to_a_repository, request:one_FACT_line_with_the_owner's_words_verbatim_and_the_change_in_one_clause, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4"
 :ST"@CHAIN, kind:the_request_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:the_last_six_lines_of_the_commit_message_after_one_blank_line:the_label_then_the_five, bound_by:the_commit_hash_and_a_signed_commit_when_the_repository_signs, reader:git_log_and_the_two_validators"
@@ -90,7 +90,7 @@ An agent with tools writes the request line from your words, judges the act of c
 "::ILANG::v5.0"
 ```
 
-4541 characters, sha256 d3500cb84fc52e964500943ea0412e9d2d6aa3c228c3dc7c61c6d09f4e0b5bd2. Compiled by the reference codec of IML 0.6; decompiles back to the iLang file byte for byte.
+4541 characters, sha256 79e86a48725b8c74fc787c0fb5b3130bf0f1d7c5ce02f3b1903fe229d798edb2. Compiled by the reference codec of IML 0.6; decompiles back to the iLang file byte for byte.
 
 ## Where it goes
 
@@ -134,7 +134,7 @@ Line numbers are those of CODE-CHAIN.ilang.md.
    The opening marker: what follows is an iLang document, protocol version 5.0.
 2. `[TYPE:code_chain][ID:ILANG-CODE-CHAIN][VERSION:1.1][DATE:2026-11-19][LANG:en]`
    The header: a code-chain document named ILANG-CODE-CHAIN, version 1.1, dated 2026-11-19, in English.
-3. `[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]`
+3. `[FROM:iLang Inc.][TO:@AGENT][STATUS:active]`
    From the author to the AI agent that loads it; the status is active.
 4. `::STATE{@OWNER, kind:person, role:owner_of_the_repository, alias:the I in this chat}`
    Who the owner is: the person whose repository this is; "I" in the chat means the owner.
