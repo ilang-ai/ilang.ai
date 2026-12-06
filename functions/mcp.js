@@ -40,7 +40,7 @@ const LOOKUP_OUT = { type: 'object',
         source_url: { type: 'string' } },
       required: ['type', 'name', 'alias', 'category', 'meaning', 'values', 'source_url'] } } },
   required: ['query', 'not_found', 'matches'] };
-const SERVER = { name: 'ilang', version: '2.5.1', title: 'iLang' };
+const SERVER = { name: 'ilang', version: '2.5.2', title: 'iLang' };
 const RAW = 'https://runtime.ilang.app/';
 // The prompt "ilang" is a message the user sends by choosing it; PREAMBLE heads what ilang_runtime returns.
 // Neither tells the model how to behave: they say what the text is.
@@ -86,7 +86,7 @@ const TOOLS = [
     description: 'Return iLang runtime lite: the two syntaxes, the verb table (88 verbs with their 13 Greek aliases), the 29 modifiers, the error codes, ' +
       'the declaration body forms, the registry of 33 declarations and the entity registry (25 entities), taken word for word from the canon\'s full runtime ' +
       'and checked against its sha256. About 19,000 characters, where ilang_runtime returns about 112,000. Enough to write iLang and check it with ilang_validate; ' +
-      'it leaves out the execution and judgment layers, so load ilang_runtime when a task needs them.',
+      'the execution and judgment layers it leaves out are in ilang_runtime.',
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: LITE_META },
   { name: 'ilang_full', title: 'Read the full iLang text',
@@ -103,28 +103,28 @@ const TOOLS = [
     outputSchema: VALIDATE_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_lookup', title: 'iLang dictionary lookup',
-    description: '[GET:@DICT|whr=q=term]=>[Ω] Look up an iLang verb, modifier, entity or declaration by name, alias or meaning. Returns type, name, alias, category, meaning, values and source_url. not_found=true when nothing matches; never invent terms.',
+    description: 'Look up an iLang verb, modifier, entity or declaration by name, alias or meaning. Returns type, name, alias, category, meaning, values and source_url. not_found=true when nothing matches.',
     inputSchema: { type: 'object', properties: { q: { type: 'string', description: 'Term, alias or keyword, e.g. XLAT, lng, @PREV, BUDGET' } }, required: ['q'] },
     outputSchema: LOOKUP_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_faq', title: 'iLang FAQ',
-    description: '[GET:@FAQ|whr=q=question]=>[Ω] Return the published ilang.ai FAQ entries closest to a question about the protocol (what it is, MCP/A2A comparison, prompt compression, versions, judgment layer, SOUL, the Source Book). Includes source_url.',
+    description: 'Return the published ilang.ai FAQ entries closest to a question about the protocol (what it is, MCP/A2A comparison, prompt compression, versions, judgment layer, SOUL, the Source Book). Includes source_url.',
     inputSchema: { type: 'object', properties: { q: { type: 'string' } }, required: ['q'] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_soul', title: 'SOUL 2.1',
-    description: '[GET:@SOUL|whr=form]=>[Ω] Return SOUL 2.1, the published iLang document that sets how an AI behaves by default: a judgment layer for its default persona. ' +
+    description: 'Return SOUL 2.1, the published iLang document that sets how an AI behaves by default: a judgment layer for its default persona. ' +
       'The text comes back as the file on ilang.ai/soul/ (about 2,000 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. ' +
       'It is meant for a person to add to their own AI\'s instructions. form=iml returns the IML 0.6 form instead.',
     inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_source_book', title: 'Source Book 2.10',
-    description: '[GET:@SOURCE_BOOK|whr=form]=>[Ω] Return Source Book 2.10, the engineering book every iLang engineering book is anchored to: pasted into an agent app that has a shell, files and the web, ' +
+    description: 'Return Source Book 2.10, the engineering book every iLang engineering book is anchored to: pasted into an agent app that has a shell, files and the web, ' +
       'and given a tutorial, the agent confirms the tutorial\'s numbers against official sources and writes BOOK.md, an English iLang book any agent can carry out. ' +
       'The text comes back as the file on ilang.ai/source-book/ (about 8,300 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. form=iml returns the IML 0.6 form instead.',
     inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_book_check', title: 'Check an engineering book',
-    description: '[CHEK:@BOOK|whr=rubric_A1_A2]=>[Ω] Run the Source Book\'s two code checks on an engineering book: A1, the text opens and closes with the ::ILANG::v5.0::ENGINEERING_BOOK marker (exactly two such lines), and A2, the canon grammar validator reports zero errors and zero warnings (strict). ' +
+    description: 'Run the Source Book\'s two code checks on an engineering book: A1, the text opens and closes with the ::ILANG::v5.0::ENGINEERING_BOOK marker (exactly two such lines), and A2, the canon grammar validator reports zero errors and zero warnings (strict). ' +
       'Returns pass or fail per item with the validator\'s findings. For an agent that has no shell to run ilang_grammar_validator.py; same validator, same result.',
     inputSchema: { type: 'object', properties: { text: { type: 'string', description: 'The full text of BOOK.md' } }, required: ['text'] },
     outputSchema: BOOK_CHECK_OUT,
