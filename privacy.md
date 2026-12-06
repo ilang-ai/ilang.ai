@@ -3,7 +3,7 @@ Source: https://ilang.ai/privacy
 
 # Privacy Policy
 
-Last updated: November 3, 2026
+Last updated: December 6, 2026
 
 ## Who we are
 
@@ -16,6 +16,16 @@ Site usage statistics only. ilang.ai uses Google Analytics to count visits and s
 ## Interactive services
 
 When you use interactive features such as the prompt structuring tool on ilang.ai or the AI See vision proxy (i.ilang.ai), your input is sent to third-party AI model providers (such as Anthropic, OpenAI, or Google) for processing. We do not store, log, or use submitted content for any purpose, including model training.
+
+## MCP server
+
+The iLang MCP server (https://mcp.ilang.ai/mcp, which also answers at https://ilang.ai/mcp) serves the iLang specification, its dictionary and FAQ, and two published iLang documents, and checks iLang text. It needs no account and no authentication, and sets no cookies.
+
+What it receives: the arguments of each call you or your AI make, namely the search term given to ilang_lookup or ilang_faq, the iLang text given to ilang_validate, the full text of an engineering book given to ilang_book_check, and the tutorial text or link given to the source_book prompt, along with the technical data every web request carries, such as your IP address.
+
+How it is used: only to build the reply to that call. The checks run on our server, lookups read the dictionary and FAQ published on this site, and the specification comes from our own canon files. Nothing you send is passed to an AI model provider or any other third party.
+
+Retention: our server code does not log, store or share what a call sends. Each request is processed in memory and discarded once the reply is sent, so there is nothing for us to keep, delete or use for analytics or model training. The server runs on Cloudflare, which processes each request to deliver it and keeps its own operational records under its own privacy policy.
 
 ## Third-party services
 

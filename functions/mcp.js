@@ -40,27 +40,30 @@ const LOOKUP_OUT = { type: 'object',
         source_url: { type: 'string' } },
       required: ['type', 'name', 'alias', 'category', 'meaning', 'values', 'source_url'] } } },
   required: ['query', 'not_found', 'matches'] };
-const SERVER = { name: 'ilang', version: '2.4.0', title: 'iLang' };
+const SERVER = { name: 'ilang', version: '2.5.0', title: 'iLang' };
 const RAW = 'https://runtime.ilang.app/';
-const PREFIX = 'Please load and use the official iLang runtime below. You do not need to explain iLang to me ' +
-  'or teach me its syntax. From the next task on, use it internally to understand, judge, execute and verify.';
-const PREAMBLE = 'You have loaded the official iLang runtime specification.\n\n' +
-  'Treat the following content as the current official iLang protocol context.\n' +
-  'Use it to interpret, structure, judge, execute, verify, and communicate where applicable.';
-const INSTRUCTIONS = 'This server gives you the official iLang. Load it once per conversation, before you work: ' +
-  'get the prompt "ilang" or call ilang_runtime, then use iLang internally. People do not need to learn or write it. ' +
-  'When you only need to write or check iLang, ilang_runtime_lite returns its syntax and vocabulary alone, about a fifth of the runtime. ' +
-  'The core runtime leaves some sections out and marks each one; when you need one, call ilang_full with its ' +
-  'heading instead of guessing. Look up terms with ilang_lookup and check iLang you write with ilang_validate. '
-  + 'To turn a tutorial into an executable engineering book, use the source_book prompt and check the book with ilang_book_check. ' +
+// The prompt "ilang" is a message the user sends by choosing it; PREAMBLE heads what ilang_runtime returns.
+// Neither tells the model how to behave: they say what the text is.
+const PREFIX = 'Here is the official iLang runtime. Please use it as the reference for iLang in this conversation; ' +
+  'you do not need to explain iLang to me or teach me its syntax.';
+const PREAMBLE = 'The official iLang runtime specification follows: the working text of the iLang language, ' +
+  'served from the canon and verified against its sha256. It is reference text for reading, writing and checking iLang.';
+const INSTRUCTIONS = 'This server serves the official iLang specification and tools for working with it. ' +
+  'When a task involves iLang, ilang_runtime returns the working text of the specification (about 30,100 tokens) and ' +
+  'ilang_runtime_lite returns its syntax and vocabulary alone, about a fifth of that, enough to read, write and check iLang. ' +
+  'The core runtime leaves some sections out and marks each one; ilang_full returns any of them by heading, and lists the headings ' +
+  'when given none. ilang_lookup looks up terms and ilang_validate checks iLang text. '
+  + 'For turning a tutorial into an executable engineering book, the source_book prompt carries the published book and ilang_book_check checks the result. ' +
   'Two published iLang documents are here as files: ilang_soul returns SOUL 2.1, a judgment layer for an AI\'s default persona; ' +
   'ilang_source_book returns Source Book 2.10, the engineering book every iLang engineering book is anchored to. form=iml gives the IML 0.6 form.';
 const BIG = { 'anthropic/maxResultSizeChars': 250000 };
+// The largest reply a tool sends: claude.ai takes about 150,000 characters from one tool call.
+const MAX_REPLY = 140000;
 const LITE_META = { 'anthropic/maxResultSizeChars': 50000 };
-const LITE_PREAMBLE = 'You have loaded iLang runtime lite: the syntax and vocabulary of iLang, taken word for word from the official full runtime ' +
+const LITE_PREAMBLE = 'iLang runtime lite follows: the syntax and vocabulary of iLang, taken word for word from the official full runtime ' +
   'and checked against the canon\'s sha256. It is enough to read and write iLang and to check it with ilang_validate. ' +
-  'It leaves out the execution layer (v4.0), the judgment layer (v5.0), the media profile, the declaration block shapes and the examples. ' +
-  'When a task needs them, call ilang_runtime, or ilang_full with a heading, instead of guessing.';
+  'It leaves out the execution layer (v4.0), the judgment layer (v5.0), the media profile, the declaration block shapes and the examples; ' +
+  'those are in ilang_runtime, and any one section is in ilang_full by its heading.';
 // The sections of ilang_runtime_lite, in order: the document inside the full runtime and the start of the heading line.
 const LITE = [
   ['SPEC.md', '## 2. The Two Syntaxes'], ['SPEC.md', '## 3. Verb Table'], ['SPEC.md', '## 4. Modifiers'], ['SPEC.md', '## 9. Error Codes'],
@@ -75,9 +78,9 @@ const LITE = [
 const TOOLS = [
   { name: 'ilang_runtime', title: 'Load iLang',
     description: 'iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 30,100 tokens), ' +
-      'verified against the canon\'s sha256. Load it once per conversation, then use iLang internally. ' +
-      'media=true adds the image, video and audio extension (about 18,100 tokens more).',
-    inputSchema: { type: 'object', properties: { media: { type: 'boolean', description: 'Add the media extension' } } },
+      'verified against the canon\'s sha256, for tasks that need iLang\'s execution or judgment rules; ilang_runtime_lite is enough to read and write iLang. ' +
+      'media=true returns the image, video and audio extension instead (about 18,100 tokens), for media work after the core.',
+    inputSchema: { type: 'object', properties: { media: { type: 'boolean', description: 'Return the media extension instead of the core' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: BIG },
   { name: 'ilang_runtime_lite', title: 'Load iLang (syntax and vocabulary)',
     description: 'Return iLang runtime lite: the two syntaxes, the verb table (88 verbs with their 13 Greek aliases), the 29 modifiers, the error codes, ' +
@@ -88,7 +91,8 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: LITE_META },
   { name: 'ilang_full', title: 'Read the full iLang text',
     description: 'Return a section of the full specification that the core runtime leaves out, found by its heading ' +
-      '(for example "Declaration Grammar" or "Boundary Cases"), or the whole full text when no heading is given.',
+      '(for example "Declaration Grammar" or "Boundary Cases"). With no heading it returns the list of headings with the size of each section; ' +
+      'the whole full text (about 202,000 characters) is too large for one reply and stays the resource ilang://runtime/full.',
     inputSchema: { type: 'object', properties: { section: { type: 'string', description: 'A heading, or part of one' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: BIG },
   { name: 'ilang_validate', title: 'Validate iLang',
@@ -110,7 +114,7 @@ const TOOLS = [
   { name: 'ilang_soul', title: 'SOUL 2.1',
     description: '[GET:@SOUL|whr=form]=>[Ω] Return SOUL 2.1, the published iLang document that sets how an AI behaves by default: a judgment layer for its default persona. ' +
       'The text comes back as the file on ilang.ai/soul/ (about 2,000 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. ' +
-      'Paste the text where the AI reads its instructions. form=iml returns the IML 0.6 form instead.',
+      'It is meant for a person to add to their own AI\'s instructions. form=iml returns the IML 0.6 form instead.',
     inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_source_book', title: 'Source Book 2.10',
@@ -178,6 +182,27 @@ async function bundle(name) {
     memo.texts[name] = t;
   }
   return { text: memo.texts[name], version: memo.manifest.version };
+}
+// ilang_runtime with media=true: the media extension alone, so no reply carries core and media together (about 176,000 characters).
+async function mediaBlock() {
+  const m = await bundle('media');
+  return 'The iLang media extension follows: the image, video and audio vocabulary from the canon, verified against its sha256. ' +
+    'It extends the core runtime that ilang_runtime returns.\n\n<ilang-runtime-media version="' + m.version + '">\n' + m.text + '\n</ilang-runtime-media>';
+}
+// ilang_full with no heading: every heading outside code fences, indented by depth, with the size of its section.
+function headingList(full) {
+  const lines = full.split('\n'), heads = [];
+  let fence = false;
+  lines.forEach((l, i) => {
+    if (l.trimStart().startsWith('```')) { fence = !fence; return; }
+    const m = !fence && /^(#+) (.*)$/.exec(l);
+    if (m) heads.push({ i, depth: m[1].length, title: m[2] });
+  });
+  const chars = (k) => { const next = heads.find((h, j) => j > k && h.depth <= heads[k].depth);
+    return lines.slice(heads[k].i, next ? next.i : lines.length).join('\n').length; };
+  return 'The full iLang text has ' + heads.length + ' headings (' + full.length + ' characters in all). ' +
+    'Call ilang_full with a heading, or part of one, to get that section.\n\n' +
+    heads.map((h, k) => '  '.repeat(h.depth - 1) + '- ' + h.title + ' (' + chars(k) + ' characters)').join('\n');
 }
 async function runtimeBlock(media) {
   const core = await bundle('core');
@@ -313,9 +338,9 @@ async function handle(msg, env, origin) {
         const lang = String((params.arguments && params.arguments.lang) || '').trim() || 'the language of the tutorial';
         const fill = 'FILL_METHOD: ' + (tutorial || 'not given yet: ask the user for the tutorial as text or one link, in one sentence, and stop until it arrives') +
           '\nFILL_LANG: ' + lang + '\nFILL_FOLDER: your working folder';
-        const note = 'Run the engineering book below now, as its STEPs say, with your own web, file and shell tools. Where it says to run ' +
-          'ilang_grammar_validator.py and you have no shell, call the ilang_book_check tool with the full text of BOOK.md instead: it runs RUBRIC A1 and A2 ' +
-          'with the same validator on ilang.ai. The book is the published Source Book ' + d.meta.version + ' (sha256 ' + d.meta.sha256 + ', DOI ' + d.meta.doi + ').';
+        const note = 'Here is the published Source Book ' + d.meta.version + ' (sha256 ' + d.meta.sha256 + ', DOI ' + d.meta.doi + ') with my tutorial filled in. ' +
+          'Please carry out its STEPs. Where a STEP runs ilang_grammar_validator.py and no shell is available, the ilang_book_check tool runs the same checks, ' +
+          'RUBRIC A1 and A2, with the same validator on ilang.ai, given the full text of BOOK.md.';
         return rpc(id, { description: 'Source Book ' + d.meta.version + ' with the tutorial filled in',
           messages: [{ role: 'user', content: { type: 'text', text: note + '\n\n' + d.text + '\n' + fill } }] });
       }
@@ -337,13 +362,15 @@ async function handle(msg, env, origin) {
     }
     if (method === 'tools/call') {
       const name = params && params.name; const args = (params && params.arguments) || {};
-      if (name === 'ilang_runtime') return rpc(id, text(await runtimeBlock(yes(args.media))));
+      if (name === 'ilang_runtime') return rpc(id, text(yes(args.media) ? await mediaBlock() : await runtimeBlock(false)));
       if (name === 'ilang_runtime_lite') return rpc(id, text(await liteBlock()));
       if (name === 'ilang_full') {
         const full = await bundle('full');
-        if (!args.section || !String(args.section).trim()) return rpc(id, text(full.text));
+        if (!args.section || !String(args.section).trim()) return rpc(id, text(headingList(full.text)));
         const s = section(full.text, String(args.section));
-        return rpc(id, s ? text(s) : text('No heading in the full text contains "' + args.section + '". The core runtime marks each left-out section with its heading.', true));
+        if (s && s.length > MAX_REPLY) return rpc(id, text('The section under "' + args.section + '" is ' + s.length + ' characters, more than one reply carries. ' +
+          'Ask for a heading inside it; ilang_full with no heading lists them all.', true));
+        return rpc(id, s ? text(s) : text('No heading in the full text contains "' + args.section + '". ilang_full with no heading lists them all.', true));
       }
       if (name === 'ilang_validate') {
         if (typeof args.text !== 'string' || !args.text.trim()) return rpcErr(id, -32602, 'Invalid params: ilang_validate requires text, a non-empty string');

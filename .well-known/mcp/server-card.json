@@ -2,7 +2,7 @@
   "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
   "serverInfo": {
     "name": "ilang",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "title": "iLang"
   },
   "description": "Gives a model the official iLang: the runtime a model loads (about 30,100 tokens, verified against the canon's sha256), its syntax and vocabulary alone (about 19,000 characters) for writing and checking iLang, the full text for any section it leaves out, the canon grammar validator, lookup over the dictionary and the ilang.ai FAQ, and the two published iLang documents, SOUL 2.1 and Source Book 2.10, as files with version, DOI and sha256. Read-only, no authentication.",
@@ -26,7 +26,7 @@
   "tools": [
     {
       "name": "ilang_runtime",
-      "description": "Load the official iLang runtime, once per conversation; media=true adds the media extension.",
+      "description": "Return the official iLang runtime, the working text of the specification; media=true returns the media extension instead.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -46,7 +46,7 @@
     },
     {
       "name": "ilang_full",
-      "description": "Read a section of the full specification that the core runtime leaves out, by heading.",
+      "description": "Read a section of the full specification that the core runtime leaves out, by heading; with no heading, the list of headings.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
