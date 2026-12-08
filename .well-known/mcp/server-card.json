@@ -5,7 +5,7 @@
     "version": "2.5.2",
     "title": "iLang"
   },
-  "description": "Gives a model the official iLang: the runtime a model loads (about 30,100 tokens, verified against the canon's sha256), its syntax and vocabulary alone (about 19,000 characters) for writing and checking iLang, the full text for any section it leaves out, the canon grammar validator, lookup over the dictionary and the ilang.ai FAQ, and the two published iLang documents, SOUL 2.1 and Source Book 2.10, as files with version, DOI and sha256. Read-only, no authentication.",
+  "description": "Gives a model the official iLang: the runtime a model loads (about 30,700 tokens, verified against the canon's sha256), its syntax and vocabulary alone (about 19,000 characters) for writing and checking iLang, the full text for any section it leaves out, the canon grammar validator, lookup over the dictionary and the ilang.ai FAQ, and the two published iLang documents, SOUL 2.1 and Source Book 2.10, as files with version, DOI and sha256. Read-only, no authentication.",
   "protocolVersion": "2025-06-18",
   "endpoint": "https://mcp.ilang.ai/mcp",
   "transport": {

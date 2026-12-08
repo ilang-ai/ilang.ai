@@ -49,7 +49,7 @@ const PREFIX = 'Here is the official iLang runtime. Please use it as the referen
 const PREAMBLE = 'The official iLang runtime specification follows: the working text of the iLang language, ' +
   'served from the canon and verified against its sha256. It is reference text for reading, writing and checking iLang.';
 const INSTRUCTIONS = 'This server serves the official iLang specification and tools for working with it. ' +
-  'When a task involves iLang, ilang_runtime returns the working text of the specification (about 30,100 tokens) and ' +
+  'When a task involves iLang, ilang_runtime returns the working text of the specification (about 30,700 tokens) and ' +
   'ilang_runtime_lite returns its syntax and vocabulary alone, about a fifth of that, enough to read, write and check iLang. ' +
   'The core runtime leaves some sections out and marks each one; ilang_full returns any of them by heading, and lists the headings ' +
   'when given none. ilang_lookup looks up terms and ilang_validate checks iLang text. '
@@ -77,7 +77,7 @@ const LITE = [
 // None of them writes, sends or deletes anything, so a repeated call changes nothing.
 const TOOLS = [
   { name: 'ilang_runtime', title: 'Load iLang',
-    description: 'iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 30,100 tokens), ' +
+    description: 'iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 30,700 tokens), ' +
       'verified against the canon\'s sha256, for tasks that need iLang\'s execution or judgment rules; ilang_runtime_lite is enough to read and write iLang. ' +
       'media=true returns the image, video and audio extension instead (about 18,100 tokens), for media work after the core.',
     inputSchema: { type: 'object', properties: { media: { type: 'boolean', description: 'Return the media extension instead of the core' } } },
@@ -85,14 +85,14 @@ const TOOLS = [
   { name: 'ilang_runtime_lite', title: 'Load iLang (syntax and vocabulary)',
     description: 'Return iLang runtime lite: the two syntaxes, the verb table (88 verbs with their 13 Greek aliases), the 29 modifiers, the error codes, ' +
       'the declaration body forms, the registry of 33 declarations and the entity registry (25 entities), taken word for word from the canon\'s full runtime ' +
-      'and checked against its sha256. About 19,000 characters, where ilang_runtime returns about 112,000. Enough to write iLang and check it with ilang_validate; ' +
+      'and checked against its sha256. About 19,000 characters, where ilang_runtime returns about 115,000. Enough to write iLang and check it with ilang_validate; ' +
       'the execution and judgment layers it leaves out are in ilang_runtime.',
     inputSchema: { type: 'object', properties: {} },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: LITE_META },
   { name: 'ilang_full', title: 'Read the full iLang text',
     description: 'Return a section of the full specification that the core runtime leaves out, found by its heading ' +
       '(for example "Declaration Grammar" or "Boundary Cases"). With no heading it returns the list of headings with the size of each section; ' +
-      'the whole full text (about 202,000 characters) is too large for one reply and stays the resource ilang://runtime/full.',
+      'the whole full text (about 208,000 characters) is too large for one reply and stays the resource ilang://runtime/full.',
     inputSchema: { type: 'object', properties: { section: { type: 'string', description: 'A heading, or part of one' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: BIG },
   { name: 'ilang_validate', title: 'Validate iLang',
@@ -143,9 +143,9 @@ const PROMPTS = [
 ];
 const RESOURCES = [
   { uri: 'ilang://runtime/core', name: 'ilang-runtime-core', title: 'iLang runtime (core)', mimeType: 'text/markdown',
-    description: 'The working text of the specification a model loads, about 30,100 tokens' },
+    description: 'The working text of the specification a model loads, about 30,700 tokens' },
   { uri: 'ilang://runtime/full', name: 'ilang-runtime-full', title: 'iLang runtime (full)', mimeType: 'text/markdown',
-    description: 'The same three documents complete, about 58,000 tokens' },
+    description: 'The same three documents complete, about 60,000 tokens' },
   { uri: 'ilang://runtime/media', name: 'ilang-runtime-media', title: 'iLang media extension', mimeType: 'text/markdown',
     description: 'Image, video and audio vocabulary, about 18,100 tokens' },
   { uri: 'ilang://products/soul', name: 'ilang-soul', title: 'SOUL 2.1', mimeType: 'text/markdown',
@@ -185,7 +185,7 @@ async function bundle(name) {
   }
   return { text: memo.texts[name], version: memo.manifest.version };
 }
-// ilang_runtime with media=true: the media extension alone, so no reply carries core and media together (about 176,000 characters).
+// ilang_runtime with media=true: the media extension alone, so no reply carries core and media together (about 179,000 characters).
 async function mediaBlock() {
   const m = await bundle('media');
   return 'The iLang media extension follows: the image, video and audio vocabulary from the canon, verified against its sha256. ' +
