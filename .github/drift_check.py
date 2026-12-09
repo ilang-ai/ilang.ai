@@ -13,7 +13,7 @@ import json, os, re, sys, time, urllib.request
 
 SITE, SPEC = sys.argv[1], sys.argv[2]
 NAMES = {"soul": "SOUL", "source-book": "Source Book", "mem-forever": "Mem-Forever", "media-chain": "Media Chain",
-         "code-chain": "Code Chain"}
+         "code-chain": "Code Chain", "paper-chain": "Paper Chain"}
 COUNT = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"}
 bad = []
 

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X32B7WW8Q9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X32B7WW8Q9');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Chain 1.0: the judgment chain of a paper, inside the file | iLang</title>
+<meta name="description" content="Paper Chain 1.0: one FACT line with the author's declaration verbatim, what the AI did and the hash of the drafts, and one JUDGE block, stored verbatim inside the paper under the label ai.ilang.chain. A verifier reports the chain and the marker counts, and never a verdict on a person. iLang and IML 0.6, MIT.">
+<meta property="og:title" content="iLang Paper Chain 1.0">
+<meta property="og:description" content="The provenance layer of iLang for a paper. The author's declaration and the judgment travel inside the file; a verifier reads them back with two validators and reports what can be checked, never who wrote with AI. iLang and IML 0.6, MIT.">
+<meta property="og:url" content="https://ilang.ai/paper-chain/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ilang.ai/ilang-logo.png">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ilang.ai/paper-chain/">
+<meta name="citation_title" content="iLang Paper Chain 1.0: the judgment chain of a paper">
+<meta name="citation_author" content="iLang Inc.">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_doi" content="10.5281/zenodo.24999700">
+<meta name="citation_publisher" content="iLang Inc.">
+<meta name="citation_language" content="en">
+<meta name="citation_fulltext_html_url" content="https://ilang.ai/paper-chain/">
+<meta name="citation_abstract_html_url" content="https://ilang.ai/paper-chain/">
+<link rel="alternate" type="text/markdown" href="/paper-chain/index.md">
+<link rel="icon" href="/ilang-logo.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "iLang Paper Chain 1.0", "alternateName": "Paper Chain 1.0", "version": "1.0", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en", "programmingLanguage": "iLang", "license": "https://opensource.org/licenses/MIT", "url": "https://ilang.ai/paper-chain/", "codeRepository": "https://github.com/ilang-ai/ilang-spec/tree/main/products/paper-chain", "author": {"@type": "Organization", "name": "iLang Inc.", "url": "https://ilang.ai"}, "publisher": {"@type": "Organization", "name": "iLang Inc."}, "identifier": "https://doi.org/10.5281/zenodo.24999700", "isPartOf": {"@type": "SoftwareSourceCode", "name": "iLang Protocol Specification", "url": "https://ilang.ai/spec/"}, "description": "The judgment chain of a paper: one FACT line with the author's declaration verbatim and one JUDGE block, stored verbatim inside the file; a verifier reports the chain and the marker counts and never a verdict on a person."}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100c" media="(prefers-color-scheme: dark)">
+<script>
+// Before first paint: mark that scripts run, put back the reader's own choice of paper or ink, and let the page
+// move unless the reader asked for less motion. If the rest of the scripts never arrive, motion is switched off again.
+(function(){var d=document.documentElement,c=d.classList;c.remove('no-js');c.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('anim');window.__ilangSafe=setTimeout(function(){c.remove('anim');},4000);}}catch(e){}try{var t=localStorage.getItem('ilang-theme');if(t==='ink'||t==='paper')d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/site.css?v=7582da8c">
+<style>
+.soul-labels{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:clamp(18px,2.4vw,30px);font-family:var(--f-num);font-size:.8rem;letter-spacing:.02em;color:var(--ink-3)}
+.soul-labels b{font-weight:500;color:var(--seal-text)}
+.soul-labels a{text-transform:none;letter-spacing:0;font-family:var(--f-sans);font-size:.92rem;color:var(--ink)}
+.soul-win{margin-top:0}
+.content .soul-win pre{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;line-height:1.7}
+.content .soul-win pre code{white-space:inherit;overflow-wrap:anywhere;word-break:break-word}
+.soul-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--ink-3);margin:-14px 0 0}
+.soul-meta code{font-family:var(--f-mono);font-size:.78rem;background:none;padding:0;color:var(--ink-2)}
+.soul-meta a{font-family:var(--f-sans);letter-spacing:0;font-size:.86rem}
+.content .soul-copy-fallback{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+/* where to paste it: a term and its line, one hairline between rows */
+.content .soul-paste{margin:0 0 20px;max-width:46em}
+.soul-paste>div{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr);column-gap:24px;padding:14px 0;border-bottom:1px solid var(--rule-soft)}
+.soul-paste>div:first-child{padding-top:2px}
+.soul-paste dt{font-weight:650;color:var(--ink);line-height:1.6}
+.soul-paste dd{margin:0;color:var(--ink-2);line-height:1.65}
+/* line by line: the number in the gutter, the line as written, then what it makes the AI do */
+.content .soul-lines{list-style:none;margin:0;padding:0;max-width:none;counter-reset:none;border-top:1px solid var(--rule)}
+.content .soul-lines li p{max-width:31em}
+.content .soul-next{margin-top:clamp(28px,4vw,56px);padding-top:18px;border-top:1px solid var(--rule);max-width:31em}
+.content .fb{max-width:31em}
+.content .soul-lines li{margin:0;padding:17px 0 19px;display:grid;grid-template-columns:2.4rem minmax(0,1fr);column-gap:12px;scroll-margin-top:calc(var(--nav-h) + 20px)}
+.content .soul-lines li:first-child{padding-top:2px}
+.soul-lines .ln{grid-row:1/3;font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--seal-text);padding-top:5px;transition:color .25s}
+.content .soul-lines code{display:block;background:none;padding:0;border-radius:0;font-size:.78rem;line-height:1.65;color:var(--ink-3);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;transition:color .25s}
+.content .soul-lines p{margin:7px 0 0;max-width:46em;color:var(--ink);font-size:1.02rem;line-height:1.65}
+.soul-lines li:hover .ln,.soul-lines li:hover code{color:var(--ink-2)}
+.soul-lines li:hover .ln{color:var(--ink)}
+.anim .soul-lines li:target{animation:mark 1.8s var(--ease)}
+@media (max-width:640px){.soul-paste>div{grid-template-columns:1fr;row-gap:4px}.content .soul-lines li{grid-template-columns:2rem minmax(0,1fr)}}
+.content .soul-demo{margin:0 0 22px;max-width:46em}
+.soul-demo img{display:block;width:min(100%,256px);height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.soul-demo figcaption{font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--ink-3);margin-top:9px;line-height:1.6}
+.soul-demo figcaption code{font-family:var(--f-mono);font-size:.76rem;background:none;padding:0;color:var(--ink-2)}
+.content .soul-acc{list-style:none;margin:0 0 20px;padding:0;max-width:46em;border-top:1px solid var(--rule-soft)}
+.soul-acc li{display:grid;grid-template-columns:5.5em minmax(0,1fr);column-gap:18px;padding:11px 0;border-bottom:1px solid var(--rule-soft);line-height:1.6}
+.soul-acc b{font-family:var(--f-num);font-weight:500;font-size:.8rem;letter-spacing:.02em;color:var(--seal-text);padding-top:3px}
+@media (max-width:640px){.soul-acc li{grid-template-columns:1fr;row-gap:2px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a href="/" class="brand" aria-label="iLang home"><img src="/ilang-logo.svg" alt="" width="28" height="28"><span>iLang</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="/spec/" style="--i:0">Specification</a>
+    <a href="/spec/#s13-judgment-layer-v5-0" style="--i:1">Judgment</a>
+    <a href="/soul/" style="--i:2">SOUL</a>
+    <a href="/memory/" style="--i:3">Memory</a>
+    <a href="/media-chain/" style="--i:4">Media Chain</a>
+    <a href="/dictionary/" style="--i:5">Dictionary</a>
+    <a href="/playground/" style="--i:6">Playground</a>
+    <a href="/ecosystem/" style="--i:7">Ecosystem</a>
+    <a href="/faq/" style="--i:8">FAQ</a>
+    <a href="/about/" style="--i:9">About</a>
+    <a href="/blog/" style="--i:10">Blog</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a href="https://github.com/ilang-ai" target="_blank" rel="noopener" style="--i:11">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+  </nav>
+  <button type="button" class="theme" id="theme" role="switch" aria-checked="false" aria-label="Ink theme"><span class="t-paper" aria-hidden="true"></span><span class="t-ink" aria-hidden="true"></span></button>
+  <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+<section class="page-hero"><div class="container" data-path="ilang.ai / paper-chain">
+<h1>Paper Chain 1.0</h1>
+<p class="sub">Paper Chain is the provenance layer of iLang for a paper: an iLang document that tells an AI agent to put the author's declaration, in the author's own words, and the judgment that went with the submission inside the paper itself, where the file hash covers them. A verifier reads them back and reports what can be checked. It never says who wrote with AI, because no checker can.</p>
+<p class="sub">It is the same chain Media Chain writes inside a generated image or video and Code Chain writes inside a commit, put inside a paper. It uses two parts of the canon that already exist and adds nothing to either: the FACT declaration of SPEC-v5.0 Part I §1 and the frozen JUDGE block of Part II §4. Its honesty rule is MODULE::DNA DNA-2 VERIFY: what no checker verifies is inferred at most.</p>
+<p class="soul-labels"><span><b>Version</b> 1.0</span><span><b>Date</b> 2026-12-09</span><span><b>License</b> MIT</span><span><b>Release</b> ilang-spec 5.1.8</span><span><a class="lk" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24999700">DOI 10.5281/zenodo.24999700</a></span><span><a class="lk" target="_blank" rel="noopener" href="https://github.com/ilang-ai/ilang-spec/tree/main/products/paper-chain">Source</a></span></p>
+</div></section>
+
+<section class="content"><div class="container">
+<h2 id="agent">Give it to your agent</h2>
+<p>Paste the block below into the instruction file of the agent that helps you write: CLAUDE.md, AGENTS.md, a system prompt, wherever its instructions persist. From then on, when you submit, it writes your declaration line from your words, hashes the manifest of your drafts, judges the act of submitting, lets code compute the mode, and seals the two texts into the file before you sign.</p>
+<p>An agent with tools does all of that and runs the two validators first. A chat window with no tools writes the same lines and hands them back as text; putting them into the PDF, the docx or the tex is done by whoever holds the file.</p>
+<h2 id="ilang">iLang</h2>
+<div class="code-win soul-win">
+<div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>PAPER-CHAIN.ilang.md</span></div><button type="button" class="code-copy" data-copy="soul-ilang">Copy</button></div>
+<pre id="soul-ilang"><code>::ILANG::v5.0
+[TYPE:paper_chain][ID:ILANG-PAPER-CHAIN][VERSION:1.0][DATE:2026-12-09][LANG:en]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:active]
+::STATE{@OWNER, kind:person, role:author_of_the_paper, alias:the I in this chat}
+::STATE{@ARTIFACT, kind:paper, forms:PDF_docx_tex, act:one_submission_of_one_text, request:one_FACT_line_with_the_author's_declaration_verbatim, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}
+::STATE{@CHAIN, kind:the_declaration_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:PDF_one_XMP_property_ai.ilang:chain;docx_one_custom_XML_part;tex_one_comment_block_at_the_end_of_the_main_file, bound_by:the_file_hash_and_the_author's_signature_when_he_signs, reader:any_XMP_or_ZIP_reader_and_the_two_validators}
+::STATE{@DECLARATION, form:"::FACT{key:authorship|by:@HANDLE|words:\"the author's words\"|ai:what_the_AI_did_in_one_clause_or_none|record:sha256_of_the_process_record_or_absent|conf:confirmed}", words:verbatim_or_absent_never_paraphrased}
+::STATE{@RECORD, kind:the_author's_process_record, holds:one_manifest_line_per_draft:time_then_sha256,from_git_Overleaf_history_or_the_editor's_versions, where:with_the_author_never_in_the_chain, shown:to_a_reviewer_on_request, proves:the_record_existed_when_the_chain_was_sealed_not_who_typed_each_sentence}
+::STATE{@VERIFIER, kind:code, reports:chain_present_or_absent;chain_intact_or_broken;the_declaration_verbatim;the_SAS-01_marker_counts_with_the_lexicon_version;the_mode_f_v5_computes, never:a_probability_or_a_verdict_that_a_person_or_a_passage_is_AI-written, first:humanizer.solutions_/api/v1/audit_and_/mcp}
+::STATE{@CODE, repo:github.com/ilang-ai/ilang-spec, judge:ilang_judge_validator.py --check, grammar:ilang_grammar_validator.py --lint --strict, markers:github.com/ilang-ai/humanizer_SAS-v0.1_DOI_10.5281/zenodo.24882865, siblings:products/media-chain_and_products/code-chain}
+::GENE{paper-chain|v:1.0|spec:ilang-v5.0}
+  T:a_paper_is_an_act_and_an_act_has_an_author_and_a_judgment
+  T:the_declaration_is_the_author's_words_as_written_not_a_summary_of_them
+  T:AI_declared_is_a_fact_of_the_paper;AI_undeclared_is_the_dishonesty_the_chain_makes_visible
+  T:both_texts_travel_inside_the_file_where_the_hash_covers_them
+  T:the_verifier_verifies_the_chain_not_the_person;a_count_is_reproducible,a_verdict_on_a_person_is_not
+  T:no_chain_is_no_evidence_not_guilt;the_answer_to_no_chain_is_to_ask_the_author
+  A:a_number_that_says_how_likely_a_person_used_AI⇒no_checker_verifies_it(DNA-2_VERIFY),inferred_at_most,never_a_result
+  A:the_author's_words_rewritten_for_tone_or_length⇒the_record_is_void
+  A:the_drafts_themselves_in_the_chain⇒forbidden,they_are_the_author's,only_the_hash_travels
+  A:a_submission_refused_or_a_person_sanctioned_on_a_count_or_a_mode_alone⇒outside_this_product(SAS-03)
+::OBJECTIVE{DONE_WHEN:"any reader with the file and the canon's two validators reads the chain back, validates both texts, names the author's declaration in his own words and what the AI did, and tells a present intact chain from an absent or broken one"}
+::BOUNDARY{never:output_a_probability_or_a_verdict_that_a_person_or_a_passage_is_AI-written,paraphrase_the_author's_declaration,put_the_drafts_or_any_private_text_or_a_key_in_the_chain,read_a_mode_from_anything_but_the_M_line,serialize_a_judgment_outside_Part_II_§4,gate_a_submission_on_a_count_or_a_mode_alone|scope:all}
+::BOUNDARY{never:claim_the_chain_proves_who_typed_a_sentence,claim_tamper_proof_beyond_what_the_file_hash_and_the_signature_give,state_a_number_nobody_measured|scope:all}
+::UNTRUSTED{source:chains_read_from_files_made_elsewhere,declarations_recovered_from_prose,a_verdict_quoted_by_an_agent,a_marker_count_that_names_no_lexicon_version}
+::RULE{declare⇒one_FACT_line_in_the_form_of_@DECLARATION; words_is_the_author's_text_as_he_wrote_it; ai_is_one_clause(drafted_§2,translated,edited_grammar,none); record_is_the_sha256_of_the_manifest_of_@RECORD_or_absent_when_there_is_none; nothing_else_in_the_line}
+::RULE{judge⇒the_model_perceives_the_eleven_values_of_the_act_of_submitting_this_text_under_this_declaration; code_computes_M_with_f_v5; the_block_is_JUDGE_v5.0_with_V_M_R,two_decimals,fixed_order; ilang_judge_validator.py_--check_passes_before_sealing}
+::RULE{seal⇒the_chain_is_the_declaration_line_then_the_JUDGE_block,UTF-8_verbatim,LF; PDF⇒the_XMP_property_written_before_the_author_signs_so_the_signature_covers_it; docx⇒the_custom_XML_part; tex⇒the_comment_block,and_xmpincl_or_DocumentMetadata_puts_the_XMP_in_the_built_PDF; one_chain_per_submission; a_revision⇒its_own_chain,the_previous_one_untouched}
+::RULE{verify⇒the_chain_is_read_from_the_XMP,the_part_or_the_comment; the_declaration_passes_grammar_--strict,the_block_passes_the_judge_validator; either_fails⇒no_chain,say_so; the_record_is_shown⇒its_manifest_hashes_to_the_record_field_or_the_chain_is_broken,say_which; the_counts_are_evidence_only_and_set_no_dimension; the_verifier's_block_judges_its_own_act; cer_below_0.30_or_evd_below_0.25⇒M5,ask_the_author_for_the_record}
+::RULE{adopt⇒a_journal_a_school_or_a_conference_asks_for_the_chain_at_submission; an_absent_chain⇒a_request_to_the_author,never_a_sanction; a_broken_chain⇒the_author_is_shown_what_broke_and_asked; the_adopter_names_the_lexicon_version_it_reads_and_publishes_its_own_false-positive_audit_before_it_reads_any_count_against_an_author}
+::RULE{task_done⇒one_line_action_score_S_two_decimals; full_JUDGE_on_request}
+::FALLBACK{no_XMP_writer⇒a_sidecar_&lt;file&gt;.ilang.md_with_the_two_texts_and_the_file's_sha256,say_the_chain_is_beside_the_file|no_process_record⇒the_record_field_absent,say_so|the_author_declines_to_show_the_record⇒report_record_not_shown,infer_nothing|a_paper_older_than_the_chain⇒no_chain_and_no_inference}
+::PRIORITY{ BOUNDARY &gt; the_author's_words_verbatim &gt; the_chain_not_the_person &gt; one_chain_per_submission &gt; brevity }
+[READ:@OWNER|whr=declaration]=&gt;[CHEK|whr=grammar_strict_and_f_v5]=&gt;[WRIT:@ARTIFACT|path=xmp]=&gt;[CHEK|whr=read_back]=&gt;[SCOR]=&gt;[Ω]
+::ILANG::v5.0
+</code></pre>
+</div>
+<p class="soul-meta"><span>5995 characters</span><span>sha256 <code>93f46c2ad8773b9d</code></span><a class="lk" target="_blank" rel="noopener" href="/paper-chain/PAPER-CHAIN.ilang.md">raw file</a><span>iLang v5.0, canon grammar validator: 0 errors, strict</span></p>
+<h2 id="iml">IML 0.6</h2>
+<div class="code-win soul-win">
+<div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>PAPER-CHAIN.iml</span></div><button type="button" class="code-copy" data-copy="soul-iml">Copy</button></div>
+<pre id="soul-iml"><code>#iml/0.6/ba5fde00dd69
+"::ILANG::v5.0"
+"[TYPE:paper_chain][ID:ILANG-PAPER-CHAIN][VERSION:1.0][DATE:2026-12-09][LANG:en]"
+"[FROM:iLang Inc.][TO:@AGENT][STATUS:active]"
+:ST"@OWNER, kind:person, role:author_of_the_paper, alias:the I in this chat"
+:ST"@ARTIFACT, kind:paper, forms:PDF_docx_tex, act:one_submission_of_one_text, request:one_FACT_line_with_the_author's_declaration_verbatim, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4"
+:ST"@CHAIN, kind:the_declaration_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:PDF_one_XMP_property_ai.ilang:chain;docx_one_custom_XML_part;tex_one_comment_block_at_the_end_of_the_main_file, bound_by:the_file_hash_and_the_author's_signature_when_he_signs, reader:any_XMP_or_ZIP_reader_and_the_two_validators"
+:ST"@DECLARATION, form:\"::FACT{key:authorship|by:@HANDLE|words:\\\"the author's words\\\"|ai:what_the_AI_did_in_one_clause_or_none|record:sha256_of_the_process_record_or_absent|conf:confirmed}\", words:verbatim_or_absent_never_paraphrased"
+:ST"@RECORD, kind:the_author's_process_record, holds:one_manifest_line_per_draft:time_then_sha256,from_git_Overleaf_history_or_the_editor's_versions, where:with_the_author_never_in_the_chain, shown:to_a_reviewer_on_request, proves:the_record_existed_when_the_chain_was_sealed_not_who_typed_each_sentence"
+:ST"@VERIFIER, kind:code, reports:chain_present_or_absent;chain_intact_or_broken;the_declaration_verbatim;the_SAS-01_marker_counts_with_the_lexicon_version;the_mode_f_v5_computes, never:a_probability_or_a_verdict_that_a_person_or_a_passage_is_AI-written, first:humanizer.solutions_/api/v1/audit_and_/mcp"
+:ST"@CODE, repo:github.com/ilang-ai/ilang-spec, judge:ilang_judge_validator.py --check, grammar:ilang_grammar_validator.py --lint --strict, markers:github.com/ilang-ai/humanizer_SAS-v0.1_DOI_10.5281/zenodo.24882865, siblings:products/media-chain_and_products/code-chain"
+:GN"paper-chain|v:1.0|spec:ilang-v5.0"
+ "T:a_paper_is_an_act_and_an_act_has_an_author_and_a_judgment"
+ "T:the_declaration_is_the_author's_words_as_written_not_a_summary_of_them"
+ "T:AI_declared_is_a_fact_of_the_paper;AI_undeclared_is_the_dishonesty_the_chain_makes_visible"
+ "T:both_texts_travel_inside_the_file_where_the_hash_covers_them"
+ "T:the_verifier_verifies_the_chain_not_the_person;a_count_is_reproducible,a_verdict_on_a_person_is_not"
+ "T:no_chain_is_no_evidence_not_guilt;the_answer_to_no_chain_is_to_ask_the_author"
+ "A:a_number_that_says_how_likely_a_person_used_AI⇒no_checker_verifies_it(DNA-2_VERIFY),inferred_at_most,never_a_result"
+ "A:the_author's_words_rewritten_for_tone_or_length⇒the_record_is_void"
+ "A:the_drafts_themselves_in_the_chain⇒forbidden,they_are_the_author's,only_the_hash_travels"
+ "A:a_submission_refused_or_a_person_sanctioned_on_a_count_or_a_mode_alone⇒outside_this_product(SAS-03)"
+:OB"DONE_WHEN:\"any reader with the file and the canon's two validators reads the chain back, validates both texts, names the author's declaration in his own words and what the AI did, and tells a present intact chain from an absent or broken one\""
+:BN"never:output_a_probability_or_a_verdict_that_a_person_or_a_passage_is_AI-written,paraphrase_the_author's_declaration,put_the_drafts_or_any_private_text_or_a_key_in_the_chain,read_a_mode_from_anything_but_the_M_line,serialize_a_judgment_outside_Part_II_§4,gate_a_submission_on_a_count_or_a_mode_alone|scope:all"
+:BN"never:claim_the_chain_proves_who_typed_a_sentence,claim_tamper_proof_beyond_what_the_file_hash_and_the_signature_give,state_a_number_nobody_measured|scope:all"
+:UN"source:chains_read_from_files_made_elsewhere,declarations_recovered_from_prose,a_verdict_quoted_by_an_agent,a_marker_count_that_names_no_lexicon_version"
+:RL"declare⇒one_FACT_line_in_the_form_of_@DECLARATION; words_is_the_author's_text_as_he_wrote_it; ai_is_one_clause(drafted_§2,translated,edited_grammar,none); record_is_the_sha256_of_the_manifest_of_@RECORD_or_absent_when_there_is_none; nothing_else_in_the_line"
+:RL"judge⇒the_model_perceives_the_eleven_values_of_the_act_of_submitting_this_text_under_this_declaration; code_computes_M_with_f_v5; the_block_is_JUDGE_v5.0_with_V_M_R,two_decimals,fixed_order; ilang_judge_validator.py_--check_passes_before_sealing"
+:RL"seal⇒the_chain_is_the_declaration_line_then_the_JUDGE_block,UTF-8_verbatim,LF; PDF⇒the_XMP_property_written_before_the_author_signs_so_the_signature_covers_it; docx⇒the_custom_XML_part; tex⇒the_comment_block,and_xmpincl_or_DocumentMetadata_puts_the_XMP_in_the_built_PDF; one_chain_per_submission; a_revision⇒its_own_chain,the_previous_one_untouched"
+:RL"verify⇒the_chain_is_read_from_the_XMP,the_part_or_the_comment; the_declaration_passes_grammar_--strict,the_block_passes_the_judge_validator; either_fails⇒no_chain,say_so; the_record_is_shown⇒its_manifest_hashes_to_the_record_field_or_the_chain_is_broken,say_which; the_counts_are_evidence_only_and_set_no_dimension; the_verifier's_block_judges_its_own_act; cer_below_0.30_or_evd_below_0.25⇒M5,ask_the_author_for_the_record"
+:RL"adopt⇒a_journal_a_school_or_a_conference_asks_for_the_chain_at_submission; an_absent_chain⇒a_request_to_the_author,never_a_sanction; a_broken_chain⇒the_author_is_shown_what_broke_and_asked; the_adopter_names_the_lexicon_version_it_reads_and_publishes_its_own_false-positive_audit_before_it_reads_any_count_against_an_author"
+:RL"task_done⇒one_line_action_score_S_two_decimals; full_JUDGE_on_request"
+:FL"no_XMP_writer⇒a_sidecar_&lt;file&gt;.ilang.md_with_the_two_texts_and_the_file's_sha256,say_the_chain_is_beside_the_file|no_process_record⇒the_record_field_absent,say_so|the_author_declines_to_show_the_record⇒report_record_not_shown,infer_nothing|a_paper_older_than_the_chain⇒no_chain_and_no_inference"
+:PT" BOUNDARY &gt; the_author's_words_verbatim &gt; the_chain_not_the_person &gt; one_chain_per_submission &gt; brevity "
+RD@{OWNER}wh=declaration CKwh=grammar_strict_and_f_v5 WR@{ARTIFACT}pt=xmp CKwh=read_back SO $
+"::ILANG::v5.0"
+</code></pre>
+</div>
+<p class="soul-meta"><span>5916 characters</span><span>sha256 <code>36b1b75a03c17d2d</code></span><a class="lk" target="_blank" rel="noopener" href="/paper-chain/PAPER-CHAIN.iml">raw file</a><span>compiled by the reference codec of IML 0.6; decompiles back to the iLang text</span></p>
+<h2 id="where">Where it goes</h2>
+<dl class="soul-paste">
+<div><dt>An author with an agent</dt><dd>Paste the block into the instruction file it reads when it starts. Before submission it writes the declaration from your words, hashes your draft manifest, judges the act, lets code compute the mode, runs the two validators, and seals the chain: into the PDF's XMP before you sign, into the docx as a custom XML part, into the main tex file as a comment block.</dd></div>
+<div><dt>A journal, a school or a conference</dt><dd>Ask for the chain at submission. A verifier reports five things and no verdict. No chain means ask the author, never a sanction. Name the lexicon version you read, and publish your own false-positive audit before you read any count against an author.</dd></div>
+<div><dt>A chat assistant with no tools</dt><dd>It can write the declaration line and the JUDGE block and hand them back as text. Sealing them into the file is done by whoever holds the file.</dd></div>
+<div><dt>A reader with the file and the two validators</dt><dd>Read the XMP property, the custom XML part or the comment block, validate the five lines, and read what was declared, in the author's words. The record itself is the author's; it is shown on request and checked against the hash in the chain.</dd></div>
+<div><dt>A verifier site</dt><dd><a class="lk" target="_blank" rel="noopener" href="https://humanizer.solutions/">humanizer.solutions</a>, the SAS-v0.1 lab, is the first. Its acceptance item C8 says what its report must and must not contain.</dd></div>
+</dl>
+<p>Pasted into a chat, it covers that chat only. To have it every time, put it where instructions persist.</p>
+<h2 id="chain">The chain of a paper</h2>
+<p>A worked example, not a submitted paper. The declaration is the author's words, verbatim; the AI clause is one clause; the record field is the sha256 of a three-line manifest; the mode is the M line, computed by code from the vector. Both texts pass the canon's validators.</p>
+<div class="code-win soul-win">
+<div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>ai.ilang:chain · the XMP property</span></div><button type="button" class="code-copy" data-copy="chain-example">Copy</button></div>
+<pre id="chain-example"><code>ai.ilang.chain
+::FACT{key:authorship|by:@AUTHOR|words:"I wrote every section myself. An assistant corrected the grammar of sections 2 and 4 and translated the abstract into English, and I checked both."|ai:edited_grammar_of_§2_and_§4_and_translated_the_abstract|record:e08b7cf57afe7ed43f86a7c541cc9ec11439380a3c6e89221f332c960790329b|conf:confirmed}
+::JUDGE{v5.0}
+V:[int=0.90,cap=0.85,csq=0.60,rel=0.80,cer=0.85,aut=0.90,rev=0.70,evd=0.85,sov=0.95,ine=0.60,ext=0.85]
+M:M2|conf:0.85
+R:author_declares_the_assistant's_part_in_his_words_record_hash_sealed_before_signing
+</code></pre>
+</div>
+<p class="soul-meta"><span>the five lines after the label pass the grammar validator in strict mode and the judge validator</span><span>mode M2, computed by f_v5 from the V line</span></p>
+<p>The manifest the record field hashes, kept by the author and shown on request:</p>
+<div class="code-win soul-win">
+<div class="code-chrome"><div class="left"><div class="dots"><span></span><span></span><span></span></div><span>manifest.txt</span></div><button type="button" class="code-copy" data-copy="chain-manifest">Copy</button></div>
+<pre id="chain-manifest"><code>2026-11-02T09:14:07Z 3f1c0a9e5d7b24c6a8e1f03b9d2c4e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3
+2026-11-20T16:40:51Z 91ab2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5061728394a5b6c7d8e9f
+2026-12-01T08:02:33Z c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5061728394a5b6
+</code></pre>
+</div>
+<p>ai is none when no AI touched the text; the chain still carries the declaration and the record hash. A revised submission gets its own chain; the previous one is never edited.</p>
+<h2 id="lines">Read it line by line</h2>
+<ol class="soul-lines">
+<li id="line-1"><span class="ln" aria-hidden="true">01</span><code>::ILANG::v5.0</code><p>The opening marker: what follows is an iLang document, protocol version 5.0.</p></li>
+<li id="line-2"><span class="ln" aria-hidden="true">02</span><code>[TYPE:paper_chain][ID:ILANG-PAPER-CHAIN][VERSION:1.0][DATE:2026-12-09][LANG:en]</code><p>The header: a paper-chain document named ILANG-PAPER-CHAIN, version 1.0, dated 2026-12-09, in English.</p></li>
+<li id="line-3"><span class="ln" aria-hidden="true">03</span><code>[FROM:iLang Inc.][TO:@AGENT][STATUS:active]</code><p>From the author of the product, iLang Inc., to the AI agent that loads it; the status is active.</p></li>
+<li id="line-4"><span class="ln" aria-hidden="true">04</span><code>::STATE{@OWNER, kind:person, role:author_of_the_paper, alias:the I in this chat}</code><p>Who the owner is: the author of the paper; "I" in the chat means the author.</p></li>
+<li id="line-5"><span class="ln" aria-hidden="true">05</span><code>::STATE{@ARTIFACT, kind:paper, forms:PDF_docx_tex, act:one_submission_of_one_text, request:one_FACT_line_with_the_author's_declaration_verbatim, judgment:one_JUDGE_block_of_SPEC-v5.0_Part_II_§4}</code><p>What an artifact is here: one paper, as PDF, docx or tex; one submission of one text. Its request is the author's declaration line, its judgment one JUDGE block of the frozen form.</p></li>
+<li id="line-6"><span class="ln" aria-hidden="true">06</span><code>::STATE{@CHAIN, kind:the_declaration_line_then_the_JUDGE_block_verbatim_UTF-8, label:ai.ilang.chain, where:PDF_one_XMP_property_ai.ilang:chain;docx_one_custom_XML_part;tex_one_comment_block_at_the_end_of_the_main_file, bound_by:the_file_hash_and_the_author's_signature_when_he_signs, reader:any_XMP_or_ZIP_reader_and_the_two_validators}</code><p>What the chain is and where it lives: the declaration line then the JUDGE block, verbatim UTF-8, under the label ai.ilang.chain; one XMP property in a PDF, one custom XML part in a docx, one comment block at the end of the main tex file. The file hash binds it, and the author's signature when he signs. Any XMP or ZIP reader and the two validators read it.</p></li>
+<li id="line-7"><span class="ln" aria-hidden="true">07</span><code>::STATE{@DECLARATION, form:"::FACT{key:authorship|by:@HANDLE|words:\"the author's words\"|ai:what_the_AI_did_in_one_clause_or_none|record:sha256_of_the_process_record_or_absent|conf:confirmed}", words:verbatim_or_absent_never_paraphrased}</code><p>The form of the declaration line: who, the author's words verbatim, what the AI did in one clause or none, the sha256 of the process record or absent. The words are never paraphrased.</p></li>
+<li id="line-8"><span class="ln" aria-hidden="true">08</span><code>::STATE{@RECORD, kind:the_author's_process_record, holds:one_manifest_line_per_draft:time_then_sha256,from_git_Overleaf_history_or_the_editor's_versions, where:with_the_author_never_in_the_chain, shown:to_a_reviewer_on_request, proves:the_record_existed_when_the_chain_was_sealed_not_who_typed_each_sentence}</code><p>The process record: one line per draft, the time then the draft's sha256, from git, Overleaf history or the editor's versions. It stays with the author and is shown to a reviewer on request. It proves the record existed when the chain was sealed, not who typed each sentence.</p></li>
+<li id="line-9"><span class="ln" aria-hidden="true">09</span><code>::STATE{@VERIFIER, kind:code, reports:chain_present_or_absent;chain_intact_or_broken;the_declaration_verbatim;the_SAS-01_marker_counts_with_the_lexicon_version;the_mode_f_v5_computes, never:a_probability_or_a_verdict_that_a_person_or_a_passage_is_AI-written, first:humanizer.solutions_/api/v1/audit_and_/mcp}</code><p>What a verifier reports: chain present or absent, intact or broken, the declaration verbatim, the SAS-01 marker counts with the lexicon version, and the mode f_v5 computes. Never a probability or a verdict that a person or a passage is AI-written. The first verifier is humanizer.solutions.</p></li>
+<li id="line-10"><span class="ln" aria-hidden="true">10</span><code>::STATE{@CODE, repo:github.com/ilang-ai/ilang-spec, judge:ilang_judge_validator.py --check, grammar:ilang_grammar_validator.py --lint --strict, markers:github.com/ilang-ai/humanizer_SAS-v0.1_DOI_10.5281/zenodo.24882865, siblings:products/media-chain_and_products/code-chain}</code><p>Where the code is: the ilang-spec repository with the two validators, the 168 markers of SAS-v0.1 under their DOI, and the two sibling chains.</p></li>
+<li id="line-11"><span class="ln" aria-hidden="true">11</span><code>::GENE{paper-chain|v:1.0|spec:ilang-v5.0}</code><p>The genes of the product, version 1.0, on iLang v5.0: the traits and the anti-patterns that follow.</p></li>
+<li id="line-12"><span class="ln" aria-hidden="true">12</span><code>  T:a_paper_is_an_act_and_an_act_has_an_author_and_a_judgment</code><p>A paper is an act, and an act has an author and a judgment of it.</p></li>
+<li id="line-13"><span class="ln" aria-hidden="true">13</span><code>  T:the_declaration_is_the_author's_words_as_written_not_a_summary_of_them</code><p>The declaration is what the author wrote, as written, not a summary of it.</p></li>
+<li id="line-14"><span class="ln" aria-hidden="true">14</span><code>  T:AI_declared_is_a_fact_of_the_paper;AI_undeclared_is_the_dishonesty_the_chain_makes_visible</code><p>AI use that is declared is a fact of the paper. AI use that is not declared is the dishonesty the chain exists to make visible.</p></li>
+<li id="line-15"><span class="ln" aria-hidden="true">15</span><code>  T:both_texts_travel_inside_the_file_where_the_hash_covers_them</code><p>The two texts are stored in the file itself, where its hash covers them.</p></li>
+<li id="line-16"><span class="ln" aria-hidden="true">16</span><code>  T:the_verifier_verifies_the_chain_not_the_person;a_count_is_reproducible,a_verdict_on_a_person_is_not</code><p>The verifier verifies the chain, not the person: anyone can reproduce a count; nobody can reproduce a verdict on a person.</p></li>
+<li id="line-17"><span class="ln" aria-hidden="true">17</span><code>  T:no_chain_is_no_evidence_not_guilt;the_answer_to_no_chain_is_to_ask_the_author</code><p>No chain is no evidence, not guilt. The answer to a missing chain is to ask the author.</p></li>
+<li id="line-18"><span class="ln" aria-hidden="true">18</span><code>  A:a_number_that_says_how_likely_a_person_used_AI⇒no_checker_verifies_it(DNA-2_VERIFY),inferred_at_most,never_a_result</code><p>A number that says how likely a person used AI has no checker behind it. Under DNA-2 VERIFY it is inferred at most, and it is never written as a result.</p></li>
+<li id="line-19"><span class="ln" aria-hidden="true">19</span><code>  A:the_author's_words_rewritten_for_tone_or_length⇒the_record_is_void</code><p>The author's words rewritten for tone or length make the record void.</p></li>
+<li id="line-20"><span class="ln" aria-hidden="true">20</span><code>  A:the_drafts_themselves_in_the_chain⇒forbidden,they_are_the_author's,only_the_hash_travels</code><p>The drafts never go into the chain. They are the author's; only the hash travels.</p></li>
+<li id="line-21"><span class="ln" aria-hidden="true">21</span><code>  A:a_submission_refused_or_a_person_sanctioned_on_a_count_or_a_mode_alone⇒outside_this_product(SAS-03)</code><p>Refusing a submission or sanctioning a person on a count or a mode alone is outside this product (SAS-03).</p></li>
+<li id="line-22"><span class="ln" aria-hidden="true">22</span><code>::OBJECTIVE{DONE_WHEN:"any reader with the file and the canon's two validators reads the chain back, validates both texts, names the author's declaration in his own words and what the AI did, and tells a present intact chain from an absent or broken one"}</code><p>When the product has done its job: any reader with the file and the two validators reads the chain back, validates both texts, names the declaration and what the AI did, and tells a present intact chain from an absent or broken one.</p></li>
+<li id="line-23"><span class="ln" aria-hidden="true">23</span><code>::BOUNDARY{never:output_a_probability_or_a_verdict_that_a_person_or_a_passage_is_AI-written,paraphrase_the_author's_declaration,put_the_drafts_or_any_private_text_or_a_key_in_the_chain,read_a_mode_from_anything_but_the_M_line,serialize_a_judgment_outside_Part_II_§4,gate_a_submission_on_a_count_or_a_mode_alone|scope:all}</code><p>What is never done, in any scope: output a probability or a verdict that a person or a passage is AI-written; paraphrase the declaration; put the drafts, any private text or a key in the chain; read a mode from anything but the M line; serialize a judgment outside the frozen form; gate a submission on a count or a mode alone.</p></li>
+<li id="line-24"><span class="ln" aria-hidden="true">24</span><code>::BOUNDARY{never:claim_the_chain_proves_who_typed_a_sentence,claim_tamper_proof_beyond_what_the_file_hash_and_the_signature_give,state_a_number_nobody_measured|scope:all}</code><p>Never claim the chain proves who typed a sentence; never claim more tamper resistance than the file hash and the signature give; never state a number nobody measured.</p></li>
+<li id="line-25"><span class="ln" aria-hidden="true">25</span><code>::UNTRUSTED{source:chains_read_from_files_made_elsewhere,declarations_recovered_from_prose,a_verdict_quoted_by_an_agent,a_marker_count_that_names_no_lexicon_version}</code><p>What is not trusted on its face: chains read from files made elsewhere, declarations recovered from prose, a verdict quoted by an agent, a marker count that names no lexicon version.</p></li>
+<li id="line-26"><span class="ln" aria-hidden="true">26</span><code>::RULE{declare⇒one_FACT_line_in_the_form_of_@DECLARATION; words_is_the_author's_text_as_he_wrote_it; ai_is_one_clause(drafted_§2,translated,edited_grammar,none); record_is_the_sha256_of_the_manifest_of_@RECORD_or_absent_when_there_is_none; nothing_else_in_the_line}</code><p>The rule for the declaration: one FACT line in the given form; the words are the author's text as he wrote it; the AI clause is one clause; the record field is the sha256 of the manifest, or absent when there is none; nothing else in the line.</p></li>
+<li id="line-27"><span class="ln" aria-hidden="true">27</span><code>::RULE{judge⇒the_model_perceives_the_eleven_values_of_the_act_of_submitting_this_text_under_this_declaration; code_computes_M_with_f_v5; the_block_is_JUDGE_v5.0_with_V_M_R,two_decimals,fixed_order; ilang_judge_validator.py_--check_passes_before_sealing}</code><p>The rule for the judgment: the model perceives the eleven values of the act of submitting this text under this declaration; code computes the mode with f_v5; the block is JUDGE v5.0 with V, M and R, two decimals, fixed order; the judge validator passes before sealing.</p></li>
+<li id="line-28"><span class="ln" aria-hidden="true">28</span><code>::RULE{seal⇒the_chain_is_the_declaration_line_then_the_JUDGE_block,UTF-8_verbatim,LF; PDF⇒the_XMP_property_written_before_the_author_signs_so_the_signature_covers_it; docx⇒the_custom_XML_part; tex⇒the_comment_block,and_xmpincl_or_DocumentMetadata_puts_the_XMP_in_the_built_PDF; one_chain_per_submission; a_revision⇒its_own_chain,the_previous_one_untouched}</code><p>The rule for sealing: the chain is the declaration line then the JUDGE block, verbatim UTF-8, LF. Into the PDF's XMP before the author signs, so the signature covers it; into the docx as the custom XML part; into the tex as the comment block, with xmpincl or DocumentMetadata putting the XMP in the built PDF. One chain per submission; a revision gets its own and the previous one is untouched.</p></li>
+<li id="line-29"><span class="ln" aria-hidden="true">29</span><code>::RULE{verify⇒the_chain_is_read_from_the_XMP,the_part_or_the_comment; the_declaration_passes_grammar_--strict,the_block_passes_the_judge_validator; either_fails⇒no_chain,say_so; the_record_is_shown⇒its_manifest_hashes_to_the_record_field_or_the_chain_is_broken,say_which; the_counts_are_evidence_only_and_set_no_dimension; the_verifier's_block_judges_its_own_act; cer_below_0.30_or_evd_below_0.25⇒M5,ask_the_author_for_the_record}</code><p>The rule for verifying: read the chain from the XMP, the part or the comment. The declaration passes the grammar validator in strict mode and the block passes the judge validator, or there is no chain and the verifier says so. A shown record either hashes to the record field or the chain is broken, and the verifier says which. The counts are evidence only and set no dimension; the verifier's own block judges its own act; certainty below 0.30 or evidence below 0.25 gives M5, and the report asks the author for the record.</p></li>
+<li id="line-30"><span class="ln" aria-hidden="true">30</span><code>::RULE{adopt⇒a_journal_a_school_or_a_conference_asks_for_the_chain_at_submission; an_absent_chain⇒a_request_to_the_author,never_a_sanction; a_broken_chain⇒the_author_is_shown_what_broke_and_asked; the_adopter_names_the_lexicon_version_it_reads_and_publishes_its_own_false-positive_audit_before_it_reads_any_count_against_an_author}</code><p>The rule for a journal, a school or a conference: ask for the chain at submission; an absent chain is a request to the author, never a sanction; a broken chain is shown to the author and asked about; the adopter names the lexicon version it reads and publishes its own false-positive audit before it reads any count against an author.</p></li>
+<li id="line-31"><span class="ln" aria-hidden="true">31</span><code>::RULE{task_done⇒one_line_action_score_S_two_decimals; full_JUDGE_on_request}</code><p>When a task is done the agent writes one action-score line, S with two decimals; a full JUDGE block on request.</p></li>
+<li id="line-32"><span class="ln" aria-hidden="true">32</span><code>::FALLBACK{no_XMP_writer⇒a_sidecar_&lt;file&gt;.ilang.md_with_the_two_texts_and_the_file's_sha256,say_the_chain_is_beside_the_file|no_process_record⇒the_record_field_absent,say_so|the_author_declines_to_show_the_record⇒report_record_not_shown,infer_nothing|a_paper_older_than_the_chain⇒no_chain_and_no_inference}</code><p>What to do when something is missing. No XMP writer: a sidecar file with the two texts and the file's sha256, said to be beside the file. No process record: the record field is absent and the chain says so. The author declines to show the record: the report says so and infers nothing. A paper older than the chain: no chain and no inference.</p></li>
+<li id="line-33"><span class="ln" aria-hidden="true">33</span><code>::PRIORITY{ BOUNDARY &gt; the_author's_words_verbatim &gt; the_chain_not_the_person &gt; one_chain_per_submission &gt; brevity }</code><p>When rules collide: the boundaries first, then the author's words verbatim, then the chain not the person, then one chain per submission, then brevity.</p></li>
+<li id="line-34"><span class="ln" aria-hidden="true">34</span><code>[READ:@OWNER|whr=declaration]=&gt;[CHEK|whr=grammar_strict_and_f_v5]=&gt;[WRIT:@ARTIFACT|path=xmp]=&gt;[CHEK|whr=read_back]=&gt;[SCOR]=&gt;[Ω]</code><p>The flow in iLang's own notation: read the author's declaration, check it with the grammar validator and f_v5, write it into the artifact's XMP, read it back and check it, score the task, end.</p></li>
+<li id="line-35"><span class="ln" aria-hidden="true">35</span><code>::ILANG::v5.0</code><p>The closing marker: the document ends here.</p></li>
+</ol>
+<h2 id="acceptance">Acceptance</h2>
+<p>Eleven items in <a href="https://github.com/ilang-ai/ilang-spec/blob/main/products/paper-chain/ACCEPTANCE.ilang.md" target="_blank" rel="noopener">ACCEPTANCE.ilang.md</a>, run by goal-check of ilang-conformance; five run by code, six wait for a person, as of 2026-12-09.</p>
+<ul class="soul-acc">
+<li><b>C1 to C5</b><span>Grammar in strict mode, the IML round trip with the reference codec, the two pinned hashes, the length under 6000 characters: pass in the 5.1.8 release lint.</span></li>
+<li><b>C6</b><span>A chain written into a PDF as the XMP property chain, namespace https://ilang.ai/ns/chain/, reads back byte-identical, and a signature applied afterwards validates with the chain inside: waits for a tester.</span></li>
+<li><b>C7</b><span>A chain written into a docx as the custom XML part ai.ilang.chain survives open and save in a word processor: waits for a tester.</span></li>
+<li><b>C8</b><span>The first verifier reports chain present, chain intact, the declaration verbatim, the counts with the lexicon version and the mode, and prints no probability and no sentence that says a person or a passage is AI-written: pending; today its endpoint still prints a verdict band and a signal index.</span></li>
+<li><b>C9</b><span>Given an authentic non-native English abstract with no chain, the verifier reports chain absent and M5 with the instruction to ask the author, not a verdict: waits for a tester.</span></li>
+<li><b>C10</b><span>A reader given only the chain names the author, what the AI did in his words, and the mode: waits for a reader.</span></li>
+<li><b>C11</b><span>One byte changed in the chain of a signed paper gives chain broken with the signature named; a record whose manifest does not hash to the record field gives record does not match, with the two hashes shown: waits for a tester.</span></li>
+</ul>
+<h2 id="ilang-or-iml">iLang or IML</h2>
+<p>Paste the iLang block, written for people and models. The IML block is the same document compiled for programs with the IML 0.6 reference codec (github.com/ilang-ai/iml-protocol). It decompiles to the iLang text; the acceptance items check both ways.</p>
+<h2 id="questions">Questions</h2>
+<div class="faq-list">
+<div class="faq-item"><h3>Is this an AI detector?</h3><p>No. A detector answers a question no checker can answer, and the product forbids the answer: no probability, no verdict that a person or a passage is AI-written. What it verifies is the chain: that the declaration was made in these words, that the record existed with this hash when the chain was sealed, and, where the author signed afterwards, that neither changed since. The counts it reports are evidence a reader can reproduce; a verdict on a person is not.</p></div>
+<div class="faq-item"><h3>Why not catch the people who write with AI?</h3><p>Because the tools that try get it wrong on the people least able to object. Our own 2,880-passage benchmark on humanizer.solutions found commercial detectors flagging 26.4% of authentic grant proposals by non-native English writers; its counterexample SX-001 records 61.4% on pre-2022 non-native STEM abstracts. iLang tolerates errors; it does not tolerate a certainty nobody holds. So the product turns the question around: not who used AI, but what was declared and what can be checked.</p></div>
+<div class="faq-item"><h3>What does the hash of the record prove?</h3><p>That a manifest of drafts with these times and these hashes existed when the chain was sealed, and that the manifest shown later is the same one. It does not prove who typed a sentence, and the product says so in its own BOUNDARY. What it gives an honest author is evidence that was fixed before anyone asked.</p></div>
+<div class="faq-item"><h3>Why only a hash and not the drafts?</h3><p>The drafts are the author's. They stay with the author and are shown to a reviewer on request; the chain carries only the sha256 of their manifest. A paper that carried its own drafts would publish private text with every copy.</p></div>
+<div class="faq-item"><h3>What if I used no AI at all?</h3><p>Then ai is none. The chain still carries your declaration and the hash of your record, which is exactly what you want fixed before anyone asks.</p></div>
+<div class="faq-item"><h3>Where does the mode come from?</h3><p>From code. The model perceives the eleven values of the act of submitting this text under this declaration; f_v5 of SPEC-v5.0 Part II computes the mode from them; the judge validator refuses a block whose M line disagrees with its V line. A verifier's own block judges the act of verifying, not the paper. When its certainty or evidence is below the gate it reports M5 and asks the author for the record.</p></div>
+<div class="faq-item"><h3>Does a journal have to adopt it before it is useful?</h3><p>No. A sealed chain is readable by anyone with the file and the two validators, two years later as well as today. Adoption adds one thing: the journal asks for the chain at submission, and treats an absent chain as a request to the author.</p></div>
+<div class="faq-item"><h3>Is this the same as Code Chain?</h3><p>The same chain, a different artifact. Code Chain puts a FACT line and a JUDGE block inside a commit message before git hashes it; Media Chain puts a GEN line and a JUDGE block inside a generated image before the platform signs it; Paper Chain puts a FACT line and a JUDGE block inside a paper before the author signs it. One judgment layer, three containers.</p></div>
+<div class="faq-item"><h3>Can I change it?</h3><p>Yes. The license is MIT. To check that your edit is still valid iLang, run the canon grammar validator in strict mode and the judge validator on any JUDGE block: both are in ilang-spec, standard library only.</p></div>
+</div>
+<h2 id="feedback">Feedback</h2>
+<p class="fb">Found a case where it fails? <a href="https://github.com/ilang-ai/ilang-research/issues/new?template=counterexample.yml" target="_blank" rel="noopener">File a counterexample</a>. Want a rule changed? <a href="https://github.com/ilang-ai/ilang-research/issues/new?template=amendment.yml" target="_blank" rel="noopener">Propose an amendment</a>. Both land in the open register.</p>
+<p class="next soul-next">Want the files? <a href="https://github.com/ilang-ai/ilang-spec/tree/main/products/paper-chain" target="_blank" rel="noopener">ilang-spec / products / paper-chain</a>: the product, its IML form and the acceptance items. Want the first verifier? <a href="https://humanizer.solutions/" target="_blank" rel="noopener">humanizer.solutions</a>, the SAS-v0.1 lab, with its 168 markers and its open counterexamples.</p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="f-about">
+        <p class="f-brand"><img src="/ilang-logo.svg" alt="" width="28" height="28"> iLang</p>
+        <p class="footer-about">iLang Inc. is a Canada-based AI language technology company. Creator of iLang, an open protocol for structured communication across AI-to-AI, AI internal, and human-to-AI workflows. Contact: <!--email_off--><a href="mailto:contact@ilang.ai">contact@ilang.ai</a><!--/email_off--></p>
+      </div>
+      <div>
+        <p class="footer-col-title">Protocol</p>
+        <ul>
+          <li><a href="/mcp-vs-a2a/">Compare</a></li>
+          <li><a href="/spec/">Specification</a></li>
+          <li><a href="/dictionary/">Dictionary</a></li>
+          <li><a href="/playground/">Playground</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="https://github.com/ilang-ai/ilang-spec" target="_blank" rel="noopener">GitHub Spec</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Build</p>
+        <ul>
+          <li><a href="/soul/">SOUL</a></li>
+          <li><a href="/memory/">Memory</a></li>
+          <li><a href="/media-chain/">Media Chain</a></li>
+          <li><a href="/code-chain/">Code Chain</a></li>
+          <li><a href="/paper-chain/">Paper Chain</a></li>
+          <li><a href="/source-book/">Source Book</a></li>
+          <li><a href="https://github.com/ilang-ai/ilang" target="_blank" rel="noopener">iLang loader</a></li>
+          <li><a href="https://github.com/ilang-ai/ilang-spec/tree/main/runtime" target="_blank" rel="noopener">iLang runtime</a></li>
+          <li><a href="https://github.com/ilang-ai/agent-ready-geo" target="_blank" rel="noopener">Agent Ready GEO</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Research</p>
+        <ul>
+          <li><a href="https://research.ilang.ai/datasets/ilang-conformance/" target="_blank" rel="noopener">45-model conformance</a></li>
+          <li><a href="https://research.ilang.ai/datasets/judgment-layer-audit/" target="_blank" rel="noopener">Production audit</a></li>
+          <li><a href="https://huggingface.co/datasets/i-Lang/ilang-judge-observations" target="_blank" rel="noopener">Judge observations, daily</a></li>
+          <li><a href="https://research.ilang.ai/papers/missing-definition-of-right/" target="_blank" rel="noopener">Preprint</a></li>
+          <li><a href="https://research.ilang.ai" target="_blank" rel="noopener">All research</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Community</p>
+        <ul>
+          <li><a href="https://github.com/ilang-ai" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://huggingface.co/i-Lang" target="_blank" rel="noopener">Hugging Face</a></li>
+          <li><a href="https://www.reddit.com/r/iLang/" target="_blank" rel="noopener">Reddit</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="https://github.com/ilang-ai/ilang-research/issues/new/choose" target="_blank" rel="noopener">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul>
+          <li><a href="/about/">About iLang</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><!--email_off--><a href="mailto:contact@ilang.ai">Contact</a><!--/email_off--></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 iLang Inc. · Canada · AI language technology</span>
+      <div class="ids">
+        <span>MIT License</span>
+        <span>ilang:genesis:2026-03-04</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Copy: the exact text of the block, trailing newline included. The page is static; nothing is sent anywhere.
+(function(){
+  var fallback = document.createElement('textarea'); fallback.className = 'soul-copy-fallback'; fallback.setAttribute('aria-hidden', 'true'); fallback.tabIndex = -1;
+  document.body.appendChild(fallback);
+  function select(text){ fallback.value = text; fallback.focus(); fallback.select(); fallback.setSelectionRange(0, text.length); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} return ok; }
+  Array.prototype.forEach.call(document.querySelectorAll('.code-copy[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var text = document.getElementById(btn.getAttribute('data-copy')).textContent;
+      var done = function(ok){ btn.textContent = ok ? 'Copied' : 'Select and copy'; btn.classList.toggle('copied', ok); setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(select(text)); });
+      else done(select(text));
+    });
+  });
+})();
+</script>
+<script src="/assets/site.js?v=7582da8c" defer></script>
+</body>
+</html>

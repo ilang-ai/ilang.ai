@@ -92,7 +92,7 @@ const TOOLS = [
   { name: 'ilang_full', title: 'Read the full iLang text',
     description: 'Return a section of the full specification that the core runtime leaves out, found by its heading ' +
       '(for example "Declaration Grammar" or "Boundary Cases"). With no heading it returns the list of headings with the size of each section; ' +
-      'the whole full text (about 208,000 characters) is too large for one reply and stays the resource ilang://runtime/full.',
+      'the whole full text (about 209,000 characters) is too large for one reply and stays the resource ilang://runtime/full.',
     inputSchema: { type: 'object', properties: { section: { type: 'string', description: 'A heading, or part of one' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: BIG },
   { name: 'ilang_validate', title: 'Validate iLang',
