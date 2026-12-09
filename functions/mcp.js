@@ -92,7 +92,7 @@ const TOOLS = [
   { name: 'ilang_full', title: 'Read the full iLang text',
     description: 'Return a section of the full specification that the core runtime leaves out, found by its heading ' +
       '(for example "Declaration Grammar" or "Boundary Cases"). With no heading it returns the list of headings with the size of each section; ' +
-      'the whole full text (about 212,000 characters) is too large for one reply and stays the resource ilang://runtime/full.',
+      'the whole full text (about 213,000 characters) is too large for one reply and stays the resource ilang://runtime/full.',
     inputSchema: { type: 'object', properties: { section: { type: 'string', description: 'A heading, or part of one' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta: BIG },
   { name: 'ilang_validate', title: 'Validate iLang',
@@ -145,7 +145,7 @@ const RESOURCES = [
   { uri: 'ilang://runtime/core', name: 'ilang-runtime-core', title: 'iLang runtime (core)', mimeType: 'text/markdown',
     description: 'The working text of the specification a model loads, about 30,700 tokens' },
   { uri: 'ilang://runtime/full', name: 'ilang-runtime-full', title: 'iLang runtime (full)', mimeType: 'text/markdown',
-    description: 'The same three documents complete, about 61,000 tokens' },
+    description: 'The same three documents complete, about 62,000 tokens' },
   { uri: 'ilang://runtime/media', name: 'ilang-runtime-media', title: 'iLang media extension', mimeType: 'text/markdown',
     description: 'Image, video and audio vocabulary, about 18,100 tokens' },
   { uri: 'ilang://products/soul', name: 'ilang-soul', title: 'SOUL 2.1', mimeType: 'text/markdown',
