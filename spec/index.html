@@ -23,8 +23,8 @@
 <link rel="canonical" href="https://ilang.ai/spec/">
 <meta name="citation_title" content="iLang Protocol Specification">
 <meta name="citation_author" content="iLang Inc.">
-<meta name="citation_publication_date" content="2026/12/08">
-<meta name="citation_doi" content="10.5281/zenodo.24973434">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_doi" content="10.5281/zenodo.24991806">
 <meta name="citation_publisher" content="iLang Inc.">
 <meta name="citation_language" content="en">
 <meta name="citation_fulltext_html_url" content="https://ilang.ai/spec/">
@@ -305,7 +305,7 @@ E:`::EVENT{1998|entered_wuhan_university|major:computer_science}`</code></pre>
 <tr><td>E(t)</td><td>Environment: current conversation</td><td>Ephemeral</td></tr>
 <tr><td>∫S(τ)dτ</td><td>Accumulated session history</td><td>Session-bound</td></tr>
 </table>
-<p>Since 5.0.21, DNA is the list of algorithms of MODULE::DNA (&sect;13.4): a model that has loaded iLang runs them on every decision, item by item, and each item has an input, steps and an outcome, so it can be executed and checked. The formula Ψ(t) describes an agent's state and stays a hypothesis that is not computed. Since 5.1.1 DNA-1 is the source DNA, the root of the list, and two items follow it: DNA-2, honesty, and DNA-3, rollback and no repeat. Since 5.1.5 DNA-2 has VERIFY: where a deterministic checker can check a claim, the checker decides, and an accept verifies only the statement it checked.</p>
+<p>Since 5.0.21, DNA is the list of algorithms of MODULE::DNA (&sect;13.4): a model that has loaded iLang runs them on every decision, item by item, and each item has an input, steps and an outcome, so it can be executed and checked. The formula Ψ(t) describes an agent's state and stays a hypothesis that is not computed. Since 5.1.1 DNA-1 is the source DNA, the root of the list, and two items follow it: DNA-2, honesty, and DNA-3, rollback and no repeat. Since 5.1.5 DNA-2 has VERIFY: where a deterministic checker can check a claim, the checker decides, and an accept verifies only the statement it checked. Since 5.1.6 Part IV measures a correction (MODULE::PAIN): pain is an algorithm being overwritten, a correction that only fixes a value has pain 0, and the measure is written beside the mistake in the DNA-3 record.</p>
 <p>Source: <a href="https://github.com/ilang-ai/ilang-spec/blob/main/SPEC.md" style="color:var(--accent);font-weight:600" target="_blank">SPEC.md</a> &sect;6.3 and &sect;8; <a href="https://github.com/ilang-ai/ilang-spec/blob/main/SPEC-v5.0.md" style="color:var(--accent);font-weight:600" target="_blank">SPEC-v5.0.md</a> MODULE::DNA.</p>
 
 <h2 id="s3-verb-categories">3. Verb Categories</h2>
@@ -677,7 +677,7 @@ Warn when safety-critical semantics cannot be enforced.</pre>
 <p>Red-team reviewed (GPT-5.5 Pro, 3 rounds). Execution semantics are the second of three layers; the judgment layer below is the third. The v3.0 communication baseline is unchanged: <a href="https://github.com/ilang-ai/ilang-spec/blob/main/SPEC.md" style="color:var(--accent);font-weight:600" target="_blank">SPEC.md &rarr;</a></p>
 
 <h2 id="s13-judgment-layer-v5-0">13. Judgment Layer (v5.0)</h2>
-<p>Version 5.0 adds the third layer: how an AI makes judgments. Its latest release is 5.1.5 (2026-12-08); 5.0.0 was first released on 29 September 2026. Where a binary filter sees one request and returns one label &mdash; collapsing everything that matters into a single bit &mdash; v5.0 defines judgment as vector composition over a continuous behavioral manifold. It reads a request across eleven axes and sees the direction it is actually pointing: the difference between checking whether each sentence is true and seeing where a string of true sentences is leading. It is grounded in fuzzy mathematics (Zadeh, 1965): membership <code>&mu;(x) &isin; [0,1]</code> replaces binary set membership, and assessments over the turns of a conversation converge through weighted measurement and correction (MODULE::MEASUREMENT).</p>
+<p>Version 5.0 adds the third layer: how an AI makes judgments. Its latest release is 5.1.6 (2026-12-09); 5.0.0 was first released on 29 September 2026. Where a binary filter sees one request and returns one label &mdash; collapsing everything that matters into a single bit &mdash; v5.0 defines judgment as vector composition over a continuous behavioral manifold. It reads a request across eleven axes and sees the direction it is actually pointing: the difference between checking whether each sentence is true and seeing where a string of true sentences is leading. It is grounded in fuzzy mathematics (Zadeh, 1965): membership <code>&mu;(x) &isin; [0,1]</code> replaces binary set membership, and assessments over the turns of a conversation converge through weighted measurement and correction (MODULE::MEASUREMENT).</p>
 
 <h3 id="s13-1-three-layer-architecture">13.1 Three-Layer Architecture</h3>
 <p>Judgment executes in three layers, each gating the next. Execution order: A &rarr; B &rarr; C.</p>
