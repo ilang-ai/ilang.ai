@@ -1,0 +1,32 @@
+name: Drift check against the canon
+
+# Read-only: compares what the site says about the canon release, its DOI, the canon's products and the loader
+# version with the canon and the package index. Runs on every push and once a day, because the canon releases in
+# another repository. A red run means the site text has to follow; nothing is changed by this workflow.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: ilang-ai/ilang-spec
+          path: spec
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare the site with the canon
+        run: python site/.github/drift_check.py site spec

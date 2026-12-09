@@ -17,11 +17,13 @@ You keep saying what you want in your own words: your goals, your conditions, wh
 
 ## Artifacts
 
-Three iLang documents from the canon, pasted as written. Each page holds the file in iLang and in IML 0.6, with its DOI.
+Five iLang documents from the canon, pasted as written. Each page holds the file in iLang and in IML 0.6, with its DOI.
 
 - SOUL 2.1 (free, any AI): a judgment layer for your AI's default persona. Paste it where the AI reads its instructions. https://ilang.ai/soul/ ; file https://ilang.ai/soul/SOUL.ilang.md
 - Source Book 2.10 (an agent app, your DeepSeek key): the engineering book every engineering book is anchored to. Paste it into an agent app, give it a tutorial, and it writes BOOK.md. https://ilang.ai/source-book/ ; file https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md
 - Mem-Forever 3.3 (free, any agent with git): the memory layer. Your AI keeps what it learns with you in a private Git repository you hold: a ledger of every door it can open, a hand-off at every milestone, and a key only when the work reaches its door, so the next session starts where this one stopped. https://ilang.ai/memory/ ; file https://ilang.ai/memory/MEM-FOREVER.ilang.md
+- Media Chain 1.2 (free, any generator, c2patool): the judgment chain of a generated image or video: one GEN line and one JUDGE block, written inside the file before the platform signs it. A reader checks the chain with c2patool and two validators, and every version leaves a delta with your verdict in your words. https://ilang.ai/media-chain/ ; file https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md
+- Code Chain 1.1 (free, any repository with git): the judgment chain of a change to a repository: one FACT line with the owner's words verbatim and one JUDGE block, written at the end of the commit message where the commit hash covers them. A gate in CI reads the chain back with two validators and counts before it forbids; first run on DeepSeekHarness. https://ilang.ai/code-chain/ ; file https://ilang.ai/code-chain/CODE-CHAIN.ilang.md
 
 ## How do I use iLang?
 
@@ -78,7 +80,7 @@ Every number here comes with its code and data under a DOI. We ask readers not t
 
 ## Built with iLang.
 
-- **iLang loader** (pip · npm, v1.1.1): The official iLang in every request, sha256-checked. [GitHub](https://github.com/ilang-ai/ilang) · [PyPI](https://pypi.org/project/ilang-protocol/) · [npm](https://www.npmjs.com/package/ilang-protocol)
+- **iLang loader** (pip · npm, v1.1.6): The official iLang in every request, sha256-checked. [GitHub](https://github.com/ilang-ai/ilang) · [PyPI](https://pypi.org/project/ilang-protocol/) · [npm](https://www.npmjs.com/package/ilang-protocol)
 - **iLang runtime** (canon, 31k tokens): What an AI loads, built by CI from the canon. [GitHub](https://github.com/ilang-ai/ilang-spec/tree/main/runtime) · [Manifest](https://runtime.ilang.app/manifest.json) · [Full text](https://ilang.ai/runtime/full)
 - **ilang-conformance** (benchmark, 320 cases): Deterministic scores for any model; 45 runs published. [GitHub](https://github.com/ilang-ai/ilang-conformance) · [Results](https://research.ilang.ai/datasets/ilang-conformance/)
 - **Playground** (browser, validator + IML): Validate, convert to IML, count tokens, all in your browser. [Open](https://ilang.ai/playground/)
