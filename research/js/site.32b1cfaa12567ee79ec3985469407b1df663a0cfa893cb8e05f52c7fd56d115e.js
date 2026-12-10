@@ -1,4 +1,4 @@
-// research.ilang.ai: what every page does. The paper/ink switch, the menu on small screens, the hairline under the
+// ilang.ai/research: what every page does. The paper/ink switch, the menu on small screens, the hairline under the
 // header once the page has moved, the reading line; on a long page the rail that shows where you are; a copy button
 // on code blocks. Nothing here is needed to read a page.
 (function(){

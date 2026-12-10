@@ -1,4 +1,4 @@
-/* research.ilang.ai (2026-10-02): the site's own stylesheet. Paper and ink as on ilang.ai; the accent is the red of
+/* ilang.ai/research (2026-10-02; research.ilang.ai until 2026-12-10): the site's own stylesheet. Paper and ink as on ilang.ai; the accent is the red of
    the mark, used the way a proof-reader uses a red pen. System type only, nothing is loaded from another host. */
 :root{
   --paper:#f5f1e8;--paper-a:rgba(245,241,232,.86);--raise:#fbf8f2;--sunk:#ede7da;
