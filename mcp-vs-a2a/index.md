@@ -65,7 +65,7 @@ AI-Native Communication Protocol · iLang Inc.
 | Formal vocabulary | ✗ Free-form | ✗ Free-form | ✓ 88 verbs, 29 core modifiers plus a 20-key media profile |
 | Token efficiency | N/A (infrastructure) | N/A (infrastructure) | Not its purpose either. A terse request is 58 tokens in English and 55 as a chain (cl100k_base); line for line about the same in four public tokenizers. It reduces ambiguity, not tokens; counts on [ilang.ai/prompt-compression/](https://ilang.ai/prompt-compression/) |
 | Open source | ✓ Apache 2.0 | ✓ Apache 2.0 | ✓ MIT |
-| Backed by | Anthropic | Google + Linux Foundation | iLang Inc. |
+| Backed by | Agentic AI Foundation (Linux Foundation); created by Anthropic | Google + Linux Foundation | iLang Inc. |
 
 ## How They Work Together
 
