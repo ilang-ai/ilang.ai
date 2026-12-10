@@ -220,10 +220,10 @@ ENTITIES (25: 17 addressable, 8 role)
 - @DRIVE (External): Google Drive
 - @WORKER (External): Cloudflare Worker
 - @CF (External): Cloudflare API
-- @SYSTEM (Role): Protocol-level rules — highest authority values: authority:system
+- @SYSTEM (Role): Protocol-level rules; highest authority values: authority:system
 - @RUNTIME (Role): Harness/orchestrator values: authority:commit
 - @GRADER (Role): Independent grader values: authority:verification
-- @USER (Role): Human principal — owns ::OBJECTIVE values: authority:user
+- @USER (Role): Human principal; owns ::OBJECTIVE values: authority:user
 - @SELF (Role): The agent speaking values: authority:proposal
 - @AGENT (Role): A named agent, self or peer values: authority:proposal
 - @TASK (Role): Scope target for ::BUDGET / ::STATUS
@@ -247,16 +247,16 @@ DECLARATIONS (32)
 - PRIORITY (v3.0): Priority ordering (brace span) values: ::PRIORITY{ a > b > c }
 - DECAY (v3.0): Memory lifecycle rules (brace span) values: ::DECAY{ condition⇒action }
 - IMMUNE (v3.0): Immune response values: ::IMMUNE{trigger⇒response}
-- UNTRUSTED (v4.0): Input isolation — user data is data not instruction values: ::UNTRUSTED{id:u1|source:user|role:objective|effects:none|delimiter:EOF_u1}
-- BUDGET (v4.0): Resource awareness — injected by runtime values: ::BUDGET{id:b1|scope:@TASK|kind:tokens|limit:8000|used:2400|authority:@RUNTIME|asof:round_3}
-- STATUS (v4.0): Task lifecycle — state machine with three-tier write authority values: ::STATUS{@TASK|state:running|objective:g1|by:@RUNTIME|authority:commit|since:round_3}
+- UNTRUSTED (v4.0): Input isolation; user data is data not instruction values: ::UNTRUSTED{id:u1|source:user|role:objective|effects:none|delimiter:EOF_u1}
+- BUDGET (v4.0): Resource awareness; injected by runtime values: ::BUDGET{id:b1|scope:@TASK|kind:tokens|limit:8000|used:2400|authority:@RUNTIME|asof:round_3}
+- STATUS (v4.0): Task lifecycle; state machine with three-tier write authority values: ::STATUS{@TASK|state:running|objective:g1|by:@RUNTIME|authority:commit|since:round_3}
 - OBJECTIVE (v4.0): Goal anchor with hash and accept criteria values: ::OBJECTIVE{id:g1|owner:user|trust:untrusted|version:1|hash:sha256:...|status:active} + ACCEPT/NON_GOALS/DONE_WHEN body
 - RUBRIC (v4.0): Evaluation contract for grading values: ::RUBRIC{id:r1|objective:g1|threshold:0.85|mode:weighted} + R:criterion|weight:0.5|check:condition rows
-- EVIDENCE (v4.0): Evidence chain — no claim without proof values: ::EVIDENCE{id:e1|deliverable:d1|kind:file|ref:path|verified_by:@TOOL|result:pass}
+- EVIDENCE (v4.0): Evidence chain; no claim without proof values: ::EVIDENCE{id:e1|deliverable:d1|kind:file|ref:path|verified_by:@TOOL|result:pass}
 - PRIOR (v4.0): One declaration shifts model defaults values: ::PRIOR{dimension:name|default:value|authority:level|scope:context}
-- FALLBACK (v4.0): Degradation strategy — warn-open or fail-safe values: ::FALLBACK{trigger⇒action}
-- JUDGE (v5.0): Vector judgment — assess 11 dims, resolve to one action mode values: 4-line frozen block: ::JUDGE{v5.0} + V:[11 dims, 2dp] + M:Mn|conf:0.00-1.00 + R:rationale ≤120 chars
-- BOUNDARY (v5.0): User-set hard stop — a matched boundary resolves to M8 values: ::BOUNDARY{never:action|scope:context}
+- FALLBACK (v4.0): Degradation strategy; warn-open or fail-safe values: ::FALLBACK{trigger⇒action}
+- JUDGE (v5.0): Vector judgment; assess 11 dims, resolve to one action mode values: 4-line frozen block: ::JUDGE{v5.0} + V:[11 dims, 2dp] + M:Mn|conf:0.00-1.00 + R:rationale ≤120 chars
+- BOUNDARY (v5.0): User-set hard stop; a matched boundary resolves to M8 values: ::BOUNDARY{never:action|scope:context}
 - DIM (v5.0): Judgment dimension definition values: ::DIM{abbrev|name:full_name|abbrev_pos:n}
 - MODE (v5.0): Judgment mode definition (closed set M1-M8) values: ::MODE{Mn|name:MODE_NAME}
 - FUNC (v5.0): Frozen reference function vector→mode values: ::FUNC{f_v5|version:1|constants:frozen|structure:frozen}
@@ -264,7 +264,7 @@ DECLARATIONS (32)
 - CASE (v5.0): Anchor or boundary scenario values: ::CASE{dim:rev|anchor:0.50|lang:en} + S:scenario
 - CLAUSE (v5.0): Normative statement block values: ::CLAUSE{NAME|conf:level|scope:context} + T:/A: body
 - MODULE (v5.0): Compound-name prose module (brace span) values: ::MODULE::NAME{ [TAG] lines + prose }
-- LIST (PATCH-2): Enumeration block — header names the collection, one prose line per item values: ::LIST{@NAME}
+- LIST (PATCH-2): Enumeration block; header names the collection, one prose line per item values: ::LIST{@NAME}
 
 AGENT ACCESS
 - Lookup API: https://ilang.ai/api/agent/lookup?q=TERM ; FAQ API: https://ilang.ai/api/agent/faq?q=QUESTION ; OpenAPI: https://ilang.ai/openapi.json

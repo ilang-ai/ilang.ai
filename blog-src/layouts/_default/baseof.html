@@ -12,7 +12,7 @@
   gtag('config', 'G-X32B7WW8Q9');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ if .IsHome }}iLang Blog — The iLang Journal{{ else }}{{ .Title }} — iLang Blog{{ end }}</title>
+<title>{{ if .IsHome }}iLang Blog: The iLang Journal{{ else }}{{ .Title }} | iLang Blog{{ end }}</title>
 <meta property="og:title" content="{{ if .IsHome }}iLang Blog{{ else }}{{ .Title }}{{ end }}">
 <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
