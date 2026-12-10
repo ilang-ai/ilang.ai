@@ -13,14 +13,12 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ if .IsHome }}iLang Blog — The iLang Journal{{ else }}{{ .Title }} — iLang Blog{{ end }}</title>
-<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:title" content="{{ if .IsHome }}iLang Blog{{ else }}{{ .Title }}{{ end }}">
 <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:image" content="https://ilang.ai/ilang-logo.png">
 <meta name="twitter:card" content="summary">
-<link rel="canonical" href="{{ .Permalink }}">
 {{- /* Topic pages only list the posts: readers may browse them, search engines index the posts themselves. */}}
 {{ if or (eq .Kind "taxonomy") (eq .Kind "term") }}<meta name="robots" content="noindex, follow">{{ end }}
 <link rel="icon" href="/ilang-logo.svg" type="image/svg+xml">

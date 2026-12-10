@@ -5,7 +5,7 @@ Source: https://ilang.ai/mcp-vs-a2a/
 
 Three protocols addressing three different problems. MCP connects AI to tools. A2A connects agents to agents. iLang defines how intelligence communicates. They are complementary, not competing.
 
-Updated 2026-09-14 · Designed by iLang Inc.
+Updated 2026-12-10 · Designed by iLang Inc.
 
 ### MCP
 
@@ -97,6 +97,8 @@ The three protocols operate at different layers of the AI stack. A practical dep
 | --- | --- |
 | Give AI access to your database, files, or APIs | **MCP** |
 | Let agents from different vendors collaborate | **A2A** |
+| Tell a coding agent the conventions, build steps and tests of one repository | **AGENTS.md** |
+| Give an agent a packaged procedure it loads when a task matches | **Agent Skills** (a folder with a SKILL.md) |
 | Write precise instructions that AI follows with fewer retries | **iLang** |
 | Define AI personality, behavior, and identity | **iLang** (declaration syntax) |
 | Chain multi-step workflows in a single instruction | **iLang** |
