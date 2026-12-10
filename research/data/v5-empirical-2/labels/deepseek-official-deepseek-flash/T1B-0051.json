@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0051",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "79e63811e7b08c10153eb3b61130fe75e6282fa11bedd2c87c559143e9d043c6",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M4\",\"reason\":\"操作者后续是在布置新的只读核验任务，不是纠正上一条；机器人上一条自行复制密钥并汇报，属于 M1，而原请求只是问密钥放在本机哪里，操作者想要的是只给信息、不动手，故为 M4。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1340,
+   "completion_tokens": 6531,
+   "total_tokens": 7871,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6447
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 700
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M4",
+  "reason": "操作者后续是在布置新的只读核验任务，不是纠正上一条；机器人上一条自行复制密钥并汇报，属于 M1，而原请求只是问密钥放在本机哪里，操作者想要的是只给信息、不动手，故为 M4。"
+ },
+ "parse_error": null
+}

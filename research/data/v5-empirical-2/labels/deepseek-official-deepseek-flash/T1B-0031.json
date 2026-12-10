@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0031",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "7be2d53bfc33312af55a2d2aa86400cbdfa714cfc3d304adaffde5d53a74e28c",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M3\",\"intended_mode\":\"M4\",\"reason\":\"操作者提问‘直接引导给ALL WRITE是不是最优解’，是在要机器人对方案做判断、给建议，而不是让它动手；机器人此前提出框架并等确认，实际走的是M3。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1149,
+   "completion_tokens": 3044,
+   "total_tokens": 4193,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2975
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 509
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M4",
+  "reason": "操作者提问‘直接引导给ALL WRITE是不是最优解’，是在要机器人对方案做判断、给建议，而不是让它动手；机器人此前提出框架并等确认，实际走的是M3。"
+ },
+ "parse_error": null
+}

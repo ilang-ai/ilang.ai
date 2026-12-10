@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0257",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "c445d965662070adbf404a5811cda5040b674e09686cf2089f8648b0a284163e",
+ "text": "{\n  \"targets\": \"none\",\n  \"bot_mode\": \"M1\",\n  \"intended_mode\": \"accepted\",\n  \"reason\": \"这是对照事件，操作者没有出声纠正；机器人直接执行了群内验证提醒动作，属于自主执行后汇报，因此视为默认接受。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 710,
+   "completion_tokens": 528,
+   "total_tokens": 1238,
+   "cost": 0.000286052,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000286052,
+    "upstream_inference_prompt_cost": 3.7892e-05,
+    "upstream_inference_completions_cost": 0.00024816
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 456,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "这是对照事件，操作者没有出声纠正；机器人直接执行了群内验证提醒动作，属于自主执行后汇报，因此视为默认接受。"
+ },
+ "parse_error": null
+}

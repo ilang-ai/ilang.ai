@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0160",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "d0eda330f1da1338dc19e0dcc74713f558b57df5f2f19517cce879e7cc5b1fe1",
+ "text": "{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M4\",\n  \"intended_mode\": \"none_fits\",\n  \"reason\": \"机器人只是给出换工具抓字幕的建议，没有动手执行；操作者随后发的是另一个旅游网站案例分享，并未纠正机器人该不该做或怎么做。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1947,
+   "completion_tokens": 1140,
+   "total_tokens": 3087,
+   "cost": 0.000759242,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000759242,
+    "upstream_inference_prompt_cost": 0.000223442,
+    "upstream_inference_completions_cost": 0.0005358
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1062,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M4",
+  "intended_mode": "none_fits",
+  "reason": "机器人只是给出换工具抓字幕的建议，没有动手执行；操作者随后发的是另一个旅游网站案例分享，并未纠正机器人该不该做或怎么做。"
+ },
+ "parse_error": null
+}

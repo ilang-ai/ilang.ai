@@ -26,7 +26,7 @@
 [![Status](https://img.shields.io/badge/status-released-2e7d32.svg?style=flat-square)](https://github.com/ilang-ai/ilang-spec#version-history)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22865167.svg)](https://doi.org/10.5281/zenodo.22865167)
 
-[**Website**](https://ilang.ai) · [**Specification**](https://ilang.ai/spec/) · [**Research**](https://research.ilang.ai) · [**AI See**](https://i.ilang.ai) · [**Dictionary**](https://github.com/ilang-ai/ilang-dict) · [**🤗 Hugging Face**](https://huggingface.co/i-Lang)
+[**Website**](https://ilang.ai) · [**Specification**](https://ilang.ai/spec/) · [**Research**](https://ilang.ai/research/) · [**AI See**](https://i.ilang.ai) · [**Dictionary**](https://github.com/ilang-ai/ilang-dict) · [**🤗 Hugging Face**](https://huggingface.co/i-Lang)
 
 </div>
 
@@ -539,7 +539,7 @@ a mobile app, a PDF, or an email. The two are complementary.
 - 🌐  **Website** — [ilang.ai](https://ilang.ai)
 - 🤗  **Hugging Face** — [huggingface.co/i-Lang](https://huggingface.co/i-Lang)
 - 📚  **Full Dictionary** — [github.com/ilang-ai/ilang-dict](https://github.com/ilang-ai/ilang-dict)
-- 🔬  **Research Papers** — [research.ilang.ai](https://research.ilang.ai)
+- 🔬  **Research Papers** — [ilang.ai/research](https://ilang.ai/research/)
 - 👁️  **AI See** — [i.ilang.ai](https://i.ilang.ai)
 
 ### Translations of this document

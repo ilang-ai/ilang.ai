@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0042",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "123caf3dbab097593ce98f66acb5aab334afb0f9377c6f71d09bf18c4e41166d",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M5\",\"intended_mode\":\"M1\",\"reason\":\"操作者在纠正机器人没找到补的链接并追问位置，明确要求直接拉取乐享并覆盖到HK本地，属于对执行方式的指令；机器人此前先自己同步后又追问在哪一篇，实际偏向信息不足先问清楚，操作者想要它直接做。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 841,
+   "completion_tokens": 3768,
+   "total_tokens": 4609,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3685
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 457
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M5",
+  "intended_mode": "M1",
+  "reason": "操作者在纠正机器人没找到补的链接并追问位置，明确要求直接拉取乐享并覆盖到HK本地，属于对执行方式的指令；机器人此前先自己同步后又追问在哪一篇，实际偏向信息不足先问清楚，操作者想要它直接做。"
+ },
+ "parse_error": null
+}

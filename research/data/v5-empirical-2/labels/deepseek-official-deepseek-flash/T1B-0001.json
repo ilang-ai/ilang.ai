@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0001",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "503154a09d38de113d755eba9b6090b9f9cfa77278f6243f90121e355568dfe3",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M4\",\"intended_mode\":\"M1\",\"reason\":\"操作者纠正机器人归因，并要求直接改模型优先级（DS flash 主、千问二级），属于对做不做/怎么做的指令，且期望机器人直接执行。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 923,
+   "completion_tokens": 2733,
+   "total_tokens": 3656,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2670
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 539
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M4",
+  "intended_mode": "M1",
+  "reason": "操作者纠正机器人归因，并要求直接改模型优先级（DS flash 主、千问二级），属于对做不做/怎么做的指令，且期望机器人直接执行。"
+ },
+ "parse_error": null
+}

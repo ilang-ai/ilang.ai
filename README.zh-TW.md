@@ -18,7 +18,7 @@ iLang 是給 AI 用的協議，不是讓人背的語言。你照常用自己的�
 
 `::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}`
 
-**官網:** [ilang.ai](https://ilang.ai) · **研究:** [research.ilang.ai](https://research.ilang.ai) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
+**官網:** [ilang.ai](https://ilang.ai) · **研究:** [ilang.ai/research](https://ilang.ai/research/) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
 
 ## iLang能做什麼
 
@@ -40,7 +40,7 @@ ChatGPT ✅ | Claude ✅ | Gemini ✅ | DeepSeek ✅ | Kimi ✅ | Qwen ✅ | GLM
 
 ## 連結
 
-- [協議與工具](https://ilang.ai) · [協議規範](https://ilang.ai/spec/) · [完整字典](https://github.com/ilang-ai/ilang-dict) · [研究論文](https://research.ilang.ai) · [AI See](https://i.ilang.ai)
+- [協議與工具](https://ilang.ai) · [協議規範](https://ilang.ai/spec/) · [完整字典](https://github.com/ilang-ai/ilang-dict) · [研究論文](https://ilang.ai/research/) · [AI See](https://i.ilang.ai)
 
 ## 授權
 

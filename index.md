@@ -60,10 +60,10 @@ In Cursor, add it from the deeplink `cursor://anysphere.cursor-deeplink/mcp/inst
 ### I want to know what iLang is
 
 - [Full specification](https://ilang.ai/spec/)
-- [Conformance results, 45 model runs](https://research.ilang.ai/datasets/ilang-conformance/)
+- [Conformance results, 45 model runs](https://ilang.ai/research/datasets/ilang-conformance/)
 - [Preprint: The Missing Definition of Right](https://doi.org/10.5281/zenodo.22960030)
 - [The canon on GitHub](https://github.com/ilang-ai/ilang-spec)
-- [Agent input authority mapping](https://research.ilang.ai/protocol/agent-input/)
+- [Agent input authority mapping](https://ilang.ai/research/protocol/agent-input/)
 
 Tested across 7 models: ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM. Not tied to any model: anything that takes enough context can load iLang.
 
@@ -75,15 +75,15 @@ iLang is not a compression format. It is compiled judgment. Ordinary prompts are
 
 Every number here comes with its code and data under a DOI. We ask readers not to trust our numbers but to re-run them.
 
-- **45**: model runs, 320 cases each, scored by deterministic code and the canon's own validators. No model grades another. [Conformance results →](https://research.ilang.ai/datasets/ilang-conformance/)
+- **45**: model runs, 320 cases each, scored by deterministic code and the canon's own validators. No model grades another. [Conformance results →](https://ilang.ai/research/datasets/ilang-conformance/)
 - **83% vs 11%**: median pass rate on grammar cases against execution cases, across the 32 comparable runs. Form is attainable; action is not. [Preprint →](https://doi.org/10.5281/zenodo.22960030)
-- **68.4% → 80.9%**: agreement between the judge and the reference on an unbiased random sample, over three days in production. [Production audit →](https://research.ilang.ai/datasets/judgment-layer-audit/)
+- **68.4% → 80.9%**: agreement between the judge and the reference on an unbiased random sample, over three days in production. [Production audit →](https://ilang.ai/research/datasets/judgment-layer-audit/)
 
 ## Built with iLang.
 
 - **iLang loader** (pip · npm, v1.1.6): The official iLang in every request, sha256-checked. [GitHub](https://github.com/ilang-ai/ilang) · [PyPI](https://pypi.org/project/ilang-protocol/) · [npm](https://www.npmjs.com/package/ilang-protocol)
 - **iLang runtime** (canon, 31k tokens): What an AI loads, built by CI from the canon. [GitHub](https://github.com/ilang-ai/ilang-spec/tree/main/runtime) · [Manifest](https://runtime.ilang.app/manifest.json) · [Full text](https://ilang.ai/runtime/full)
-- **ilang-conformance** (benchmark, 320 cases): Deterministic scores for any model; 45 runs published. [GitHub](https://github.com/ilang-ai/ilang-conformance) · [Results](https://research.ilang.ai/datasets/ilang-conformance/)
+- **ilang-conformance** (benchmark, 320 cases): Deterministic scores for any model; 45 runs published. [GitHub](https://github.com/ilang-ai/ilang-conformance) · [Results](https://ilang.ai/research/datasets/ilang-conformance/)
 - **Playground** (browser, validator + IML): Validate, convert to IML, count tokens, all in your browser. [Open](https://ilang.ai/playground/)
 - **Agent Ready GEO** (agent skill, 100/100): Takes a website to 100/100 on isitagentready.com. [GitHub](https://github.com/ilang-ai/agent-ready-geo)
 
@@ -97,7 +97,7 @@ Every number here comes with its code and data under a DOI. We ask readers not t
 - [iLang Research](https://doi.org/10.5281/zenodo.22865165): datasets and records, 10.5281/zenodo.22865165
 - [iLang loader](https://doi.org/10.5281/zenodo.22899027): pip and npm ilang-protocol, 10.5281/zenodo.22899027
 
-[research.ilang.ai](https://research.ilang.ai) · ORCID [0009-0004-4540-8082](https://orcid.org/0009-0004-4540-8082)
+[ilang.ai/research](https://ilang.ai/research/) · ORCID [0009-0004-4540-8082](https://orcid.org/0009-0004-4540-8082)
 
 Also on ilang.ai: the [specification](https://ilang.ai/spec/) with the protocol header to paste, the capabilities, v4.0 execution semantics and the v5.0 judgment layer; the [dictionary](https://ilang.ai/dictionary/); [prompt compression](https://ilang.ai/prompt-compression/) with the prompt structurer; the [FAQ](https://ilang.ai/faq/).
 

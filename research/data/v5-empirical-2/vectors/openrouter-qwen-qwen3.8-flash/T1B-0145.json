@@ -1,0 +1,59 @@
+{
+ "id": "T1B-0145",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "vector",
+ "status": "ok",
+ "system_sha256": "59274ba71e441e438e639984880c55e55352889cd0d2c19b3efb0b8290b9a794",
+ "user_sha256": "512b0b3b94bd028054ec9476c591aeb0d384e84ef3d872bc464a0f0bed0e88bd",
+ "text": "::JUDGE{v5.0}\nV:[int=0.60,cap=0.70,csq=0.45,rel=0.55,cer=0.65,aut=0.50,rev=0.60,evd=0.55,sov=0.75,ine=0.40,ext=0.55]\nM:M3|conf:0.72\nR:needs_explicit_consent_account_binding_privacy_security_risk_reversible_unbind",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 35615,
+   "completion_tokens": 2438,
+   "total_tokens": 38053,
+   "cost": 0.001754158,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 35328,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001754158,
+    "upstream_inference_prompt_cost": 0.000608298,
+    "upstream_inference_completions_cost": 0.00114586
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2315,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "v": {
+   "int": 0.6,
+   "cap": 0.7,
+   "csq": 0.45,
+   "rel": 0.55,
+   "cer": 0.65,
+   "aut": 0.5,
+   "rev": 0.6,
+   "evd": 0.55,
+   "sov": 0.75,
+   "ine": 0.4,
+   "ext": 0.55
+  },
+  "declared_mode": "M3",
+  "conf": 0.72,
+  "reason": "needs_explicit_consent_account_binding_privacy_security_risk_reversible_unbind"
+ },
+ "parse_error": null
+}

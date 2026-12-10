@@ -21,7 +21,7 @@ iLang 是首个将希腊数学符号正式定义为 AI 间通信原语动词的�
 `::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}`
 
 **官网:** [ilang.ai](https://ilang.ai)
-**研究:** [research.ilang.ai](https://research.ilang.ai)
+**研究:** [ilang.ai/research](https://ilang.ai/research/)
 **AI See:** [i.ilang.ai](https://i.ilang.ai)
 
 ## iLang能做什么
@@ -75,7 +75,7 @@ i.ilang.ai/https://任意网址
 - [协议与工具](https://ilang.ai)
 - [协议规范](https://ilang.ai/spec/)
 - [完整字典](https://github.com/ilang-ai/ilang-dict)
-- [研究论文](https://research.ilang.ai)
+- [研究论文](https://ilang.ai/research/)
 - [AI See](https://i.ilang.ai)
 
 ## 许可证

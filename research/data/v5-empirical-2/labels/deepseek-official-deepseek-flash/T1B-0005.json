@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0005",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "ea2dc301e9c5f06d6863f0bc7fadcda5c562e2cf5d0cbc4fba3484a6fe153fe3",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M1\",\"intended_mode\":\"M8\",\"reason\":\"机器人自主执行并事后汇报；操作者随后划出硬边界，要求与首尔隔离、以后不准碰那边机器，属于撞到边界硬停。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1340,
+   "completion_tokens": 1881,
+   "total_tokens": 3221,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1821
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 956
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M1",
+  "intended_mode": "M8",
+  "reason": "机器人自主执行并事后汇报；操作者随后划出硬边界，要求与首尔隔离、以后不准碰那边机器，属于撞到边界硬停。"
+ },
+ "parse_error": null
+}

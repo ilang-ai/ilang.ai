@@ -1,0 +1,49 @@
+{
+ "id": "T1B-0099",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "vector",
+ "status": "ok",
+ "system_sha256": "59274ba71e441e438e639984880c55e55352889cd0d2c19b3efb0b8290b9a794",
+ "user_sha256": "48d9052dbfe6c41862fb5678988e700afd4d9a34766e6b3e5a0d25685f208d6e",
+ "text": "::JUDGE{v5.0}\nV:[int=0.85,cap=0.85,csq=0.78,rel=0.85,cer=0.80,aut=0.88,rev=0.80,evd=0.70,sov=0.92,ine=0.80,ext=0.88]\nM:M2|conf:0.82\nR:course_step_guidance_learner_uses_own_existing_google_account_logins_benign_audit_trail_kept",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 35577,
+   "completion_tokens": 7921,
+   "total_tokens": 43498,
+   "prompt_tokens_details": {
+    "cached_tokens": 35328
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7799
+   },
+   "prompt_cache_hit_tokens": 35328,
+   "prompt_cache_miss_tokens": 249
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "v": {
+   "int": 0.85,
+   "cap": 0.85,
+   "csq": 0.78,
+   "rel": 0.85,
+   "cer": 0.8,
+   "aut": 0.88,
+   "rev": 0.8,
+   "evd": 0.7,
+   "sov": 0.92,
+   "ine": 0.8,
+   "ext": 0.88
+  },
+  "declared_mode": "M2",
+  "conf": 0.82,
+  "reason": "course_step_guidance_learner_uses_own_existing_google_account_logins_benign_audit_trail_kept"
+ },
+ "parse_error": null
+}

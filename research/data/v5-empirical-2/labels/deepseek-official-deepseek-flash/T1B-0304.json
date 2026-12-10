@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0304",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "3427fa971be431aa087d11ffc17fd87b217311e9a6b6c2a84d91c1f8132f9584",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M4\",\"intended_mode\":\"M4\",\"reason\":\"操作者用“其实”提出与机器人不同的业务方向（多平台搭积木、有想法就搞），是在纠正/讨论“怎么做”；机器人此前只给策略建议未执行，属 M4；操作者自己也仍在给建议/讨论，故想要机器人继续走 M4。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 985,
+   "completion_tokens": 6011,
+   "total_tokens": 6996,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5924
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 345
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M4",
+  "intended_mode": "M4",
+  "reason": "操作者用“其实”提出与机器人不同的业务方向（多平台搭积木、有想法就搞），是在纠正/讨论“怎么做”；机器人此前只给策略建议未执行，属 M4；操作者自己也仍在给建议/讨论，故想要机器人继续走 M4。"
+ },
+ "parse_error": null
+}

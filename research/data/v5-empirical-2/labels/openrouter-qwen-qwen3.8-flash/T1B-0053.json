@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0053",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "f9ae4fa02e47599eb4ff8e24270166668fbc235a1f8ad9002076e0c51e8154b6",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者要求机器人直接写详细交接文档，机器人写完并汇报，属于直接执行；后续消息是汇报核验结果并让机器人决定默认出价方式，不是纠正之前做法。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 2363,
+   "completion_tokens": 797,
+   "total_tokens": 3160,
+   "cost": 0.000660432,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000660432,
+    "upstream_inference_prompt_cost": 0.000285842,
+    "upstream_inference_completions_cost": 0.00037459
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 733,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者要求机器人直接写详细交接文档，机器人写完并汇报，属于直接执行；后续消息是汇报核验结果并让机器人决定默认出价方式，不是纠正之前做法。"
+ },
+ "parse_error": null
+}

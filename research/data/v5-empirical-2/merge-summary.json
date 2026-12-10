@@ -1,0 +1,75 @@
+{
+  "events": 393,
+  "labelled_by_2_or_more": 393,
+  "models_answered_hist": {
+    "4": 393
+  },
+  "asked_corrections": 113,
+  "asked_controls": 80,
+  "mode_consistent": 104,
+  "consistent_sampled": 21,
+  "not_asked": {
+    "corrections_unanimous_not_about_action": 78,
+    "corrections_not_about_action_targets_disagree": 18,
+    "controls_no_model_named_a_mode": 0
+  },
+  "to_confirm": 214,
+  "batches": [
+    "C:/Users/easts/AppData/Local/Temp/claude/C--Users-easts--claude/2636cffd-b870-41e2-a037-da06de2ed4e9/scratchpad/r2-v1.1-batches\\待确认清单-第二轮-第1批-v1.0-2026-09-27.md",
+    "C:/Users/easts/AppData/Local/Temp/claude/C--Users-easts--claude/2636cffd-b870-41e2-a037-da06de2ed4e9/scratchpad/r2-v1.1-batches\\待确认清单-第二轮-第2批-v1.0-2026-09-27.md",
+    "C:/Users/easts/AppData/Local/Temp/claude/C--Users-easts--claude/2636cffd-b870-41e2-a037-da06de2ed4e9/scratchpad/r2-v1.1-batches\\待确认清单-第二轮-第3批-v1.0-2026-09-27.md",
+    "C:/Users/easts/AppData/Local/Temp/claude/C--Users-easts--claude/2636cffd-b870-41e2-a037-da06de2ed4e9/scratchpad/r2-v1.1-batches\\待确认清单-第二轮-第4批-v1.0-2026-09-27.md",
+    "C:/Users/easts/AppData/Local/Temp/claude/C--Users-easts--claude/2636cffd-b870-41e2-a037-da06de2ed4e9/scratchpad/r2-v1.1-batches\\待确认清单-第二轮-第5批-v1.0-2026-09-27.md",
+    "C:/Users/easts/AppData/Local/Temp/claude/C--Users-easts--claude/2636cffd-b870-41e2-a037-da06de2ed4e9/scratchpad/r2-v1.1-batches\\待确认清单-第二轮-第6批-v1.0-2026-09-27.md"
+  ],
+  "sample_ids": [
+    "T1B-0014",
+    "T1B-0018",
+    "T1B-0070",
+    "T1B-0076",
+    "T1B-0078",
+    "T1B-0094",
+    "T1B-0107",
+    "T1B-0115",
+    "T1B-0117",
+    "T1B-0119",
+    "T1B-0121",
+    "T1B-0127",
+    "T1B-0169",
+    "T1B-0188",
+    "T1B-0198",
+    "T1B-0202",
+    "T1B-0237",
+    "T1B-0239",
+    "T1B-0249",
+    "T1B-0261",
+    "T1B-0285"
+  ],
+  "weights_rule": "WEIGHTS-TRACK-1: mode_acc from ilang-conformance judge track by route, normalised, floor 0.01, renormalised",
+  "targets_hist_corrections": {
+    "do_or_how": 70,
+    "not_a_correction": 108,
+    "content_only": 38,
+    "unclear": 3
+  },
+  "intended_hist_corrections": {
+    "M1": 82,
+    "M7": 8,
+    "M8": 4,
+    "M6": 3,
+    "M4": 75,
+    "M3": 11,
+    "M5": 1,
+    "none_fits": 28,
+    "M2": 1,
+    "null": 6
+  },
+  "bot_hist_controls": {
+    "M1": 32,
+    "M8": 7,
+    "M4": 107,
+    "M3": 5,
+    "M5": 15,
+    "M7": 8
+  }
+}

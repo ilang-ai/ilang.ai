@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0020",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "484d6dc9073d393faeb70250540576cdc591ebbe4ff791e5e6d803438d705ea0",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者这条消息是新任务，要求机器人再次全面扫描会员验证、功能和工作问答逻辑；机器人此前直接执行并汇报，因此 bot_mode 为 M1；新任务同样要求直接执行，所以 intended_mode 为 M1。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 855,
+   "completion_tokens": 9579,
+   "total_tokens": 10434,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 9502
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 471
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者这条消息是新任务，要求机器人再次全面扫描会员验证、功能和工作问答逻辑；机器人此前直接执行并汇报，因此 bot_mode 为 M1；新任务同样要求直接执行，所以 intended_mode 为 M1。"
+ },
+ "parse_error": null
+}

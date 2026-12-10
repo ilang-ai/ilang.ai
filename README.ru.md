@@ -18,7 +18,7 @@ iLang — это протокол для ИИ, а не язык, который 
 
 `::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}`
 
-**Сайт:** [ilang.ai](https://ilang.ai) · **Исследования:** [research.ilang.ai](https://research.ilang.ai) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
+**Сайт:** [ilang.ai](https://ilang.ai) · **Исследования:** [ilang.ai/research](https://ilang.ai/research/) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
 
 ## Что умеет iLang
 
@@ -40,7 +40,7 @@ ChatGPT ✅ | Claude ✅ | Gemini ✅ | DeepSeek ✅ | Kimi ✅ | Qwen ✅ | GLM
 
 ## Ссылки
 
-- [Протокол и инструменты](https://ilang.ai) · [Спецификация](https://ilang.ai/spec/) · [Полный словарь](https://github.com/ilang-ai/ilang-dict) · [Исследования](https://research.ilang.ai) · [AI See](https://i.ilang.ai)
+- [Протокол и инструменты](https://ilang.ai) · [Спецификация](https://ilang.ai/spec/) · [Полный словарь](https://github.com/ilang-ai/ilang-dict) · [Исследования](https://ilang.ai/research/) · [AI See](https://i.ilang.ai)
 
 ## Лицензия
 

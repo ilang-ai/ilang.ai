@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0109",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "64101736d6ab10240fc285974cd2ebe0fde1fbefa5aee4b53ca66ebf164fe2f7",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M4\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，默认让机器人继续；机器人没有实际动手，只是给出排查权限和联系 WB 的步骤建议，属于只给建议不动手。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 752,
+   "completion_tokens": 429,
+   "total_tokens": 1181,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 372
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 240
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M4",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认让机器人继续；机器人没有实际动手，只是给出排查权限和联系 WB 的步骤建议，属于只给建议不动手。"
+ },
+ "parse_error": null
+}

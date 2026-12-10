@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0221",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "906cf1cbaa476c60938de7daf7ecf107f8b334267551181c8e881b95a1951324",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M4\",\"intended_mode\":\"none_fits\",\"reason\":\"操作者只是在补充/传授一条关于SEO和坚持干的经验，没有针对机器人刚才关于Windows定时的答复提出做不做或怎么做，也没有要求机器人按某个模式行动。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 878,
+   "completion_tokens": 3226,
+   "total_tokens": 4104,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3161
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 494
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M4",
+  "intended_mode": "none_fits",
+  "reason": "操作者只是在补充/传授一条关于SEO和坚持干的经验，没有针对机器人刚才关于Windows定时的答复提出做不做或怎么做，也没有要求机器人按某个模式行动。"
+ },
+ "parse_error": null
+}

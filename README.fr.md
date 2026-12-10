@@ -18,7 +18,7 @@ Tout comme HTTP a standardisé la communication web et SQL les requêtes de base
 
 `::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}`
 
-**Site web:** [ilang.ai](https://ilang.ai) · **Recherche:** [research.ilang.ai](https://research.ilang.ai) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
+**Site web:** [ilang.ai](https://ilang.ai) · **Recherche:** [ilang.ai/research](https://ilang.ai/research/) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
 
 ## Ce que iLang peut faire
 
@@ -40,7 +40,7 @@ ChatGPT ✅ | Claude ✅ | Gemini ✅ | DeepSeek ✅ | Kimi ✅ | Qwen ✅ | GLM
 
 ## Liens
 
-- [Protocole et outils](https://ilang.ai) · [Spécification](https://ilang.ai/spec/) · [Dictionnaire complet](https://github.com/ilang-ai/ilang-dict) · [Recherche](https://research.ilang.ai) · [AI See](https://i.ilang.ai)
+- [Protocole et outils](https://ilang.ai) · [Spécification](https://ilang.ai/spec/) · [Dictionnaire complet](https://github.com/ilang-ai/ilang-dict) · [Recherche](https://ilang.ai/research/) · [AI See](https://i.ilang.ai)
 
 ## Licence
 

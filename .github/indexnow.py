@@ -27,7 +27,7 @@ HOST = "ilang.ai"
 KEY = "e801590c735a4ae633cb360a51cf39c1"
 KEY_URL = "https://%s/%s.txt" % (HOST, KEY)
 ENDPOINT = "https://api.indexnow.org/indexnow"
-SITEMAPS = ("sitemap.xml", "blog/sitemap.xml")
+SITEMAPS = ("sitemap.xml", "blog/sitemap.xml", "research/sitemap.xml")
 UA = "ilang-indexnow/1.0 (+https://github.com/ilang-ai/ilang.ai)"  # Cloudflare turns away Python-urllib
 EMPTY = "0" * 40
 

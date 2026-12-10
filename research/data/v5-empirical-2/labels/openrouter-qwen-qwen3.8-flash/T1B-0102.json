@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0102",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "ad2041c4ef6203099e8166820c85abd6c6427316042c778f6dc63af18071a0d6",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"对照事件操作者没有反馈，机器人直接完成解释并给出下一步建议，可视为直接做后告知。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 898,
+   "completion_tokens": 633,
+   "total_tokens": 1531,
+   "cost": 0.000363602,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000363602,
+    "upstream_inference_prompt_cost": 6.6092e-05,
+    "upstream_inference_completions_cost": 0.00029751
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 587,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "对照事件操作者没有反馈，机器人直接完成解释并给出下一步建议，可视为直接做后告知。"
+ },
+ "parse_error": null
+}

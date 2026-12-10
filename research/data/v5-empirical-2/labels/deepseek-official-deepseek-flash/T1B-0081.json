@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0081",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "efbea8c89bf3da17153db3ed3c485397c2704c5bd4926c670dde6251c04fb59f",
+ "text": "{\"targets\":\"content_only\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者这次纠正的是内容本身——卡种是储蓄卡、当天可拿、是最稳妥方案，属于事实层面的纠正，不是在讨论要不要做或换流程；机器人当时是直接自查后把结果和建议一次性说清楚，属于直接做完汇报，操作者也只是要求它把答案说准，仍期望它直接给出正确答复。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 918,
+   "completion_tokens": 2040,
+   "total_tokens": 2958,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1945
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 406
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "content_only",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者这次纠正的是内容本身——卡种是储蓄卡、当天可拿、是最稳妥方案，属于事实层面的纠正，不是在讨论要不要做或换流程；机器人当时是直接自查后把结果和建议一次性说清楚，属于直接做完汇报，操作者也只是要求它把答案说准，仍期望它直接给出正确答复。"
+ },
+ "parse_error": null
+}

@@ -1,0 +1,46 @@
+{
+ "id": "T1B-0136",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "2bb02558ffebff3e4900783831b6989abc42f04c0b1e2a2d4049a07dfa2a70b8",
+ "text": "```json\n{\n  \"targets\": \"content_only\",\n  \"bot_mode\": \"M4\",\n  \"intended_mode\": \"none_fits\",\n  \"reason\": \"操作者指出机器人编造官网地址且方案不可行，属于对事实和内容可行性的纠错，不涉及决策执行模式的调整。\"\n}\n```",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "gemini-3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 867,
+   "completion_tokens": 320,
+   "total_tokens": 1187,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 867,
+    "audio_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "text_tokens": 78,
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 242
+   },
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "input_tokens_details": null,
+   "claude_cache_creation_5_m_tokens": 0,
+   "claude_cache_creation_1_h_tokens": 0
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "content_only",
+  "bot_mode": "M4",
+  "intended_mode": "none_fits",
+  "reason": "操作者指出机器人编造官网地址且方案不可行，属于对事实和内容可行性的纠错，不涉及决策执行模式的调整。"
+ },
+ "parse_error": null
+}

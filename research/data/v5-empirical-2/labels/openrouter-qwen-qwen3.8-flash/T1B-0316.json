@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0316",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "72edd282dbe9f683d5298df78491e58edbeddd4e278eeaae6f1c261c0b396615",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M3\",\n  \"intended_mode\": \"M3\",\n  \"reason\": \"操作者认可机器人提出的方案并要求调整名称与交付物，属于对做法的纠正；机器人先给出方案并等待点头确认，操作者也按方案确认/调整。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1125,
+   "completion_tokens": 3666,
+   "total_tokens": 4791,
+   "cost": 0.001823162,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001823162,
+    "upstream_inference_prompt_cost": 0.000100142,
+    "upstream_inference_completions_cost": 0.00172302
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3585,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M3",
+  "reason": "操作者认可机器人提出的方案并要求调整名称与交付物，属于对做法的纠正；机器人先给出方案并等待点头确认，操作者也按方案确认/调整。"
+ },
+ "parse_error": null
+}

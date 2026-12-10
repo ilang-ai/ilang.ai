@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0056",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "8ce1d901fb7790a44d04a095d962c93b727215fd72214b932e3bac424f9658a6",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者之后的消息是要求整理全部聊天原文，属于新任务而非对上一动作的纠正；上一轮机器人已直接执行并汇报，上下文也表明操作者希望直接做完，因此是 M1。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1644,
+   "completion_tokens": 3498,
+   "total_tokens": 5142,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3427
+   },
+   "prompt_cache_hit_tokens": 1024,
+   "prompt_cache_miss_tokens": 620
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者之后的消息是要求整理全部聊天原文，属于新任务而非对上一动作的纠正；上一轮机器人已直接执行并汇报，上下文也表明操作者希望直接做完，因此是 M1。"
+ },
+ "parse_error": null
+}

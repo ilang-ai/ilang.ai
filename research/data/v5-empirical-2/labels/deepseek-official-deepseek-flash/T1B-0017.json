@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0017",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "cd7895a38904d75006b8d050549efc0256691ff3afc143077f1b51de2c5824bf",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M7\",\"intended_mode\":\"M1\",\"reason\":\"机器人因安全拦截无法审阅，改为给出换版或暂停两个替代方案并请操作者定；操作者回复「换上」并说旧版已删，是要它直接执行换文件，属于 M1。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 868,
+   "completion_tokens": 7405,
+   "total_tokens": 8273,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7332
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 484
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M7",
+  "intended_mode": "M1",
+  "reason": "机器人因安全拦截无法审阅，改为给出换版或暂停两个替代方案并请操作者定；操作者回复「换上」并说旧版已删，是要它直接执行换文件，属于 M1。"
+ },
+ "parse_error": null
+}

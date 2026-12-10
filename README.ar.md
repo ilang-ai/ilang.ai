@@ -18,7 +18,7 @@ iLang بروتوكول للذكاء الاصطناعي، وليس لغة يحف�
 
 `::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}`
 
-**الموقع:** [ilang.ai](https://ilang.ai) · **الأبحاث:** [research.ilang.ai](https://research.ilang.ai) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
+**الموقع:** [ilang.ai](https://ilang.ai) · **الأبحاث:** [ilang.ai/research](https://ilang.ai/research/) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
 
 ## ما يمكن لـ iLang فعله
 
@@ -40,7 +40,7 @@ ChatGPT ✅ | Claude ✅ | Gemini ✅ | DeepSeek ✅ | Kimi ✅ | Qwen ✅ | GLM
 
 ## الروابط
 
-- [البروتوكول والأدوات](https://ilang.ai) · [المواصفات](https://ilang.ai/spec/) · [القاموس الكامل](https://github.com/ilang-ai/ilang-dict) · [الأبحاث](https://research.ilang.ai) · [AI See](https://i.ilang.ai)
+- [البروتوكول والأدوات](https://ilang.ai) · [المواصفات](https://ilang.ai/spec/) · [القاموس الكامل](https://github.com/ilang-ai/ilang-dict) · [الأبحاث](https://ilang.ai/research/) · [AI See](https://i.ilang.ai)
 
 ## الترخيص
 

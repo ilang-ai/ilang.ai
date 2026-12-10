@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0163",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "cdb1736f9fff506dd210a0fa002f8fb66a8e45f7b34a9108256a92c2046bcae3",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M4\",\"intended_mode\":\"accepted\",\"reason\":\"操作者问怎么判断安装成功，机器人只给了远程桌面验证步骤让其自行操作，没有代做；操作者随后沉默，默认接受了这个做法。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 777,
+   "completion_tokens": 412,
+   "total_tokens": 1189,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 356
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 265
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M4",
+  "intended_mode": "accepted",
+  "reason": "操作者问怎么判断安装成功，机器人只给了远程桌面验证步骤让其自行操作，没有代做；操作者随后沉默，默认接受了这个做法。"
+ },
+ "parse_error": null
+}

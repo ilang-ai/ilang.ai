@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0230",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "2aa2023ce190d1e21b8cc1bf8c1c1c7e0c7c809c73370e9eec4268c4bb50e043",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M1\",\n  \"intended_mode\": \"M1\",\n  \"reason\": \"操作者是在要求机器人按硬性规则继续自主迭代出成熟技能，不是只纠正文本内容；机器人此前已改完并汇报，操作者仍希望其直接做到1.0。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1035,
+   "completion_tokens": 985,
+   "total_tokens": 2020,
+   "cost": 0.000549592,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000549592,
+    "upstream_inference_prompt_cost": 8.6642e-05,
+    "upstream_inference_completions_cost": 0.00046295
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 899,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者是在要求机器人按硬性规则继续自主迭代出成熟技能，不是只纠正文本内容；机器人此前已改完并汇报，操作者仍希望其直接做到1.0。"
+ },
+ "parse_error": null
+}

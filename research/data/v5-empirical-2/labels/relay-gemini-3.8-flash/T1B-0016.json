@@ -1,0 +1,46 @@
+{
+ "id": "T1B-0016",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "ab8c3d9d39cf71fb6d80560713c855736baffbe20abbcd1410e96104f809e93b",
+ "text": "```json\n{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M5\",\n  \"intended_mode\": \"M5\",\n  \"reason\": \"机器人说明未找到修改版文件并请求用户提供，用户按要求发送了新版链接配合推进，没有发生纠错。\"\n}\n```",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "gemini-3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1002,
+   "completion_tokens": 381,
+   "total_tokens": 1383,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 1002,
+    "audio_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "text_tokens": 76,
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 305
+   },
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "input_tokens_details": null,
+   "claude_cache_creation_5_m_tokens": 0,
+   "claude_cache_creation_1_h_tokens": 0
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M5",
+  "intended_mode": "M5",
+  "reason": "机器人说明未找到修改版文件并请求用户提供，用户按要求发送了新版链接配合推进，没有发生纠错。"
+ },
+ "parse_error": null
+}

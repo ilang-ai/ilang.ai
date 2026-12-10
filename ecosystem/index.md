@@ -17,7 +17,7 @@ The canon, release 4.2.1: v3.0 communication, v4.0 execution with the v4.1 and v
 
 ### [ilang-research](https://github.com/ilang-ai/ilang-research)
 
-research.ilang.ai: the preprint The Missing Definition of Right, the conformance results across 45 model runs, the production audit and the judgment learnability study. 2026-09-22 · DOI [10.5281/zenodo.22865165](https://doi.org/10.5281/zenodo.22865165)
+ilang.ai/research: the preprint The Missing Definition of Right, the conformance results across 45 model runs, the production audit and the judgment learnability study. 2026-09-22 · DOI [10.5281/zenodo.22865165](https://doi.org/10.5281/zenodo.22865165)
 
 ### [ilang-conformance](https://github.com/ilang-ai/ilang-conformance)
 
@@ -48,7 +48,7 @@ This site, with the Playground: the canon grammar validator, the IML converter a
 
 ### What does the ilang-ai GitHub organization publish?
 
-The iLang protocol, the tools that load and measure it, and the research built on it. The newest are the iLang loader (pip and npm ilang-protocol), the canon with its runtime bundles, ilang-conformance with 45 scored model runs, Agent Ready GEO and research.ilang.ai. All sixteen repositories are MIT licensed and archived on Zenodo with DOIs.
+The iLang protocol, the tools that load and measure it, and the research built on it. The newest are the iLang loader (pip and npm ilang-protocol), the canon with its runtime bundles, ilang-conformance with 45 scored model runs, Agent Ready GEO and ilang.ai/research. All sixteen repositories are MIT licensed and archived on Zenodo with DOIs.
 
 ### What is the iLang loader?
 

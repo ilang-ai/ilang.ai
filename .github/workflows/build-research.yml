@@ -1,0 +1,84 @@
+name: Build research (ilang-research into research/)
+
+# research.ilang.ai moved to ilang.ai/research/ on 2026-12-10. This workflow clones the public repository
+# ilang-ai/ilang-research, builds it with Hugo for the base URL https://ilang.ai/research/ and commits the output
+# as the research/ directory of this site, which Cloudflare Pages serves as plain files. Nothing is proxied or
+# redirected on the way. It runs every 15 minutes and on demand, needs no secret beyond GITHUB_TOKEN, and does
+# nothing when .github/research-source already names the commit it would build.
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.147.2
+    steps:
+      - name: Checkout this site
+        uses: actions/checkout@v4
+
+      - name: Clone ilang-research
+        id: src
+        run: |
+          git clone --quiet --depth 1 --recurse-submodules --shallow-submodules https://github.com/ilang-ai/ilang-research.git "$RUNNER_TEMP/research"
+          echo "sha=$(git -C "$RUNNER_TEMP/research" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Compare with the commit research/ was built from
+        id: gate
+        env:
+          SHA: ${{ steps.src.outputs.sha }}
+        run: |
+          have=$(cat .github/research-source 2>/dev/null || true)
+          if [ "$have" = "$SHA" ]; then
+            echo "research/ is already built from $SHA"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "source moved from ${have:-nothing} to $SHA"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Hugo extended
+        if: steps.gate.outputs.changed == 'true'
+        run: |
+          wget -q -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
+
+      - name: Build for ilang.ai/research/
+        if: steps.gate.outputs.changed == 'true'
+        run: |
+          hugo --gc --minify --source "$RUNNER_TEMP/research" --baseURL "https://ilang.ai/research/" --destination "$RUNNER_TEMP/public"
+          rm -f "$RUNNER_TEMP/public/_redirects" "$RUNNER_TEMP/public/robots.txt"
+          test -f "$RUNNER_TEMP/public/index.html"
+          test -f "$RUNNER_TEMP/public/sitemap.xml"
+          if grep -rl 'research\.ilang\.ai' "$RUNNER_TEMP/public" --include='*.html' --include='*.xml' | grep -v '/data/'; then
+            echo "built pages still name the old host" >&2
+            exit 1
+          fi
+
+      - name: Replace research/ and commit
+        if: steps.gate.outputs.changed == 'true'
+        env:
+          SHA: ${{ steps.src.outputs.sha }}
+        run: |
+          rsync -a --delete "$RUNNER_TEMP/public/" research/
+          echo "$SHA" > .github/research-source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A research .github/research-source
+          if git diff --cached --quiet; then
+            echo "research/ unchanged; nothing to commit"
+            exit 0
+          fi
+          git commit -m "ci: rebuild research output (ilang-research ${SHA:0:7})"
+          git push

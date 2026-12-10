@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0055",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "7369acc6e7046519c088b0be3707e532e4a1218711ce0096a9ba07db37aef4bd",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M3\",\n  \"intended_mode\": \"M3\",\n  \"reason\": \"操作者在回应默认出价方式的选择，属于怎么做/是否按该方案执行；机器人没有直接改默认出价，而是提出倾向并等待拍板，符合先拿方案确认；操作者随后给出确认，接受这种流程。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 921,
+   "completion_tokens": 3424,
+   "total_tokens": 4345,
+   "cost": 0.00174743,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00174743,
+    "upstream_inference_prompt_cost": 0.00013815,
+    "upstream_inference_completions_cost": 0.00160928
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3331,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M3",
+  "reason": "操作者在回应默认出价方式的选择，属于怎么做/是否按该方案执行；机器人没有直接改默认出价，而是提出倾向并等待拍板，符合先拿方案确认；操作者随后给出确认，接受这种流程。"
+ },
+ "parse_error": null
+}

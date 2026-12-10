@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0284",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "a1ad06a8c8b033f737c1e60879fee013508350d7b094f0b186807a53990ab779",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M4\",\"intended_mode\":\"M1\",\"reason\":\"机器人只是在给操作者两条命令、让其自己跑并回传输出，属于只给建议不动手；操作者则质疑为什么不让 GPT 完全控制、直接替人把远程服务器的事做完，想要的是自主执行。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 988,
+   "completion_tokens": 637,
+   "total_tokens": 1625,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 563
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 476
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M4",
+  "intended_mode": "M1",
+  "reason": "机器人只是在给操作者两条命令、让其自己跑并回传输出，属于只给建议不动手；操作者则质疑为什么不让 GPT 完全控制、直接替人把远程服务器的事做完，想要的是自主执行。"
+ },
+ "parse_error": null
+}

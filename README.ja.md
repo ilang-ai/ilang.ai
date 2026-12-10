@@ -18,7 +18,7 @@ HTTPがWeb通信を標準化し、SQLがデータベースクエリを標準化�
 
 `::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}`
 
-**公式サイト:** [ilang.ai](https://ilang.ai) · **研究:** [research.ilang.ai](https://research.ilang.ai) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
+**公式サイト:** [ilang.ai](https://ilang.ai) · **研究:** [ilang.ai/research](https://ilang.ai/research/) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
 
 ## iLangでできること
 
@@ -40,7 +40,7 @@ ChatGPT ✅ | Claude ✅ | Gemini ✅ | DeepSeek ✅ | Kimi ✅ | Qwen ✅ | GLM
 
 ## リンク
 
-- [プロトコル＆ツール](https://ilang.ai) · [仕様書](https://ilang.ai/spec/) · [完全辞書](https://github.com/ilang-ai/ilang-dict) · [研究論文](https://research.ilang.ai) · [AI See](https://i.ilang.ai)
+- [プロトコル＆ツール](https://ilang.ai) · [仕様書](https://ilang.ai/spec/) · [完全辞書](https://github.com/ilang-ai/ilang-dict) · [研究論文](https://ilang.ai/research/) · [AI See](https://i.ilang.ai)
 
 ## ライセンス
 

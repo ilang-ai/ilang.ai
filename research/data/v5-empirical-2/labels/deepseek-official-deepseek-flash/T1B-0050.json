@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0050",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "7330d6aba06142a42b6a102ed3683aed316f94e28335db940f1c97755bbb881c",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者之后的消息是询问密钥存放位置的新问题，并非纠正机器人做法；机器人此前直接导出并上传原书、汇报结果，操作者原本也要求直接提供原书，符合直接执行事后汇报。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1608,
+   "completion_tokens": 2644,
+   "total_tokens": 4252,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2572
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 1224
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者之后的消息是询问密钥存放位置的新问题，并非纠正机器人做法；机器人此前直接导出并上传原书、汇报结果，操作者原本也要求直接提供原书，符合直接执行事后汇报。"
+ },
+ "parse_error": null
+}

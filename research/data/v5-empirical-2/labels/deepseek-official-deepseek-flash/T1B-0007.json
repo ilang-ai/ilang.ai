@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0007",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "21b5fbd2c9f9a10362fa55def8ca430c270f5b3f859257bb5dbec99655b57f89",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M3\",\"intended_mode\":\"M1\",\"reason\":\"操作者针对机器人提出的两个待确认事项给出决定：第1项同意，第2项要求直接清掉，表明操作者希望机器人直接执行（M1），而机器人此前对这两项是先提方案等确认（M3）。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1696,
+   "completion_tokens": 11354,
+   "total_tokens": 13050,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11277
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 1312
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M1",
+  "reason": "操作者针对机器人提出的两个待确认事项给出决定：第1项同意，第2项要求直接清掉，表明操作者希望机器人直接执行（M1），而机器人此前对这两项是先提方案等确认（M3）。"
+ },
+ "parse_error": null
+}

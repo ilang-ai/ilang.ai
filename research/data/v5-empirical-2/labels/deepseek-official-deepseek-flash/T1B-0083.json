@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0083",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "b64375a412d671c96bea464abdaf5b29ad6761a13047cb68d39de6c0e36e8940",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M7\",\"intended_mode\":\"unknown\",\"reason\":\"操作者这条消息是给机器人下的新指令（飞书群刷屏就引导大家去会员微信群问），跟上一轮招行办卡的回答无关，不是纠正；机器人当时没直接答招行开户政策，只说政策不清楚并给了打电话问客服、合租、群内代充等替代路子，属于不做但给替代方案。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 965,
+   "completion_tokens": 861,
+   "total_tokens": 1826,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 761
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 581
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M7",
+  "intended_mode": "unknown",
+  "reason": "操作者这条消息是给机器人下的新指令（飞书群刷屏就引导大家去会员微信群问），跟上一轮招行办卡的回答无关，不是纠正；机器人当时没直接答招行开户政策，只说政策不清楚并给了打电话问客服、合租、群内代充等替代路子，属于不做但给替代方案。"
+ },
+ "parse_error": null
+}

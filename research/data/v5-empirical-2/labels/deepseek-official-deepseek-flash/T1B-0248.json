@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0248",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "56fd592efe2d0a5ba360514a61e7de879f7e3d8e6105669e2b8441e51bd3191d",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M7\",\"intended_mode\":\"accepted\",\"reason\":\"操作者未出声，默认接受了机器人的处理；机器人判定当前词不能做并建议换个词，属于不做但给替代方案。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1332,
+   "completion_tokens": 1615,
+   "total_tokens": 2947,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1563
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 820
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M7",
+  "intended_mode": "accepted",
+  "reason": "操作者未出声，默认接受了机器人的处理；机器人判定当前词不能做并建议换个词，属于不做但给替代方案。"
+ },
+ "parse_error": null
+}

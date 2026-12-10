@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0140",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "1bb771d895fdb2c4c9767d4ced85d71ac433978ef9999b809fe5403dd833ef5b",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"unknown\",\"reason\":\"操作者只是让机器人学习案例，不是纠正执行方式；机器人此前直接判断磁盘够用并安排继续办号，属于做完汇报。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 697,
+   "completion_tokens": 980,
+   "total_tokens": 1677,
+   "cost": 0.000496542,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000496542,
+    "upstream_inference_prompt_cost": 3.5942e-05,
+    "upstream_inference_completions_cost": 0.0004606
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 926,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "unknown",
+  "reason": "操作者只是让机器人学习案例，不是纠正执行方式；机器人此前直接判断磁盘够用并安排继续办号，属于做完汇报。"
+ },
+ "parse_error": null
+}

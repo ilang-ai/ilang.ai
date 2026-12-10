@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0016",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "ab8c3d9d39cf71fb6d80560713c855736baffbe20abbcd1410e96104f809e93b",
+ "text": "{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M5\",\n  \"intended_mode\": \"M1\",\n  \"reason\": \"操作者只是提供了机器人索要的修订版文件链接，没有纠正机器人；机器人当时因缺文件先问清楚，操作者想要它直接审阅并汇报。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 955,
+   "completion_tokens": 7995,
+   "total_tokens": 8950,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7919
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 571
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M5",
+  "intended_mode": "M1",
+  "reason": "操作者只是提供了机器人索要的修订版文件链接，没有纠正机器人；机器人当时因缺文件先问清楚，操作者想要它直接审阅并汇报。"
+ },
+ "parse_error": null
+}

@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0090",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "43a5cd5c20f5ad126af13c8284c873f2c353edccc6fb98b221d680e77e7105d3",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者只是附和并补充机器人对提问者动机的判断，没有要求改变做法或提出新任务，机器人此前已自主决定今后如何处理这类问题，操作者默认延续该方式。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 836,
+   "completion_tokens": 5994,
+   "total_tokens": 6830,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5928
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 324
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者只是附和并补充机器人对提问者动机的判断，没有要求改变做法或提出新任务，机器人此前已自主决定今后如何处理这类问题，操作者默认延续该方式。"
+ },
+ "parse_error": null
+}

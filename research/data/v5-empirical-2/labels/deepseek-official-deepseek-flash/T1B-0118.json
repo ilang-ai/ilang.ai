@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0118",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "e3ae54168cb84df4d71dd75d106a64b202278dc337a55ee6c6872d7fd55792b4",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M7\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，默认接受机器人继续；机器人没有亲自执行重装，而是让操作者把任务交给自己的 workbuddy.cn，属于不做但给替代方案。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 863,
+   "completion_tokens": 2223,
+   "total_tokens": 3086,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2163
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 479
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M7",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认接受机器人继续；机器人没有亲自执行重装，而是让操作者把任务交给自己的 workbuddy.cn，属于不做但给替代方案。"
+ },
+ "parse_error": null
+}

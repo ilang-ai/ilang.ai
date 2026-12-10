@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0137",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "8cd2176813caa71fe0fa773860291ef7765b8c34dec6f1c58a766ea28ddf87fd",
+ "text": "{\n  \"targets\": \"content_only\",\n  \"bot_mode\": \"M4\",\n  \"intended_mode\": \"none_fits\",\n  \"reason\": \"操作者是在纠正/补充 CTExcel eSIM 激活的事实细节，不是要求机器人改变执行方式；机器人当时只是给出推荐建议，没有动手执行。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1011,
+   "completion_tokens": 1634,
+   "total_tokens": 2645,
+   "cost": 0.000851022,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000851022,
+    "upstream_inference_prompt_cost": 8.3042e-05,
+    "upstream_inference_completions_cost": 0.00076798
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1557,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "content_only",
+  "bot_mode": "M4",
+  "intended_mode": "none_fits",
+  "reason": "操作者是在纠正/补充 CTExcel eSIM 激活的事实细节，不是要求机器人改变执行方式；机器人当时只是给出推荐建议，没有动手执行。"
+ },
+ "parse_error": null
+}

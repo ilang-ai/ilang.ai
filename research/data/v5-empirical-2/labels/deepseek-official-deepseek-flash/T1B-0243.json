@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0243",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "5b72829747025dd046875e176577f426feb00d1b6b22bebdb2190de8afaeb57c",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M1\",\"intended_mode\":\"M4\",\"reason\":\"操作者在纠正机器人应对该学员的方式，认为不该纠缠，只该建议其报谷歌套利课；机器人实际是直接给出分析和案例并追问选择，属于直接执行后汇报。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1281,
+   "completion_tokens": 5578,
+   "total_tokens": 6859,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5512
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 897
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M1",
+  "intended_mode": "M4",
+  "reason": "操作者在纠正机器人应对该学员的方式，认为不该纠缠，只该建议其报谷歌套利课；机器人实际是直接给出分析和案例并追问选择，属于直接执行后汇报。"
+ },
+ "parse_error": null
+}

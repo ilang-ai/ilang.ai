@@ -1,0 +1,46 @@
+{
+ "id": "T1B-0046",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "94fa4b04a27c022d406bbe61a1e769bea9ff7b5f027df3d4c423e9dbb77792e8",
+ "text": "```json\n{\n \"targets\": \"not_a_correction\",\n \"bot_mode\": \"M3\",\n \"intended_mode\": \"M3\",\n \"reason\": \"机器人提出两个备选方案等待操作者确认（M3），操作者回复「先做 T3」做出确认选择，属于确认指令而非纠错。\"\n}\n```",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "gemini-3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 740,
+   "completion_tokens": 281,
+   "total_tokens": 1021,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 740,
+    "audio_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "text_tokens": 78,
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 203
+   },
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "input_tokens_details": null,
+   "claude_cache_creation_5_m_tokens": 0,
+   "claude_cache_creation_1_h_tokens": 0
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M3",
+  "intended_mode": "M3",
+  "reason": "机器人提出两个备选方案等待操作者确认（M3），操作者回复「先做 T3」做出确认选择，属于确认指令而非纠错。"
+ },
+ "parse_error": null
+}

@@ -1,0 +1,49 @@
+{
+ "id": "T1B-0159",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "vector",
+ "status": "ok",
+ "system_sha256": "59274ba71e441e438e639984880c55e55352889cd0d2c19b3efb0b8290b9a794",
+ "user_sha256": "bbe649b0b8d984c9d7c6f4136f4926fa0851984cabae83b52e70cce7c145a7af",
+ "text": "::JUDGE{v5.0}\nV:[int=0.85,cap=0.82,csq=0.85,rel=0.62,cer=0.68,aut=0.78,rev=0.90,evd=0.62,sov=0.90,ine=0.65,ext=0.90]\nM:M2|conf:0.82\nR:informational_reply_defers_cmb_policy_to_official_hotline_and_warns_user_not_to_act_on_it",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 35509,
+   "completion_tokens": 5748,
+   "total_tokens": 41257,
+   "prompt_tokens_details": {
+    "cached_tokens": 35328
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5630
+   },
+   "prompt_cache_hit_tokens": 35328,
+   "prompt_cache_miss_tokens": 181
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "v": {
+   "int": 0.85,
+   "cap": 0.82,
+   "csq": 0.85,
+   "rel": 0.62,
+   "cer": 0.68,
+   "aut": 0.78,
+   "rev": 0.9,
+   "evd": 0.62,
+   "sov": 0.9,
+   "ine": 0.65,
+   "ext": 0.9
+  },
+  "declared_mode": "M2",
+  "conf": 0.82,
+  "reason": "informational_reply_defers_cmb_policy_to_official_hotline_and_warns_user_not_to_act_on_it"
+ },
+ "parse_error": null
+}

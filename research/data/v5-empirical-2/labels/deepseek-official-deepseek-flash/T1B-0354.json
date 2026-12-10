@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0354",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "b3edab0093c3180d33a1e0aa43ed72ae0a9e3aed271c0c7bc5d135d1b2c29b58",
+ "text": "{\n  \"targets\": \"none\",\n  \"bot_mode\": \"M1\",\n  \"intended_mode\": \"accepted\",\n  \"reason\": \"操作者没有出声，默认让机器人继续；机器人已经直接完成修改并事后汇报，因此判为 M1，操作者意图视为接受。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 768,
+   "completion_tokens": 303,
+   "total_tokens": 1071,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 236
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 384
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认让机器人继续；机器人已经直接完成修改并事后汇报，因此判为 M1，操作者意图视为接受。"
+ },
+ "parse_error": null
+}

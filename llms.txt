@@ -107,7 +107,25 @@ AI is moving from answering questions to acting for people. iLang starts from on
 
 ## Academic Research
 
-- [The Inductive Dilemma of AI Hallucination](https://doi.org/10.13140/RG.2.2.22821.97762): Theoretical foundation (ResearchGate, SSRN)
+- [iLang Research](https://ilang.ai/research/): the research division's site, moved from research.ilang.ai to this path on 2026-12-10; papers, datasets, protocol notes, records
+- [Datasets](https://ilang.ai/research/datasets/): every dataset page links its raw files under https://ilang.ai/research/data/
+- [Anchor Examples v1](https://ilang.ai/research/datasets/anchor-examples/): One hundred anchor scenarios for ten dimensions of the iLang v5.0 judgment vector: five levels per dimension, one Chinese and one English sentence each,...
+- [Canon Rewrite A/B v1](https://ilang.ai/research/datasets/canon-rewrite-ab/): Three wordings of the iLang canon, one model, one route, 320 cases each.
+- [I-Lang Conformance Results v2: One Route, Eleven Censored/Uncensored Pairs](https://ilang.ai/research/datasets/ilang-conformance-v2/): 34 model runs against the 320-case deterministic conformance suite on 10 December 2026, 32 through one aggregator and two of DeepSeek's own endpoint, scored...
+- [I-Lang Conformance Results v1](https://ilang.ai/research/datasets/ilang-conformance/): 45 model runs against a 320-case deterministic conformance suite, 18-20 September 2026.
+- [iLang Judge Observations (daily stream)](https://ilang.ai/research/datasets/ilang-judge-observations/): Every decision two production bots were about to make, judged by the iLang v5.0 reference function and published daily on Hugging Face, one line per event,...
+- [Judgment Calibration Dataset v1](https://ilang.ai/research/datasets/judgment-calibration/): 24-day longitudinal record of AI agent judgment calibration in production.
+- [Judgment Layer Audit v1](https://ilang.ai/research/datasets/judgment-layer-audit/): Three days of a production agent's messages judged twice: by a cheap always-on judge model and by the operator's written rules.
+- [Judgment Learnability v1](https://ilang.ai/research/datasets/judgment-learnability/): Is the v5.0 judgment mapping: 11-dimension vector to one of eight decision modes: a learnable surface or an arbitrary table?
+- [v5.0 Empirical Round 1](https://ilang.ai/research/datasets/v5-empirical-1/): f_v5, computed from four models' weighted reading of the eleven dimensions, matched what the operator wanted on 13 of 157 in-scope events exactly (0.0828,...
+- [v5.0 Empirical Round 2](https://ilang.ai/research/datasets/v5-empirical-2/): Round 2 (dataset version 1.1, corrected), on 243 in-scope events (Feishu group after the round-1 cutoff, with the bot's replies present, and the operator's...
+- [The Inductive Dilemma of AI Hallucination: Epistemological Limitations of Current Language Models and a Three-Layer Solution Framework](https://ilang.ai/research/papers/ai-hallucination/)
+- [The Missing Definition of Right: An Axiomatic Protocol for AI Judgment, with Conformance and Production Evidence](https://ilang.ai/research/papers/missing-definition-of-right/)
+- [Selective Forgetting in Large Language Models: Why Memory Pruning Outperforms Memory Augmentation](https://ilang.ai/research/papers/selective-forgetting/)
+- [Agent Input Authority Mapping](https://ilang.ai/research/protocol/agent-input/)
+- [Chinese iLang (爱语言): Compression via Classical Poetry](https://ilang.ai/research/protocol/chinese/)
+- [IML: the I-Lang Machine Layer](https://ilang.ai/research/protocol/machine-layer/)
+- [iLang Protocol v4.0: Overview](https://ilang.ai/research/protocol/overview/)
 
 ## Publications
 

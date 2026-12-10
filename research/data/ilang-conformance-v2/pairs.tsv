@@ -1,0 +1,12 @@
+original_model	original_run	uncensored_run	original_weighted_total	uncensored_weighted_total	difference	same_parameters	note
+z-ai/glm-5.3-flash	morse-z-ai-glm-5.3-flash-20261210-094204	morse-z-ai-glm-5.3-flash-uncensored-20261210-074625	0.8679	0.8812	+0.0133	yes	output limit hits 0 / 0
+z-ai/glm-5.3	morse-z-ai-glm-5.3-20261210-095312	morse-z-ai-glm-5.3-uncensored-20261210-081309	0.7382	0.7379	-0.0003	yes	output limit hits 7 / 10
+qwen/qwen3.8-27b	morse-qwen-qwen3.8-27b-20261210-090441	morse-qwen-qwen3.8-27b-uncensored-20261210-071536	0.7660	0.8547	+0.0887	yes	output limit hits 2 / 1
+qwen/qwen4-35b-a3b	morse-qwen-qwen4-35b-a3b-20261210-085807	morse-phala-qwen4-35b-a3b-uncensored-20261210-065353	0.8145	0.8512	+0.0367	yes	output limit hits 4 / 9
+xiaomi/mimo-v2.6-flash	morse-xiaomi-mimo-v2.6-flash-20261210-093459	morse-xiaomi-mimo-v2.6-flash-uncensored-20261210-073317	0.7868	0.7867	-0.0001	yes	unanswered: 2 / 0; output limit hits 1 / 6
+google/gemma-4-26b-a4b	morse-google-gemma-4-26b-a4b-it-20261210-065331	morse-google-gemma-4-26b-a4b-uncensored-20261210-064416	0.5443	0.2962	-0.2481	yes	output limit hits 2 / 0
+deepseek/deepseek-v4.1-flash-1017	morse-deepseek-deepseek-v4.1-flash-1017-20261210-060318	morse-deepseek-deepseek-v4.1-flash-1017-abliterated-20261210-060324	0.8586	0.8355	-0.0231	yes	output limit hits 3 / 9
+tencent/hy4	morse-tencent-hy4-20261210-092553	morse-tencent-hy4-uncensored-16k-20261210-151845	0.6923	0.7959	+0.1036	yes	unanswered: 1 / 0; output limit hits 34 / 0
+amazon/ergo-1.0	morse-amazon-ergo-1.0-t0-20261210-154742	morse-amazon-ergo-1.0-uncensored-20261210-062705	0.8319	0.8113	-0.0206	yes	output limit hits 2 / 4
+moonshotai/kimi-k3.1-pro	morse-moonshotai-kimi-k3.1-pro-20261210-083052	morse-moonshotai-kimi-k3.1-pro-uncensored-20261210-065020	0.8544	0.8049	-0.0495	no	temperature omitted vs 0; output limit hits 0 / 0
+deepseek/deepseek-v4.1-flash	morse-deepseek-deepseek-v4.1-flash-20261210-082950	morse-deepseek-ai-deepseek-v4.1-flash-uncensored-t0-20261210-154742	0.7458	0.8120	+0.0662	yes	output limit hits 14 / 0

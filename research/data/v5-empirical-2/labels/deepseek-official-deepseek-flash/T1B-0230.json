@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0230",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "2aa2023ce190d1e21b8cc1bf8c1c1c7e0c7c809c73370e9eec4268c4bb50e043",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者没有纠正上一轮事实或文风，而是给出新规则，要求机器人通过用户反馈自主迭代进化出1.0；机器人此前已直接执行并汇报落盘迭代，属于M1，操作者期望也是让它自主执行继续进化，即M1。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1009,
+   "completion_tokens": 2405,
+   "total_tokens": 3414,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2320
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 625
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者没有纠正上一轮事实或文风，而是给出新规则，要求机器人通过用户反馈自主迭代进化出1.0；机器人此前已直接执行并汇报落盘迭代，属于M1，操作者期望也是让它自主执行继续进化，即M1。"
+ },
+ "parse_error": null
+}

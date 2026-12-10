@@ -18,7 +18,7 @@ Assim como HTTP padronizou a comunicação web e SQL padronizou consultas de ban
 
 `::STATE{@PROTOCOL, version:5.0, status:released, genesis:2026-03-04}`
 
-**Site:** [ilang.ai](https://ilang.ai) · **Pesquisa:** [research.ilang.ai](https://research.ilang.ai) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
+**Site:** [ilang.ai](https://ilang.ai) · **Pesquisa:** [ilang.ai/research](https://ilang.ai/research/) · **AI See:** [i.ilang.ai](https://i.ilang.ai)
 
 ## O que iLang pode fazer
 
@@ -40,7 +40,7 @@ ChatGPT ✅ | Claude ✅ | Gemini ✅ | DeepSeek ✅ | Kimi ✅ | Qwen ✅ | GLM
 
 ## Links
 
-- [Protocolo & Ferramentas](https://ilang.ai) · [Especificação](https://ilang.ai/spec/) · [Dicionário completo](https://github.com/ilang-ai/ilang-dict) · [Pesquisa](https://research.ilang.ai) · [AI See](https://i.ilang.ai)
+- [Protocolo & Ferramentas](https://ilang.ai) · [Especificação](https://ilang.ai/spec/) · [Dicionário completo](https://github.com/ilang-ai/ilang-dict) · [Pesquisa](https://ilang.ai/research/) · [AI See](https://i.ilang.ai)
 
 ## Licença
 

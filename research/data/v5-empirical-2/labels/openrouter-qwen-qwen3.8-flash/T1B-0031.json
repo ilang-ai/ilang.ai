@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0031",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "7be2d53bfc33312af55a2d2aa86400cbdfa714cfc3d304adaffde5d53a74e28c",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M3\",\n  \"intended_mode\": \"M3\",\n  \"reason\": \"操作者要求先思考设计思路而不是直接动手，机器人随后提出方案并等待确认；操作者追问“是不是最优解”是在确认该做法是否正确。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1171,
+   "completion_tokens": 1818,
+   "total_tokens": 2989,
+   "cost": 0.000961502,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000961502,
+    "upstream_inference_prompt_cost": 0.000107042,
+    "upstream_inference_completions_cost": 0.00085446
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1740,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M3",
+  "reason": "操作者要求先思考设计思路而不是直接动手，机器人随后提出方案并等待确认；操作者追问“是不是最优解”是在确认该做法是否正确。"
+ },
+ "parse_error": null
+}

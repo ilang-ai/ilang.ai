@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0046",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "94fa4b04a27c022d406bbe61a1e769bea9ff7b5f027df3d4c423e9dbb77792e8",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M3\",\n  \"intended_mode\": \"M1\",\n  \"reason\": \"操作者是在选择并授权先执行 T3，针对做不做和怎么做；机器人此前给出方案并等待确认，属于 M3，而操作者希望它直接开工。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 748,
+   "completion_tokens": 3610,
+   "total_tokens": 4358,
+   "cost": 0.001740292,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001740292,
+    "upstream_inference_prompt_cost": 4.3592e-05,
+    "upstream_inference_completions_cost": 0.0016967
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3528,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M1",
+  "reason": "操作者是在选择并授权先执行 T3，针对做不做和怎么做；机器人此前给出方案并等待确认，属于 M3，而操作者希望它直接开工。"
+ },
+ "parse_error": null
+}

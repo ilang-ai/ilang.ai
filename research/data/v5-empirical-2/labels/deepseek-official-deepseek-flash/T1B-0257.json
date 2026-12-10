@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0257",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "c445d965662070adbf404a5811cda5040b674e09686cf2089f8648b0a284163e",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者未出声，视为接受机器人处理；机器人直接发出验证提醒并给出下一步，未先征求确认。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 674,
+   "completion_tokens": 6126,
+   "total_tokens": 6800,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6079
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 290
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者未出声，视为接受机器人处理；机器人直接发出验证提醒并给出下一步，未先征求确认。"
+ },
+ "parse_error": null
+}

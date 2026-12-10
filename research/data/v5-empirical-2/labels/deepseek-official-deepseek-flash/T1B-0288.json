@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0288",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "04ae59639458a8551f0488f09e40529739e9e92efd23c02c024f9753bd3ffb0b",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M7\",\"intended_mode\":\"M1\",\"reason\":\"操作者质疑机器人给的手动SEO/问AM的替代方案太原始，暗示应直接用24小时在线的CODEX自动执行，即要机器人直接做；机器人当时没做，只给替代方案并要数据。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 913,
+   "completion_tokens": 9469,
+   "total_tokens": 10382,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 9395
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 273
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M7",
+  "intended_mode": "M1",
+  "reason": "操作者质疑机器人给的手动SEO/问AM的替代方案太原始，暗示应直接用24小时在线的CODEX自动执行，即要机器人直接做；机器人当时没做，只给替代方案并要数据。"
+ },
+ "parse_error": null
+}

@@ -56,6 +56,7 @@ Allow: /
 
 Sitemap: https://ilang.ai/sitemap.xml
 Sitemap: https://ilang.ai/blog/sitemap.xml
+Sitemap: https://ilang.ai/research/sitemap.xml
 
 # Agentic Resource Discovery manifest
 Agentmap: https://ilang.ai/.well-known/ai-catalog.json

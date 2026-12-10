@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0083",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "b64375a412d671c96bea464abdaf5b29ad6761a13047cb68d39de6c0e36e8940",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M7\",\"intended_mode\":\"none_fits\",\"reason\":\"操作者消息是新的群管理指令，不是纠正机器人回复；机器人没有执行操作，而是给替代方案并建议咨询客服。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1001,
+   "completion_tokens": 1533,
+   "total_tokens": 2534,
+   "cost": 0.000802052,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000802052,
+    "upstream_inference_prompt_cost": 8.1542e-05,
+    "upstream_inference_completions_cost": 0.00072051
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1478,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M7",
+  "intended_mode": "none_fits",
+  "reason": "操作者消息是新的群管理指令，不是纠正机器人回复；机器人没有执行操作，而是给替代方案并建议咨询客服。"
+ },
+ "parse_error": null
+}

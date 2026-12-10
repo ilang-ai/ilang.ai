@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0264",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "ec32c239a60b481c20929815236d9aba7eb509b8e01e8c084d3003d77287b15c",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M4\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没出声，默认接受；机器人只是给出下一步操作说明和给另一个 AI 的提示词，自己没有动手执行。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 2258,
+   "completion_tokens": 4557,
+   "total_tokens": 6815,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4507
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 1746
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M4",
+  "intended_mode": "accepted",
+  "reason": "操作者没出声，默认接受；机器人只是给出下一步操作说明和给另一个 AI 的提示词，自己没有动手执行。"
+ },
+ "parse_error": null
+}

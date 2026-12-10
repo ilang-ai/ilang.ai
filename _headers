@@ -73,3 +73,5 @@
   Cache-Control: public, max-age=3600
 /memory/MEM-FOREVER.iml
   Content-Type: text/plain; charset=utf-8
+/research/tags/*
+  X-Robots-Tag: noindex, follow

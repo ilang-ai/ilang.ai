@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0030",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "fa3ef57dd7a3cfc8f9b76c99d23e932f9d69084a9f394a1e82d88a258702f4b4",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M3\",\"intended_mode\":\"M3\",\"reason\":\"机器人当时只是给出封装落地位的方案并说「您点头我就开工」，属于先提方案等确认；操作者回「思路完全是错的」并要他先重新思考设计（给 token 就帮搭全部），纠正的仍是做不做/怎么做的方案层面，依旧要求先拿方案再动手。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1274,
+   "completion_tokens": 509,
+   "total_tokens": 1783,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 418
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 890
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M3",
+  "reason": "机器人当时只是给出封装落地位的方案并说「您点头我就开工」，属于先提方案等确认；操作者回「思路完全是错的」并要他先重新思考设计（给 token 就帮搭全部），纠正的仍是做不做/怎么做的方案层面，依旧要求先拿方案再动手。"
+ },
+ "parse_error": null
+}

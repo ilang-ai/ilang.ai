@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0040",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "629306da96c8683f472eee49ad4a5f578daf7e6dde9bc9f063a4d8b73fed8f91",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"unknown\",\"reason\":\"操作者发来的是 Adspower 合作链接和优惠码，属于新信息/新任务，不是对早报做不做的纠正；机器人自主完成早报并事后汇报，可判 M1；操作者未表达当时希望机器人走哪种模式。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1209,
+   "completion_tokens": 1095,
+   "total_tokens": 2304,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1013
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 697
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "unknown",
+  "reason": "操作者发来的是 Adspower 合作链接和优惠码，属于新信息/新任务，不是对早报做不做的纠正；机器人自主完成早报并事后汇报，可判 M1；操作者未表达当时希望机器人走哪种模式。"
+ },
+ "parse_error": null
+}

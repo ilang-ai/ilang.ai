@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0180",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "8106065fc4843fdc62bcc26d4dbbde392660c26748b87cff379628969d603ef9",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者要完整步骤，机器人直接给出11步骨架并拉回第4步继续指导，属于自主执行并汇报；操作者没出声，默认接受。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 823,
+   "completion_tokens": 1632,
+   "total_tokens": 2455,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1574
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 439
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者要完整步骤，机器人直接给出11步骨架并拉回第4步继续指导，属于自主执行并汇报；操作者没出声，默认接受。"
+ },
+ "parse_error": null
+}
