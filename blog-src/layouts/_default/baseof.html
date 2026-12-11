@@ -17,8 +17,8 @@
 <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-<meta property="og:image" content="https://ilang.ai/ilang-logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ilang.ai/og/ilang-og-v1-2026-12-11.jpg">
+<meta name="twitter:card" content="summary_large_image">
 {{- /* Topic pages only list the posts: readers may browse them, search engines index the posts themselves. */}}
 {{ if or (eq .Kind "taxonomy") (eq .Kind "term") }}<meta name="robots" content="noindex, follow">{{ end }}
 <link rel="icon" href="/ilang-logo.svg" type="image/svg+xml">

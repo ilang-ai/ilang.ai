@@ -408,12 +408,20 @@ async function handle(msg, env, origin) {
   return rpcErr(id, -32601, 'Method not found: ' + method);
 }
 export async function onRequestOptions() { return new Response(null, { status: 204, headers: CORS }); }
-export async function onRequestGet() {
-  return new Response(JSON.stringify({ name: SERVER.name, title: SERVER.title, transport: 'streamable-http',
-    usage: 'POST JSON-RPC 2.0 to this endpoint (initialize, tools/list, tools/call, prompts/get, resources/read)',
-    install: { claude_code: 'claude mcp add --transport http ilang https://mcp.ilang.ai/mcp', url: 'https://mcp.ilang.ai/mcp' },
-    card: 'https://ilang.ai/.well-known/mcp/server-card.json' }), { status: 405, headers: Object.assign({ 'Content-Type': 'application/json', 'Allow': 'POST, OPTIONS' }, CORS) });
+// GET: an MCP client asking for the optional server-to-client stream (Accept: text/event-stream) gets 405, the status the
+// Streamable HTTP transport sets for a server that offers no such stream. Anyone else (a browser, a crawler, a link checker
+// following a directory listing) gets the same description with 200. HEAD answers like GET.
+const DESCRIPTION = JSON.stringify({ name: SERVER.name, title: SERVER.title, transport: 'streamable-http',
+  usage: 'POST JSON-RPC 2.0 to this endpoint (initialize, tools/list, tools/call, prompts/get, resources/read)',
+  install: { claude_code: 'claude mcp add --transport http ilang https://mcp.ilang.ai/mcp', url: 'https://mcp.ilang.ai/mcp' },
+  card: 'https://ilang.ai/.well-known/mcp/server-card.json' });
+function describe(request) {
+  const accept = (request.headers.get('accept') || '').toLowerCase();
+  if (accept.includes('text/event-stream')) return new Response(DESCRIPTION, { status: 405, headers: Object.assign({ 'Content-Type': 'application/json', 'Allow': 'POST, OPTIONS' }, CORS) });
+  return new Response(DESCRIPTION, { status: 200, headers: Object.assign({ 'Content-Type': 'application/json', 'Allow': 'GET, HEAD, POST, OPTIONS', 'Cache-Control': 'public, max-age=3600' }, CORS) });
 }
+export async function onRequestGet({ request }) { return describe(request); }
+export async function onRequestHead({ request }) { return describe(request); }
 export async function onRequestPost({ request, env }) {
   const origin = new URL(request.url).origin;
   let body;

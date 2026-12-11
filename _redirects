@@ -1,0 +1,21 @@
+# Static redirects (Cloudflare Pages). Applied to static-asset routes only: a path that Functions handle (see _routes.json) never reaches this file.
+# 2026-12-11: the nine data folders under /research/data/ hold files but no index page, so their directory URLs answered 404 after being indexed.
+# Each directory URL goes to the dataset page that describes the folder. Exact paths only: the files inside the folders are served as before.
+/research/data/anchor-examples-v1 /research/datasets/anchor-examples/ 301
+/research/data/anchor-examples-v1/ /research/datasets/anchor-examples/ 301
+/research/data/canon-rewrite-ab-v1 /research/datasets/canon-rewrite-ab/ 301
+/research/data/canon-rewrite-ab-v1/ /research/datasets/canon-rewrite-ab/ 301
+/research/data/ilang-conformance-v1 /research/datasets/ilang-conformance/ 301
+/research/data/ilang-conformance-v1/ /research/datasets/ilang-conformance/ 301
+/research/data/ilang-conformance-v2 /research/datasets/ilang-conformance-v2/ 301
+/research/data/ilang-conformance-v2/ /research/datasets/ilang-conformance-v2/ 301
+/research/data/judgment-calibration-v1 /research/datasets/judgment-calibration/ 301
+/research/data/judgment-calibration-v1/ /research/datasets/judgment-calibration/ 301
+/research/data/judgment-layer-audit-v1 /research/datasets/judgment-layer-audit/ 301
+/research/data/judgment-layer-audit-v1/ /research/datasets/judgment-layer-audit/ 301
+/research/data/judgment-learnability-v1 /research/datasets/judgment-learnability/ 301
+/research/data/judgment-learnability-v1/ /research/datasets/judgment-learnability/ 301
+/research/data/v5-empirical-1 /research/datasets/v5-empirical-1/ 301
+/research/data/v5-empirical-1/ /research/datasets/v5-empirical-1/ 301
+/research/data/v5-empirical-2 /research/datasets/v5-empirical-2/ 301
+/research/data/v5-empirical-2/ /research/datasets/v5-empirical-2/ 301
