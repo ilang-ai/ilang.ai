@@ -74,7 +74,7 @@ AI is moving from answering questions to acting for people. iLang starts from on
 - [AI See](https://ilang.ai/ai-see/): Web-to-markdown proxy for LLMs, i.ilang.ai/{url}
 - [Benchmark](https://ilang.ai/benchmark/): LLM recognition, execution, and token count test results
 - [Conformance](https://ilang.ai/conformance/): L0-L3 conformance levels and the requirements for each level
-- [Playground](https://ilang.ai/playground/): Convert iLang operation chains to IML and back, validate iLang documents with the canon grammar validator, count cl100k_base tokens; runs in the browser, input never leaves it
+- [Playground](https://ilang.ai/playground/): Convert iLang operation chains to IML and back, validate iLang documents with the canon grammar validator, read any iLang line by line in English or Chinese (deterministic, from the canon's line forms and the dictionary), count cl100k_base tokens; runs in the browser, input never leaves it
 - [Security](https://ilang.ai/security/): Verb risk classification and runtime security requirements
 - [About](https://ilang.ai/about/): About iLang Inc.: company, products, contact
 - [Ecosystem](https://ilang.ai/ecosystem/): Every public repository of the ilang-ai organization, one line each

@@ -3,7 +3,7 @@ Source: https://ilang.ai/dictionary/
 
 # iLang Verb Dictionary
 
-88 verbs across 9 categories. Each verb has a 4-letter mnemonic, a definition, and a usage example. This is the core vocabulary of iLang — the communication layer, unchanged since v3.0 and carried through v5.0. Each verb also carries a plain word (CHECK for CHEK) that the lookup API accepts, and a measured token cost in four public tokenizers; see Machine cost below.
+88 verbs across 9 categories. Each verb has a 4-letter mnemonic, a definition, and a usage example. This is the core vocabulary of iLang — the communication layer, unchanged since v3.0 and carried through v5.0. Each verb also carries a plain word (CHECK for CHEK) that the lookup API accepts, and a measured token cost in four public tokenizers; see Machine cost below. To read a whole iLang text line by line, in English or Chinese, paste it into the Playground's Read tab: https://ilang.ai/playground/#read
 
 **Quick navigation:** [Data I/O](https://ilang.ai/dictionary/#data-i-o) · [Transform](https://ilang.ai/dictionary/#transform) · [Analysis](https://ilang.ai/dictionary/#analysis) · [Generation](https://ilang.ai/dictionary/#generation) · [Execute](https://ilang.ai/dictionary/#execute) · [Output](https://ilang.ai/dictionary/#output) · [Structure](https://ilang.ai/dictionary/#structure) · [Meta](https://ilang.ai/dictionary/#meta) · [Batch](https://ilang.ai/dictionary/#batch)
 

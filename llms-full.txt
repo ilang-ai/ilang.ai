@@ -20,7 +20,7 @@ PAGES
 - https://ilang.ai/prompt-compression/: Tokens, measured: iLang is not a compression format. Both texts of a six-step request, the counts, and line-for-line counts in four public tokenizers; the prompt structurer
 - https://ilang.ai/benchmark/: Benchmark results across models
 - https://ilang.ai/conformance/: Conformance levels and how to claim them
-- https://ilang.ai/playground/: Playground: iLang to IML converter, grammar validator and cl100k_base token counter, all in the browser
+- https://ilang.ai/playground/: Playground: iLang to IML converter, grammar validator, line-by-line reader (English or Chinese) and cl100k_base token counter, all in the browser
 - https://ilang.ai/security/: Security model: UNTRUSTED input isolation, authority tiers
 - https://ilang.ai/about/: About iLang Inc. and the protocol's authorship
 - https://ilang.ai/ai-see/: AI See product page
