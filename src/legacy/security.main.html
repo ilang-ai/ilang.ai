@@ -1,0 +1,73 @@
+<main id="main">
+<section class="page-hero"><div class="container" data-path="ilang.ai / security">
+<h1>Security Model</h1>
+<p class="sub">iLang is an instruction format, not an authorization bypass. All dangerous operations require host runtime confirmation, permission checks, and audit logging.</p>
+</div></section>
+
+<section class="content"><div class="container">
+
+<h2>Core principle</h2>
+<p style="font-size:18px;font-weight:600;color:var(--ink);margin-bottom:24px">iLang is an instruction format, not an authorization bypass.</p>
+<p>iLang structures what an agent is told to do. It does not grant the agent permission to do it. All dangerous operations require host runtime confirmation, permission checks, and audit logging.</p>
+
+<h2>Verb risk classification</h2>
+
+<h3 style="color:var(--ok)">Safe verbs (no side effects)</h3>
+<p>These verbs read, analyze, or format data without modifying external state.</p>
+<table>
+<tr><th>Verb</th><th>Risk</th><th>Reason</th></tr>
+<tr><td>READ, GET, LIST, STRM</td><td>Safe</td><td>Read-only access</td></tr>
+<tr><td>FMT, CONV, SPLIT, MERGE, MAP, FILT, SORT, DEDU</td><td>Safe</td><td>In-memory transformation</td></tr>
+<tr><td>SCAN, MTCH, CNT, STAT, EVAL, SCOR, RANK</td><td>Safe</td><td>Analysis, no state change</td></tr>
+<tr><td>OUT, DISP, EXPT, PRNT, LOG</td><td>Safe</td><td>Output to user</td></tr>
+<tr><td>HELP, DESC, INTR, NOOP</td><td>Safe</td><td>Informational</td></tr>
+</table>
+
+<h3 style="color:var(--warn)">Guarded verbs (require confirmation)</h3>
+<p>These verbs modify files, send data, or change external state. Host runtime must require user confirmation before execution.</p>
+<table>
+<tr><th>Verb</th><th>Risk</th><th>Required safeguard</th></tr>
+<tr><td>WRIT</td><td>Guarded</td><td>Confirm file path and content before writing</td></tr>
+<tr><td>MOVE</td><td>Guarded</td><td>Confirm source and destination</td></tr>
+<tr><td>COPY</td><td>Guarded</td><td>Confirm destination does not overwrite</td></tr>
+<tr><td>SEND</td><td>Guarded</td><td>Confirm recipient and content</td></tr>
+<tr><td>SYNC</td><td>Guarded</td><td>Confirm sync direction and scope</td></tr>
+<tr><td>CACH</td><td>Guarded</td><td>Confirm cache storage location</td></tr>
+<tr><td>SAVE</td><td>Guarded</td><td>Confirm state checkpoint location</td></tr>
+</table>
+
+<h3 style="color:var(--bad)">Dangerous verbs (require explicit authorization)</h3>
+<p>These verbs can cause data loss, execute arbitrary code, or modify production systems. Host runtime must enforce permission checks, dry-run mode, sandbox execution, and audit logging.</p>
+<table>
+<tr><th>Verb</th><th>Risk</th><th>Required safeguards</th></tr>
+<tr><td>DEL</td><td>Dangerous</td><td>User confirmation + dry-run preview + audit log</td></tr>
+<tr><td>RUN</td><td>Dangerous</td><td>Sandbox execution + command preview + user approval</td></tr>
+<tr><td>DPLO</td><td>Dangerous</td><td>Target environment confirmation + rollback plan + audit log</td></tr>
+</table>
+
+<h2>Runtime requirements</h2>
+<p>Any runtime that executes iLang instructions must implement these safeguards:</p>
+<table>
+<tr><th>Requirement</th><th>Description</th></tr>
+<tr><td>Permission check</td><td>Verify the agent has authorization for the target resource before executing guarded or dangerous verbs</td></tr>
+<tr><td>User confirmation</td><td>Present a preview of what will happen and require explicit user approval for guarded and dangerous verbs</td></tr>
+<tr><td>Dry-run mode</td><td>Allow users to preview the effect of a chain without executing it</td></tr>
+<tr><td>Sandbox execution</td><td>Dangerous verbs like RUN must execute in an isolated environment by default</td></tr>
+<tr><td>Audit log</td><td>All guarded and dangerous verb executions must be logged with timestamp, verb, target, modifier, and user who approved</td></tr>
+<tr><td>Host policy override</td><td>The host system can restrict or block any verb regardless of iLang instructions</td></tr>
+</table>
+
+<h2>What iLang does NOT do</h2>
+<table>
+<tr><th>iLang does NOT</th><th>Explanation</th></tr>
+<tr><td>Grant permissions</td><td>iLang structures intent. The host runtime enforces permissions.</td></tr>
+<tr><td>Bypass safety layers</td><td>Behavioral definitions (<code>::GENE{}</code>) operate within the model's existing safety constraints.</td></tr>
+<tr><td>Execute code directly</td><td><code>[RUN|cmd=...]</code> is an instruction to the runtime, not direct code execution.</td></tr>
+<tr><td>Override host policies</td><td>If the host blocks DEL, no iLang instruction can override that.</td></tr>
+</table>
+
+<h2>Reporting security issues</h2>
+<p>If you discover a security concern with the iLang specification or any iLang tool, report it via <a href="https://github.com/ilang-ai/ilang-spec/security/advisories/new" target="_blank" style="color:var(--accent)">GitHub security advisory</a>.</p>
+
+</div></section>
+</main>

@@ -1,14 +1,14 @@
 name: Build Blog (Hugo)
 
 # Auto-builds the Hugo blog whenever blog source changes, then commits the
-# generated output (the `blog/` dir, Hugo's publishDir) back to the repo so
-# Cloudflare Pages serves it as static files.
+# generated output (the `public/blog/` dir, Hugo's publishDir) back to the repo; the Astro
+# build copies it to dist/blog/ unchanged and Cloudflare Pages serves it as static files.
 #
-# The main marketing site (index.html, about/, spec/, etc.) is hand-written
-# and is NOT built by Hugo. It deploys as-is on push and is untouched here.
+# The site's own pages (src/pages, src/legacy) are built by Astro on Cloudflare Pages
+# and are untouched here.
 #
 # Flow this enables:
-#   push markdown to blog-src/content/posts/  ->  Hugo build  ->  commit blog/  ->  CF Pages deploy
+#   push markdown to blog-src/content/posts/  ->  Hugo build  ->  commit public/blog/  ->  CF Pages deploy
 #
 # No secrets required. Uses the built-in GITHUB_TOKEN.
 
@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog
+          git add public/blog
           if git diff --cached --quiet; then
             echo "Blog output unchanged. Nothing to commit."
           else

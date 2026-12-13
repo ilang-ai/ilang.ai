@@ -1,0 +1,10 @@
+---
+import Site from "@/layouts/Site.astro";
+import head from "@/legacy/terms.head.html?raw";
+import main from "@/legacy/terms.main.html?raw";
+import tail from "@/legacy/terms.tail.html?raw";
+---
+
+<Site head={head} tail={tail} nav="" lang="en">
+  <Fragment set:html={main} />
+</Site>

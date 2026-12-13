@@ -1,7 +1,8 @@
 name: Drift check against the canon
 
 # Read-only: compares what the site says about the canon release, its DOI, the canon's products and the loader
-# version with the canon and the package index. Runs on every push and once a day, because the canon releases in
+# version with the canon and the package index. The site is built first, the way Cloudflare Pages builds it, and the
+# built pages in dist/ are what is compared. Runs on every push and once a day, because the canon releases in
 # another repository. A red run means the site text has to follow; nothing is changed by this workflow.
 on:
   push:
@@ -25,8 +26,18 @@ jobs:
         with:
           repository: ilang-ai/ilang-spec
           path: spec
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build the site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Compare the site with the canon
-        run: python site/.github/drift_check.py site spec
+      - name: Compare the built site with the canon
+        run: python site/.github/drift_check.py site/dist spec

@@ -1,0 +1,102 @@
+<main id="main">
+<section class="page-hero"><div class="container" data-path="ilang.ai / mcp-vs-a2a">
+<h1>MCP vs A2A vs iLang</h1>
+<p class="sub">Three protocols addressing three different problems. MCP connects AI to tools. A2A connects agents to agents. iLang defines how intelligence communicates. They are complementary, not competing.</p>
+<p class="sub" style="font-size:13px;margin-top:12px">Updated 2026-12-10 &middot; Designed by iLang Inc.</p>
+</div></section>
+
+<section class="content"><div class="container">
+
+<div class="compare-grid">
+  <div class="compare-card">
+    <h2>MCP</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Model Context Protocol &middot; Anthropic</p>
+    <p><strong>Problem:</strong> AI needs access to external tools, databases, and APIs.</p>
+    <p><strong>Layer:</strong> Tool integration (AI &harr; systems)</p>
+    <p><strong>How:</strong> JSON-RPC server/client. AI calls tools through structured function interfaces.</p>
+    <p><strong>Install:</strong> SDK + server setup required</p>
+    <p><strong>Scope:</strong> Single agent &harr; its tools</p>
+  </div>
+  <div class="compare-card">
+    <h2>A2A</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Agent-to-Agent Protocol &middot; Google / Linux Foundation</p>
+    <p><strong>Problem:</strong> Agents from different vendors need to discover and talk to each other.</p>
+    <p><strong>Layer:</strong> Agent discovery &amp; orchestration</p>
+    <p><strong>How:</strong> HTTP + JSON-RPC. Agents publish Agent Cards, exchange tasks and artifacts.</p>
+    <p><strong>Install:</strong> SDK + HTTP endpoint required</p>
+    <p><strong>Scope:</strong> Agent &harr; agent (cross-vendor)</p>
+  </div>
+  <div class="compare-card highlight">
+    <span class="badge">Different Layer</span>
+    <h2>iLang</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">AI-Native Communication Protocol &middot; iLang Inc.</p>
+    <p><strong>Problem:</strong> Natural language instructions are ambiguous. AI guesses instead of executing.</p>
+    <p><strong>Layer:</strong> Instruction &amp; communication (human &harr; AI, AI &harr; AI, AI internal)</p>
+    <p><strong>How:</strong> Pure text protocol. 88 verbs, key-value modifiers, chain syntax. Paste and go.</p>
+    <p><strong>Install:</strong> Zero. Text-based. Tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM.</p>
+    <p><strong>Scope:</strong> Universal communication layer</p>
+  </div>
+</div>
+
+<h2>Feature Comparison</h2>
+<table class="stack">
+<tr class="stack-head"><th>Feature</th><th>MCP</th><th>A2A</th><th>iLang</th></tr>
+<tr><td data-label="Feature">Purpose</td><td data-label="MCP">Tool integration</td><td data-label="A2A">Agent discovery &amp; collaboration</td><td data-label="iLang">Communication &amp; instruction</td></tr>
+<tr><td data-label="Feature">Install required</td><td data-label="MCP">Yes (SDK + server)</td><td data-label="A2A">Yes (SDK + endpoint)</td><td data-label="iLang">No (pure text)</td></tr>
+<tr><td data-label="Feature">Human-to-AI</td><td class="cross" data-label="MCP">&#x2717; Not designed for</td><td class="cross" data-label="A2A">&#x2717; Not designed for</td><td class="check" data-label="iLang">&#x2713; Primary use case</td></tr>
+<tr><td data-label="Feature">AI-to-AI</td><td class="partial" data-label="MCP">&#x25CB; Via tool calls</td><td class="check" data-label="A2A">&#x2713; Primary use case</td><td class="check" data-label="iLang">&#x2713; Supported</td></tr>
+<tr><td data-label="Feature">AI internal reasoning</td><td class="cross" data-label="MCP">&#x2717;</td><td class="cross" data-label="A2A">&#x2717;</td><td class="check" data-label="iLang">&#x2713; Declaration syntax</td></tr>
+<tr><td data-label="Feature">Behavioral identity</td><td class="cross" data-label="MCP">&#x2717;</td><td class="partial" data-label="A2A">&#x25CB; Agent Cards</td><td class="check" data-label="iLang">&#x2713; ::GENE{} DNA system</td></tr>
+<tr><td data-label="Feature">Cross-model portable</td><td class="partial" data-label="MCP">&#x25CB; Server-side</td><td class="check" data-label="A2A">&#x2713;</td><td class="check" data-label="iLang">&#x2713; Tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM</td></tr>
+<tr><td data-label="Feature">Formal vocabulary</td><td class="cross" data-label="MCP">&#x2717; Free-form</td><td class="cross" data-label="A2A">&#x2717; Free-form</td><td class="check" data-label="iLang">&#x2713; 88 verbs, 29 core modifiers plus a 20-key media profile</td></tr>
+<tr><td data-label="Feature">Token efficiency</td><td data-label="MCP">N/A (infrastructure)</td><td data-label="A2A">N/A (infrastructure)</td><td data-label="iLang">Not its purpose either. A terse request is 58 tokens in English and 55 as a chain (cl100k_base); line for line about the same in four public tokenizers. It reduces ambiguity, not tokens; counts on <a class="nb" href="/prompt-compression/">ilang.ai/prompt-compression/</a></td></tr>
+<tr><td data-label="Feature">Open source</td><td class="check" data-label="MCP">&#x2713; Apache 2.0</td><td class="check" data-label="A2A">&#x2713; Apache 2.0</td><td class="check" data-label="iLang">&#x2713; MIT</td></tr>
+<tr><td data-label="Feature">Backed by</td><td data-label="MCP">Agentic AI Foundation (Linux Foundation); created by Anthropic</td><td data-label="A2A">Google + Linux Foundation</td><td data-label="iLang">iLang Inc.</td></tr>
+</table>
+
+<h2>How They Work Together</h2>
+<p>The three protocols operate at different layers of the AI stack. A practical deployment might use all three:</p>
+<pre><code>┌─────────────────────────────────────────────┐
+│  Human writes iLang instruction            │  ← iLang
+│  [GET:@SRC|path=sales_q3]=>[STAT]=>[Ω]     │
+├─────────────────────────────────────────────┤
+│  Agent A receives, plans execution          │  ← iLang (internal)
+│  ::GENE{analyst|conf:confirmed}             │
+├─────────────────────────────────────────────┤
+│  Agent A calls database tool via MCP        │  ← MCP
+│  {"method":"query","params":{"sql":"..."}}  │
+├─────────────────────────────────────────────┤
+│  Agent A delegates visualization to Agent B │  ← A2A
+│  Task: generate chart from this data        │
+├─────────────────────────────────────────────┤
+│  Agent B returns chart artifact             │  ← A2A
+│  Agent A formats final output               │  ← iLang
+│  [FMT|fmt=md]=>[Ω]                         │
+└─────────────────────────────────────────────┘</code></pre>
+
+<h2>When to Use What</h2>
+<table>
+<tr><th>You need to...</th><th>Use</th></tr>
+<tr><td>Give AI access to your database, files, or APIs</td><td><strong>MCP</strong></td></tr>
+<tr><td>Let agents from different vendors collaborate</td><td><strong>A2A</strong></td></tr>
+<tr><td>Tell a coding agent the conventions, build steps and tests of one repository</td><td><strong>AGENTS.md</strong></td></tr>
+<tr><td>Give an agent a packaged procedure it loads when a task matches</td><td><strong>Agent Skills</strong> (a folder with a SKILL.md)</td></tr>
+<tr><td>Write precise instructions that AI follows with fewer retries</td><td><strong>iLang</strong></td></tr>
+<tr><td>Define AI personality, behavior, and identity</td><td><strong>iLang</strong> (declaration syntax)</td></tr>
+<tr><td>Chain multi-step workflows in a single instruction</td><td><strong>iLang</strong></td></tr>
+<tr><td>Build tool servers for Claude/GPT</td><td><strong>MCP</strong></td></tr>
+<tr><td>Publish agents for cross-platform discovery</td><td><strong>A2A</strong></td></tr>
+</table>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between MCP and A2A?</h3>
+<p>As ilang.ai/mcp-vs-a2a/ puts it: MCP connects AI to tools; A2A connects agents to agents. MCP, from Anthropic, solves access to external tools, databases and APIs through a JSON-RPC server and client, and needs an SDK plus server setup. A2A, from Google and now the Linux Foundation, solves cross-vendor agent discovery: agents publish Agent Cards and exchange tasks and artifacts over HTTP and JSON-RPC. iLang sits at a third layer, communication and instruction, and is pure text.</p>
+<h3>Can MCP, A2A and iLang be used together?</h3>
+<p>Yes. The compare page walks one deployment through all three. A human writes an iLang instruction, [GET:@SRC|path=sales_q3]=&gt;[STAT]=&gt;[Ω]. Agent A plans it internally with ::GENE{analyst|conf:confirmed}. Agent A calls a database tool through MCP. It delegates a chart to Agent B through A2A. Agent B returns the artifact and Agent A formats the final output with [FMT|fmt=md]=&gt;[Ω]. Different layers, one stack.</p>
+
+<h2>Try iLang Now</h2>
+<p>Unlike MCP and A2A, the iLang protocol itself requires no installation. Copy the <a href="/spec/#protocol-header" style="color:var(--accent);font-weight:600">protocol header</a>, paste it into ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen or GLM, and start using structured instructions immediately.</p>
+<p style="margin-top:24px"><a href="/" style="color:var(--accent);font-weight:600">&larr; Back to iLang</a> &nbsp;&middot;&nbsp; <a href="/spec/" style="color:var(--accent);font-weight:600">Read the Spec &rarr;</a> &nbsp;&middot;&nbsp; <a href="/dictionary/" style="color:var(--accent);font-weight:600">Browse the Dictionary &rarr;</a></p>
+
+</div></section>
+</main>

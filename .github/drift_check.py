@@ -5,7 +5,7 @@ The site states facts that belong to other repositories: the canon release and i
 products of the canon on the home page with their versions, and the loader version. When the canon or the loader
 releases and the site text does not follow, this check fails. It writes nothing.
 
-    python .github/drift_check.py <site dir> <ilang-spec checkout>
+    python .github/drift_check.py <built site: dist/> <ilang-spec checkout>
 
 Exit 0 when every fact matches, 1 with one line per mismatch otherwise.
 """

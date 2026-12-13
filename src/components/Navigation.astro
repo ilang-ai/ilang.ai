@@ -1,0 +1,69 @@
+---
+// The top edge of every page: the mark, the pages, and the one thing to do on this site. The ids are the ones
+// site.js has always driven (#nav, #navLinks, #navToggle).
+interface Props { current?: string }
+const { current = "" } = Astro.props;
+const links = [
+  { title: "Specification", href: "/spec/" },
+  { title: "SOUL", href: "/soul/" },
+  { title: "Memory", href: "/memory/" },
+  { title: "Dictionary", href: "/dictionary/" },
+  { title: "Playground", href: "/playground/" },
+  { title: "Research", href: "https://ilang.ai/research/", ext: true },
+  { title: "FAQ", href: "/faq/" },
+  { title: "About", href: "/about/" },
+  { title: "Blog", href: "/blog/" },
+  { title: "GitHub", href: "https://github.com/ilang-ai", ext: true },
+];
+---
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="/" class="brand" aria-label="iLang home"><img src="/ilang-logo.svg" alt="" width="26" height="26"><span>iLang</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      {links.map((l, i) => (
+        <a href={l.href} class:list={[current === l.href && "at"]} aria-current={current === l.href ? "page" : undefined}
+          style={`--i:${i}`} target={l.ext ? "_blank" : undefined} rel={l.ext ? "noopener" : undefined}>{l.title}</a>
+      ))}
+    </nav>
+    <div class="nav-cta copy-wrap">
+      <button type="button" class="cta" data-copy-ilang><span class="lbl"><span class="go">Copy latest iLang</span><span class="ok" aria-hidden="true">Copied</span></span></button>
+      <p class="copy-status vh" data-copy-status aria-live="polite"></p>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+  </div>
+</header>
+
+<style is:global>
+.nav{position:sticky;top:0;z-index:60;height:var(--nav-h);background:var(--paper-a);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--rule-soft)}
+.nav-in{height:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:500;font-size:1.3rem;letter-spacing:-.01em;margin-right:auto;white-space:nowrap;color:var(--ink)}
+.brand img{width:26px;height:26px;border-radius:6px}
+.nav-links{display:flex;align-items:center;gap:1px}
+.nav-links a{position:relative;font-size:.9rem;font-weight:500;color:var(--ink-2);padding:9px 10px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.at{color:var(--ink)}
+.nav-links a.at{background:var(--raise)}
+.nav-cta{flex:none;position:relative}
+.nav-cta .cta{min-height:36px;padding:7px 14px;font-size:.86rem;border-radius:8px;gap:8px}
+.nav-toggle{display:none;width:44px;height:44px;margin-right:-10px;position:relative;flex:none}
+.nav-toggle i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),top .4s var(--ease)}
+.nav-toggle i:nth-child(1){top:17px}
+.nav-toggle i:nth-child(2){top:25px}
+.nav-toggle[aria-expanded="true"] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+.no-js .nav-toggle{display:none}
+@media (max-width:1240px){.nav-links a{padding:9px 7px;font-size:.86rem}}
+@media (max-width:1060px){
+  .nav-toggle{display:block}
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));background:var(--paper);
+    flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) calc(28px + env(safe-area-inset-bottom));overflow-y:auto;
+    visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+  .nav-links.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s}
+  .nav-links a{font-family:var(--f-display);font-weight:500;font-size:1.6rem;color:var(--ink);padding:14px 0;border-radius:0;border-bottom:1px solid var(--rule-soft);display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+  .nav-links a.at{background:none;color:var(--seal-text)}
+  .nav-links.open a{opacity:1;transform:none;transition-delay:calc(.06s + var(--i)*40ms)}
+  .no-js .nav-links{display:none}
+}
+@media (max-width:560px){.nav-cta{display:none}.nav-in{gap:8px}}
+</style>

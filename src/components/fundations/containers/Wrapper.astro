@@ -1,0 +1,24 @@
+---
+interface Props {
+  variant?: "standard" | "modal" | "carousel" | "prose"; // Define any variants you need
+  class?: string; // Optional prop for additional classes
+  id?: string; // Optional prop for additional classes
+}
+const { variant = "standard", class: extraClass = "" } = Astro.props;
+// Map each variant to its specific classes
+const variantClasses = {
+  // Standard wrapper
+  standard: "max-w-6xl mx-auto p-4",
+  carousel: "max-w-6xl mx-auto",
+  modal: "max-w-6xl    mx-auto p-4",
+  // Prose styles
+  prose:
+    "prose text-muted-foreground prose-blockquote:border-l-accent prose-a:border-muted-foreground prose-a:border-b prose-a:no-underline prose-a prose-a:border-dashed prose-a:transition-colors prose-a:duration-200 prose-a:hover:border-solid prose-a:hover:bg-accent/40 prose-headings:font-semibold prose-headings:text-foreground prose-pre:border prose-li:marker:text-accent-strong  max-w-none  prose-pre:rounded-xl w-full prose-blockquote:text-muted-foreground  prose-pre:border-muted prose-ul:[list-style-type:'○'] prose-pre:no-scrollbar",
+};
+// Combine the classes for the specified variant with any extra classes
+const classes = `${variantClasses[variant]} ${extraClass}`.trim();
+---
+
+<div class={classes}>
+  <slot />
+</div>

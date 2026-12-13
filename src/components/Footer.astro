@@ -1,0 +1,111 @@
+---
+// The foot of every page: the columns the pages have always had, word for word, then the mark on the gold dust.
+import Shader from "@/components/assets/Shader.astro";
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<footer class="foot">
+  <div class="foot-in">
+    <div class="footer-grid">
+          <div class="f-about">
+            <p class="f-brand"><img src="/ilang-logo.svg" alt="" width="28" height="28"> iLang</p>
+            <p class="f-line">iLang is I Language.</p>
+            <p class="footer-about">iLang Inc. is a Canada-based AI language technology company. Creator of iLang, an open protocol for structured communication across AI-to-AI, AI internal, and human-to-AI workflows. Contact: <!--email_off--><a href="mailto:contact@ilang.ai">contact@ilang.ai</a><!--/email_off--></p>
+          </div>
+          <div>
+            <p class="footer-col-title">Protocol</p>
+            <ul>
+              <li><a href="/mcp-vs-a2a/">Compare</a></li>
+              <li><a href="/spec/">Specification</a></li>
+              <li><a href="/dictionary/">Dictionary</a></li>
+              <li><a href="/playground/">Playground</a></li>
+              <li><a href="/faq/">FAQ</a></li>
+              <li><a href="https://github.com/ilang-ai/ilang-spec" target="_blank" rel="noopener">GitHub Spec</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Build</p>
+            <ul>
+              <li><a href="/soul/">SOUL</a></li>
+              <li><a href="/memory/">Memory</a></li>
+              <li><a href="/media-chain/">Media Chain</a></li>
+              <li><a href="/code-chain/">Code Chain</a></li>
+              <li><a href="/paper-chain/">Paper Chain</a></li>
+              <li><a href="/source-book/">Source Book</a></li>
+              <li><a href="https://github.com/ilang-ai/ilang" target="_blank" rel="noopener">iLang loader</a></li>
+              <li><a href="https://github.com/ilang-ai/ilang-spec/tree/main/runtime" target="_blank" rel="noopener">iLang runtime</a></li>
+              <li><a href="https://github.com/ilang-ai/agent-ready-geo" target="_blank" rel="noopener">Agent Ready GEO</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Research</p>
+            <ul>
+              <li><a href="https://ilang.ai/research/datasets/ilang-conformance/" target="_blank" rel="noopener">45-model conformance</a></li>
+              <li><a href="https://ilang.ai/research/datasets/judgment-layer-audit/" target="_blank" rel="noopener">Production audit</a></li>
+              <li><a href="https://huggingface.co/datasets/i-Lang/ilang-judge-observations" target="_blank" rel="noopener">Judge observations, daily</a></li>
+              <li><a href="https://ilang.ai/research/papers/missing-definition-of-right/" target="_blank" rel="noopener">Preprint</a></li>
+              <li><a href="https://ilang.ai/research/" target="_blank" rel="noopener">All research</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Community</p>
+            <ul>
+              <li><a href="https://github.com/ilang-ai" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://huggingface.co/i-Lang" target="_blank" rel="noopener">Hugging Face</a></li>
+              <li><a href="https://www.reddit.com/r/iLang/" target="_blank" rel="noopener">Reddit</a></li>
+              <li><a href="/blog/">Blog</a></li>
+              <li><a href="https://github.com/ilang-ai/ilang-research/issues/new/choose" target="_blank" rel="noopener">Feedback</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul>
+              <li><a href="/about/">About iLang</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><!--email_off--><a href="mailto:contact@ilang.ai">Contact</a><!--/email_off--></li>
+            </ul>
+          </div>
+        </div>
+    <div class="foot-mark" aria-hidden="true">
+      <Shader sweep={false} colors={["--color-background", "--color-highlight", "--color-accent", "--color-info"]} class="foot-shader" />
+      <span class="foot-word">iLang</span>
+    </div>
+    <div class="footer-bottom">
+          <span>© 2026 iLang Inc. · Canada · AI language technology</span>
+          <div class="ids">
+            <span>MIT License</span>
+            <span>ilang:genesis:2026-03-04</span>
+          </div>
+        </div>
+  </div>
+</footer>
+
+<style is:global>
+.foot{background:var(--paper);color:var(--ink-2);font-size:.92rem;line-height:1.6;position:relative}
+.foot-in{max-width:var(--max);margin:0 auto;padding:clamp(48px,6vw,80px) var(--pad) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--rule-soft)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(5,minmax(0,1fr));gap:clamp(24px,3vw,56px)}
+.f-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--f-display);font-weight:500;font-size:1.3rem;margin-bottom:10px}
+.f-brand img{width:24px;height:24px;border-radius:6px}
+.f-line{color:var(--ink);margin:0 0 12px;font-size:.95rem}
+.footer-about{max-width:27em;line-height:1.7;color:var(--ink-3)}
+.footer-about a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);transition:color .2s}
+.footer-about a:hover{color:var(--seal-text)}
+.footer-col-title{display:block;color:var(--ink);font-weight:600;font-size:.84rem;letter-spacing:.01em;margin-bottom:12px}
+.footer-grid ul{list-style:none}
+.footer-grid li a{display:block;padding:5px 0;color:var(--ink-3);transition:color .2s}
+.footer-grid li a:hover{color:var(--seal-text)}
+.foot-mark{position:relative;margin-top:clamp(48px,6vw,88px);height:clamp(120px,22vw,300px);border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.foot-shader{position:absolute;inset:0;width:100%;height:100%;display:block}
+.foot-word{position:relative;font-family:var(--f-display);font-weight:500;font-size:clamp(5.5rem,20vw,19rem);line-height:.78;letter-spacing:-.04em;color:var(--paper);margin-bottom:-.12em;user-select:none}
+.footer-bottom{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.82rem;color:var(--ink-3)}
+.footer-bottom .ids{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-mono);font-size:.78rem;font-variant-ligatures:none}
+@media (max-width:1180px){
+  .footer-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .footer-grid>.f-about{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
+  .footer-grid li a{padding:8px 0}
+}
+</style>

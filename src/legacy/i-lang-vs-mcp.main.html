@@ -1,0 +1,59 @@
+<main id="main">
+<section class="page-hero"><div class="container" data-path="ilang.ai / i-lang-vs-mcp">
+<h1>iLang vs MCP</h1>
+<p class="sub">MCP connects AI to tools. iLang structures how AI understands instructions. Two protocols at different layers of the stack. Not competing, complementary.</p>
+<p class="sub" style="font-size:13px;margin-top:12px">Updated 2026-09-14 &middot; Designed by iLang Inc.</p>
+</div></section>
+
+<section class="content"><div class="container">
+
+<h2>Two protocols, two layers</h2>
+<p>MCP (Model Context Protocol) and iLang solve different problems at different layers of the AI stack. They are not competitors. Understanding when to use each one starts with understanding what each one does.</p>
+
+<table class="stack">
+<tr class="stack-head"><th>Dimension</th><th>MCP</th><th>iLang</th></tr>
+<tr><td data-label="Dimension">Created by</td><td data-label="MCP">Anthropic</td><td data-label="iLang">iLang Inc. (open community)</td></tr>
+<tr><td data-label="Dimension">Primary function</td><td data-label="MCP">Connect AI to external tools and data sources</td><td data-label="iLang">Structure communication between humans, AI, and agents</td></tr>
+<tr><td data-label="Dimension">Layer</td><td data-label="MCP">Tool integration layer</td><td data-label="iLang">Semantic instruction layer</td></tr>
+<tr><td data-label="Dimension">Requires</td><td data-label="MCP">SDK, server implementation, API endpoints</td><td data-label="iLang">Nothing. Text-native, paste into ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen or GLM</td></tr>
+<tr><td data-label="Dimension">Format</td><td data-label="MCP">JSON-RPC over stdio/SSE</td><td data-label="iLang">Structured text: <code>[VERB:@TARGET|mod=val]</code></td></tr>
+<tr><td data-label="Dimension">Solves</td><td data-label="MCP">How AI accesses databases, APIs, file systems</td><td data-label="iLang">How AI understands instructions with lower ambiguity</td></tr>
+<tr><td data-label="Dimension">Example</td><td data-label="MCP">AI calls a SQL database through MCP server</td><td data-label="iLang"><code>[READ:@SRC|path=data.csv]=>[FILT|whr=revenue>1000]=>[OUT]</code></td></tr>
+</table>
+
+<h2>When to use MCP</h2>
+<p>Use MCP when your AI needs to interact with external systems: databases, APIs, file systems, third-party services. MCP provides the plumbing that connects AI to the outside world. Without MCP (or equivalent tool-calling), AI can only work with what is in its context window.</p>
+
+<h2>When to use iLang</h2>
+<p>Use iLang when you need AI to follow instructions more precisely, with less ambiguity, across longer workflows. iLang works at the instruction layer: it structures what you tell AI to do, how it should behave, and what constraints to follow. It needs no installation and has been tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM.</p>
+
+<h2>Using them together</h2>
+<p>The most powerful setup combines both. MCP gives AI access to tools and data. iLang gives AI structured instructions for how to use those tools. Example: MCP connects to a database; iLang defines the analysis workflow:</p>
+
+<pre style="background:var(--code-bg);color:var(--code-text);padding:20px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6"><code>::STATE{@DB, via:mcp, kind:database}
+[READ:@DB|path=orders,whr="date>2026-01-01"]
+=>[STAT|grp=region]
+=>[RANK|srt=revenue,desc]
+=>[FMT|fmt=md]
+=>[OUT]</code></pre>
+
+<p>MCP handles the database connection. iLang handles the instruction chain. Neither replaces the other.</p>
+
+<h2>Key differences at a glance</h2>
+<table class="stack">
+<tr class="stack-head"><th>Question</th><th>MCP</th><th>iLang</th></tr>
+<tr><td data-label="Question">Can I use it without writing code?</td><td data-label="MCP">No, requires server setup</td><td data-label="iLang">Yes, paste text into ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen or GLM</td></tr>
+<tr><td data-label="Question">Does it work across models?</td><td data-label="MCP">Depends on model support for MCP</td><td data-label="iLang">Tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM</td></tr>
+<tr><td data-label="Question">Does it reduce token usage?</td><td data-label="MCP">Not its purpose</td><td data-label="iLang">Not its purpose either. A terse request is 58 tokens in English and 55 as a chain (cl100k_base); line for line about the same in four public tokenizers. It reduces ambiguity, not tokens; counts on <a href="/prompt-compression/">ilang.ai/prompt-compression/</a></td></tr>
+<tr><td data-label="Question">Does it define AI behavior?</td><td data-label="MCP">No</td><td data-label="iLang">Yes, via <code>::GENE{}</code> declarations</td></tr>
+<tr><td data-label="Question">Is it open source?</td><td data-label="MCP">Yes (Anthropic)</td><td data-label="iLang">Yes (MIT license)</td></tr>
+</table>
+
+<h2>Frequently asked questions</h2>
+<h3>How is iLang different from MCP?</h3>
+<p>MCP handles what AI connects to; iLang handles how AI understands instructions. They are complementary. MCP requires an SDK, a server implementation and API endpoints, and speaks JSON-RPC over stdio or SSE. iLang requires nothing: structured text such as [READ:@SRC|path=data.csv]=&gt;[FILT|whr=revenue&gt;1000]=&gt;[OUT] pasted into a conversation with ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen or GLM. The site's combined example has MCP hold the database connection while iLang defines the analysis chain.</p>
+
+<p style="margin-top:40px"><a href="/mcp-vs-a2a/" style="color:var(--accent);font-weight:600">See the full three-way comparison: iLang vs MCP vs A2A →</a></p>
+
+</div></section>
+</main>

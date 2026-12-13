@@ -1,7 +1,7 @@
 baseURL = "https://ilang.ai/blog/"
 languageCode = "en"
 title = "iLang Blog"
-publishDir = "../blog"
+publishDir = "../public/blog"
 enableRobotsTXT = false
 
 [taxonomies]

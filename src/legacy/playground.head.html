@@ -1,0 +1,45 @@
+<title>iLang Playground: IML Converter, Validator and Token Counter</title>
+<meta name="description" content="Convert iLang chains to IML and back, validate documents with the canon grammar validator, and count cl100k_base tokens. Everything runs in your browser.">
+<meta property="og:title" content="iLang Playground">
+<meta property="og:description" content="Convert iLang chains to IML and back, validate iLang documents, count tokens. Runs in your browser.">
+<meta property="og:url" content="https://ilang.ai/playground/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ilang.ai/og/ilang-og-v1-2026-12-11.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://ilang.ai/playground/">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"iLang Playground","url":"https://ilang.ai/playground/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"description":"Convert iLang operation chains to IML and back with a port of the IML 0.6.2 reference codec, validate iLang documents with a port of the canon grammar validator, read any iLang line by line in English or Chinese from the canon's line forms and the dictionary, and count cl100k_base tokens. All processing happens in the browser.","author":{"@id":"https://ilang.ai/#organization"},"datePublished":"2026-09-19"}</script>
+
+<style>
+/* the Read tab: the text on the left, its reading on the right, one row per line */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-left:auto}
+.seg-b{font:inherit;font-size:.86rem;font-weight:600;min-height:36px;padding:6px 14px;color:var(--ink-2);background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.seg-b:hover{color:var(--ink)}
+.seg-b[aria-pressed="true"],.seg-b[aria-pressed="true"]:hover{background:var(--ink);color:var(--paper)}
+#r-in{width:100%;min-height:180px;resize:vertical;background:var(--raise);color:var(--ink);border:0;border-radius:6px;padding:12px;font-family:var(--f-mono);font-size:.82rem;line-height:1.55;tab-size:2;font-variant-ligatures:none;display:block}
+#r-in::placeholder{color:var(--ink-2)}
+.reading{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--rule)}
+.rl{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1.3fr);gap:2px 14px;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule-soft);align-items:start;transition:background .15s}
+.rl:hover{background:var(--raise)}
+.rl:last-child{border-bottom:0}
+.rl-n{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);text-align:right;padding-top:.3em;font-variant-numeric:tabular-nums}
+.rl-raw{font-family:var(--f-mono);font-size:.8rem;line-height:1.55;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere;padding-left:calc(var(--d,0) * 12px);font-variant-ligatures:none}
+.rl-say{font-size:.92rem;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.k-decl{border-top:1px solid var(--rule);margin-top:-1px}
+.k-decl .rl-raw,.k-doc .rl-raw{color:var(--ink);font-weight:600}
+.k-anti .rl-say{color:var(--bad)}
+.k-chain .rl-raw{color:var(--seal-text)}
+.k-vector .rl-say{font-variant-numeric:tabular-nums}
+.k-meta .rl-say,.k-doc .rl-say,.k-close .rl-say,.k-temporal .rl-say{color:var(--ink-3)}
+.k-blank{display:block;padding:4px 0;border-bottom:0}
+.rl.empty{display:block;color:var(--ink-3);font-size:.9rem;padding:14px 0}
+.b-info{background:var(--sunk);color:var(--ink-2)}
+@media (max-width:760px){
+  .rl{grid-template-columns:2em minmax(0,1fr);gap:4px 10px}
+  .rl-say{grid-column:2}
+  .rl-raw{padding-left:calc(var(--d,0) * 8px)}
+  .seg{margin-left:0}
+}
+</style>

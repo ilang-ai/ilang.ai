@@ -1,0 +1,64 @@
+<main id="main">
+<section class="page-hero"><div class="container" data-path="ilang.ai / i-lang-vs-a2a">
+<h1>iLang vs A2A</h1>
+<p class="sub">A2A handles agent discovery and delegation. iLang handles how agents understand their instructions. Different layers, complementary roles.</p>
+<p class="sub" style="font-size:13px;margin-top:12px">Updated 2026-09-14 &middot; Designed by iLang Inc.</p>
+</div></section>
+
+<section class="content"><div class="container">
+
+<h2>Two protocols, two layers</h2>
+<p>A2A (Agent-to-Agent Protocol) and iLang address different parts of the multi-agent stack. A2A handles how agents find and talk to each other. iLang handles how agents understand what to do.</p>
+
+<table class="stack">
+<tr class="stack-head"><th>Dimension</th><th>A2A</th><th>iLang</th></tr>
+<tr><td data-label="Dimension">Created by</td><td data-label="A2A">Google (now Linux Foundation)</td><td data-label="iLang">iLang Inc. (open community)</td></tr>
+<tr><td data-label="Dimension">Primary function</td><td data-label="A2A">Agent discovery, capability negotiation, task delegation</td><td data-label="iLang">Instruction structure, behavioral definitions, communication format</td></tr>
+<tr><td data-label="Dimension">Layer</td><td data-label="A2A">Agent coordination layer</td><td data-label="iLang">Semantic instruction layer</td></tr>
+<tr><td data-label="Dimension">Requires</td><td data-label="A2A">Agent Card server, JSON-RPC endpoint</td><td data-label="iLang">Nothing. Text-native, tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM</td></tr>
+<tr><td data-label="Dimension">Format</td><td data-label="A2A">JSON-RPC, Agent Cards, Task objects</td><td data-label="iLang">Structured text: <code>[VERB:@TARGET|mod=val]</code> and <code>::GENE{}</code></td></tr>
+<tr><td data-label="Dimension">Solves</td><td data-label="A2A">How Agent A finds and delegates work to Agent B</td><td data-label="iLang">How any agent understands its instructions and behavioral constraints</td></tr>
+</table>
+
+<h2>When to use A2A</h2>
+<p>Use A2A when you have multiple agents that need to discover each other, negotiate capabilities, and delegate tasks. A2A is the coordination layer: it handles the handshake between agents, not what happens after the handshake.</p>
+
+<h2>When to use iLang</h2>
+<p>Use iLang when you need an agent to follow instructions precisely, maintain behavioral consistency, and communicate in a structured format. iLang works at the instruction layer: it defines what an agent does and how it behaves, regardless of how that agent was discovered or delegated to.</p>
+
+<h2>Using them together</h2>
+<p>A2A connects agents. iLang structures what those agents say to each other.</p>
+<p>How iLang structures a handoff between agents: <a href="/agent-communication/">agent communication protocol</a>.</p>
+<p>Example: Agent A uses A2A to discover Agent B (a data analyst). Agent A then sends Agent B an iLang instruction chain:</p>
+
+<pre style="background:var(--code-bg);color:var(--code-text);padding:20px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6"><code>::GENE{analysis_rules|conf:confirmed|scope:task}
+  T:conclusions_first
+  T:include_confidence_intervals
+  A:hedging_without_data⇒avoid
+
+[READ:@SRC|path=quarterly_data.csv]
+=>[STAT|grp=region,product]
+=>[TRND|grp=quarter]
+=>[FMT|fmt=md]
+=>[OUT]</code></pre>
+
+<p>A2A handled the routing. iLang handled the instruction content. Each protocol does its own job.</p>
+
+<h2>Key differences at a glance</h2>
+<table class="stack">
+<tr class="stack-head"><th>Question</th><th>A2A</th><th>iLang</th></tr>
+<tr><td data-label="Question">Does it help agents find each other?</td><td data-label="A2A">Yes, via Agent Cards</td><td data-label="iLang">No, not its scope</td></tr>
+<tr><td data-label="Question">Does it define how agents behave?</td><td data-label="A2A">No</td><td data-label="iLang">Yes, via <code>::GENE{}</code> declarations</td></tr>
+<tr><td data-label="Question">Does it structure task instructions?</td><td data-label="A2A">Task objects (high-level)</td><td data-label="iLang">Verb chains (precise, step-by-step)</td></tr>
+<tr><td data-label="Question">Does it work without infrastructure?</td><td data-label="A2A">No, requires server endpoints</td><td data-label="iLang">Yes, text-native</td></tr>
+<tr><td data-label="Question">Is it open source?</td><td data-label="A2A">Yes (Linux Foundation)</td><td data-label="iLang">Yes (MIT license)</td></tr>
+</table>
+
+<h2>Frequently asked questions</h2>
+<h3>How is iLang different from A2A?</h3>
+<p>A2A handles how agents find and talk to each other: discovery, capability negotiation and task delegation through Agent Cards and Task objects. iLang handles how an agent understands what to do after the handshake: verb chains for the task and ::GENE{} declarations for behavior. The site's example has Agent A discover Agent B over A2A, then send it an iLang chain. A2A handled the routing; iLang handled the content.</p>
+
+<p style="margin-top:40px"><a href="/mcp-vs-a2a/" style="color:var(--accent);font-weight:600">See the full three-way comparison: iLang vs MCP vs A2A →</a></p>
+
+</div></section>
+</main>

@@ -1,0 +1,278 @@
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap" id="top">
+  <div class="hero-sky" aria-hidden="true"><canvas data-shader data-colors="--color-background,--color-highlight,--color-accent,--color-info" data-sweep="0" class="block"></canvas></div>
+  <h1 class="display"><span class="ln"><span>iLang is </span></span><span class="ln"><span class="gold">I Language.</span></span></h1>
+  <div class="dial" id="dial" aria-hidden="true">
+    <div class="dial-scale"><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i><i></i><i></i><i></i><i></i><i class="maj"></i></div>
+    <div class="dial-num"><span style="left:0%">0.00</span><span style="left:25%">0.25</span><span style="left:50%">0.50</span><span style="left:75%">0.75</span><span style="left:100%">1.00</span></div>
+    <div class="dial-bands"><span style="left:0%">M8</span><span style="left:25%">M7</span><span style="left:40%">M4</span><span style="left:55%">M3</span><span style="left:70%">M2</span><span style="left:85%">M1</span></div>
+    <i class="needle" id="needle" style="left:78.05%"><b>S 0.78</b><em>M2</em></i>
+  </div>
+  <p class="dial-cap">S is the action score of f_v5, the decision function; the band it lands in is the mode.</p>
+  <div class="hero-grid">
+    <p class="hero-def">The native language of AI; in human terms, a protocol.</p>
+    <div class="cta-row">
+      <div class="copy-wrap">
+        <button type="button" class="cta" data-copy-ilang><span class="lbl"><span class="go">Copy latest iLang</span><span class="ok" aria-hidden="true">Copied</span></span></button>
+        <a href="/spec/" class="cta-2 lk">Read the specification</a>
+        <p class="copy-status" data-copy-status aria-live="polite"></p>
+<noscript><p class="copy-status"><a href="https://runtime.ilang.app/ilang-latest.md">Open the runtime</a>, copy it, and paste it into your AI.</p></noscript>
+      </div>
+    </div>
+    <div class="def" id="definition">
+      <p class="def-h">iLang, defined in iLang</p>
+      <pre class="def-ilang" id="def-ilang"><code>::ILANG::v5.0
+<wbr>[TYPE:definition]<wbr>[ID:ILANG-DEFINITION]<wbr>[VERSION:1.0]<wbr>[DATE:2026-10-29]<wbr>[LANG:en]
+::STATE{@PROTOCOL,<wbr> name:iLang,<wbr> version:5.0,<wbr> status:released,<wbr> genesis:2026-03-04,<wbr> license:MIT}
+::GENE{identity|<wbr>conf:confirmed|<wbr>scope:global}
+<span class="nb">  T:AI_native_communication_protocol</span>|<wbr>two_syntaxes|<wbr>88_verbs|<wbr>29_core_modifiers|<wbr>zero_install|<wbr>pure_text|<wbr>cross_model
+::FACT{key:passes_between_AIs|<wbr>value:intent,<wbr>authority,<wbr>DONE_WHEN,<wbr>evidence,<wbr>action_score_S|<wbr>conf:confirmed}
+::FACT{key:both_ends_read_the_same|<wbr>value:shared_grammar,<wbr>grammar_validator,<wbr>IML_form_0.5|<wbr>conf:confirmed}
+::RULE{model_perceives<wbr>⇒code_decides; 11_dims<wbr>⇒f_v5<wbr>⇒one_of_8_modes}
+::RULE{irreversible<wbr>⇒human_decides}
+::RULE{whoever_makes_a_rule<wbr>⇒bound_by_it_first}
+<wbr>[READ:@AGENT|<wbr>typ=intent]=&gt;<wbr>[VALD|<wbr>whr=grammar]=&gt;<wbr>[CHEK|<wbr>whr=authority]=&gt;<wbr>[RUN]=&gt;<wbr>[CHEK|<wbr>whr=DONE_WHEN]=&gt;<wbr>[SCOR]=&gt;<wbr>[SEND:@AGENT]=&gt;<wbr>[Ω]
+::ILANG::v5.0
+</code></pre>
+      <p class="def-h">The same document in IML 0.6, the machine form</p>
+      <pre class="def-iml" id="def-iml"><code>#iml/0.6/ba5fde00dd69
+"::ILANG::v5.0"
+"<wbr>[TYPE:definition]<wbr>[ID:ILANG-DEFINITION]<wbr>[VERSION:1.0]<wbr>[DATE:2026-10-29]<wbr>[LANG:en]"
+:ST"@PROTOCOL,<wbr> name:iLang,<wbr> version:5.0,<wbr> status:released,<wbr> <span class="nb">genesis:2026-03-04, license:MIT"</span>
+:GN"identity|<wbr>conf:confirmed|<wbr>scope:global"
+<span class="nb"> "T:AI_native_communication_protocol</span>|<wbr>two_syntaxes|<wbr>88_verbs|<wbr>29_core_modifiers|<wbr>zero_install|<wbr>pure_text|<wbr>cross_model"
+:FC"key:passes_between_AIs|<wbr>value:intent,<wbr>authority,<wbr>DONE_WHEN,<wbr>evidence,<wbr>action_score_S|<wbr>conf:confirmed"
+:FC"key:both_ends_read_the_same|<wbr>value:shared_grammar,<wbr>grammar_validator,<wbr>IML_form_0.5|<wbr>conf:confirmed"
+:RL"model_perceives<wbr>⇒code_decides; 11_dims<wbr>⇒f_v5<wbr>⇒one_of_8_modes"
+:RL"irreversible<wbr>⇒human_decides"
+:RL"whoever_makes_a_rule<wbr>⇒bound_by_it_first"
+RD@AGty=intent VLwh=grammar CKwh=authority RN CKwh=DONE_WHEN SO SN@AG $
+"::ILANG::v5.0"
+</code></pre>
+      <p class="def-read">Intent, authority and what counts as done, carried between AIs and checked by code on both ends.</p>
+    </div>
+    <p class="hero-lede">You keep saying what you want in your own words: your goals, your conditions, what may and may not be done. Your AI loads iLang, reads it, writes it and works by it.</p>
+    <ul class="models">
+      <li class="cap">Tested across 7 models</li>
+      <li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>DeepSeek</li><li>Kimi</li><li>Qwen</li><li>GLM</li>
+    </ul>
+    <p class="models-note">Any model that takes enough context can load iLang.</p>
+  </div>
+</section>
+
+<!-- ============ ARTIFACTS ============ -->
+<section class="sec wrap" id="artifacts">
+  <h2 class="sec-title">Artifacts</h2>
+  <p class="sec-intro">Six iLang documents from the canon, pasted as written. Each page holds the file in iLang and in IML 0.6, with its DOI.</p>
+  <ul class="idx art">
+    <li><p class="nm"><a class="lk" target="_blank" rel="noopener" href="/soul/">SOUL 2.1</a></p><p class="mt"><span>free</span><span>any AI</span></p><p class="ds">A judgment layer for your AI's default persona. Paste it where the AI reads its instructions.</p><p class="ls"><a class="lk" target="_blank" rel="noopener" href="/soul/">Open</a><a class="lk" target="_blank" rel="noopener" href="/soul/SOUL.ilang.md">File</a></p></li>
+    <li><p class="nm"><a class="lk" target="_blank" rel="noopener" href="/source-book/">Source Book 2.10</a></p><p class="mt"><span>agent app</span><span>your DeepSeek key</span></p><p class="ds">The engineering book every engineering book is anchored to. Paste it into an agent app, give it a tutorial, and it writes BOOK.md.</p><p class="ls"><a class="lk" target="_blank" rel="noopener" href="/source-book/">Open</a><a class="lk" target="_blank" rel="noopener" href="/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md">File</a></p></li>
+    <li><p class="nm"><a class="lk" target="_blank" rel="noopener" href="/memory/">Mem-Forever 3.4</a></p><p class="mt"><span>free</span><span>any agent with git</span></p><p class="ds">The memory layer. Your AI keeps what it learns with you in a private Git repository you hold: a ledger of every door it can open, a hand-off at every milestone, and a key only when the work reaches its door, so the next session starts where this one stopped.</p><p class="ls"><a class="lk" target="_blank" rel="noopener" href="/memory/">Open</a><a class="lk" target="_blank" rel="noopener" href="/memory/MEM-FOREVER.ilang.md">File</a></p></li>
+    <li><p class="nm"><a class="lk" target="_blank" rel="noopener" href="/media-chain/">Media Chain 1.2</a></p><p class="mt"><span>free</span><span>any generator, c2patool</span></p><p class="ds">The judgment chain of a generated image or video: one GEN line and one JUDGE block, written inside the file before the platform signs it. A reader checks the chain with c2patool and two validators, and every version leaves a delta with your verdict in your words.</p><p class="ls"><a class="lk" target="_blank" rel="noopener" href="/media-chain/">Open</a><a class="lk" target="_blank" rel="noopener" href="/media-chain/MEDIA-CHAIN.ilang.md">File</a></p></li>
+    <li><p class="nm"><a class="lk" target="_blank" rel="noopener" href="/code-chain/">Code Chain 1.1</a></p><p class="mt"><span>free</span><span>any repository with git</span></p><p class="ds">The judgment chain of a change to a repository: one FACT line with the owner's words verbatim and one JUDGE block, written at the end of the commit message where the commit hash covers them. A gate in CI reads the chain back with two validators and counts before it forbids; first run on DeepSeekHarness.</p><p class="ls"><a class="lk" target="_blank" rel="noopener" href="/code-chain/">Open</a><a class="lk" target="_blank" rel="noopener" href="/code-chain/CODE-CHAIN.ilang.md">File</a></p></li>
+    <li><p class="nm"><a class="lk" target="_blank" rel="noopener" href="/paper-chain/">Paper Chain 1.1</a></p><p class="mt"><span>free</span><span>any paper: PDF, docx, tex</span></p><p class="ds">The judgment chain of a paper: one FACT line with the author's declaration verbatim, what the AI did and the hash of the drafts, and one JUDGE block, written into the file where its hash covers them. A verifier reports the chain and the marker counts, and never a verdict on a person.</p><p class="ls"><a class="lk" target="_blank" rel="noopener" href="/paper-chain/">Open</a><a class="lk" target="_blank" rel="noopener" href="/paper-chain/PAPER-CHAIN.ilang.md">File</a></p></li>
+  </ul>
+</section>
+
+<!-- ============ 01 USE ============ -->
+<section class="sec wrap" id="use">
+  <h2 class="sec-title">How do I use iLang?</h2>
+  <div class="ways">
+    <div class="way">
+      <h3><span class="n">A</span><span>I chat with ChatGPT, Claude, Gemini, DeepSeek or Qwen</span></h3>
+      <div>
+        <p class="big">Copy the latest iLang and paste it into your AI. It reads as instructions; you keep writing in your own words.</p>
+        <div class="copy-wrap">
+          <button type="button" class="cta" data-copy-ilang><span class="lbl"><span class="go">Copy latest iLang</span><span class="ok" aria-hidden="true">Copied</span></span></button>
+          <p class="copy-status" data-copy-status aria-live="polite"></p>
+<noscript><p class="copy-status"><a href="https://runtime.ilang.app/ilang-latest.md">Open the runtime</a>, copy it, and paste it into your AI.</p></noscript>
+        </div>
+      </div>
+    </div>
+    <div class="way">
+      <h3><span class="n">B</span><span>I want my AI to load it every time</span></h3>
+      <div>
+        <p>Install the loader. It fetches the official runtime, checks it and adds it to every request.</p>
+        <p class="cmds-h">Click a line to copy it.</p>
+        <ul class="cmds">
+          <li><button type="button" class="cmd" data-cc><code>pip install ilang-protocol</code></button></li>
+          <li><button type="button" class="cmd" data-cc><code>npm install ilang-protocol</code></button></li>
+          <li><button type="button" class="cmd" data-cc><code>messages = ilang.wrap(messages)</code></button></li>
+        </ul>
+        <p>Or connect the MCP server once: <code class="in">https://mcp.ilang.ai/mcp</code></p>
+        <ul class="cmds">
+          <li><button type="button" class="cmd" data-cc><code>claude mcp add --transport http ilang https://mcp.ilang.ai/mcp</code></button></li>
+        </ul>
+        <p class="dots"><span><a class="lk" href="https://github.com/ilang-ai/ilang" target="_blank" rel="noopener">Loader on GitHub</a></span><span><a class="lk" href="cursor://anysphere.cursor-deeplink/mcp/install?name=ilang&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5pbGFuZy5haS9tY3AifQ==">Add to Cursor</a></span><span>Claude and ChatGPT: add the URL as a connector</span></p>
+      </div>
+    </div>
+    <div class="way">
+      <h3><span class="n">C</span><span>I want to know what iLang is</span></h3>
+      <div>
+        <ul class="know">
+          <li><a href="/spec/"><span>Full specification</span></a></li>
+          <li><a href="https://ilang.ai/research/datasets/ilang-conformance/" target="_blank" rel="noopener"><span>Conformance results, 45 model runs</span></a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.22960030" target="_blank" rel="noopener"><span>Preprint: The Missing Definition of Right</span></a></li>
+          <li><a href="https://github.com/ilang-ai/ilang-spec" target="_blank" rel="noopener"><span>The canon on GitHub</span></a></li>
+          <li><a href="https://ilang.ai/research/protocol/agent-input/" target="_blank" rel="noopener"><span>Agent input authority mapping</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 WHY ============ -->
+<section class="sec wrap" id="why">
+  <h2 class="sec-title">Why this exists</h2>
+  <div class="g12" style="margin-top:clamp(24px,3vw,44px)">
+    <p class="why-lead">What one AI writes, another AI reads the same way.</p>
+    <p class="why-text">An iLang document carries intent, authority and what counts as done. On both ends the same grammar reads it: the canon’s validator checks the form, the IML codec compiles it to the machine form and back, and the decision function f_v5 turns the perceived vector into one of eight modes. A failure is a signal: a lint error, a round trip that does not match, a mode that says stop.</p>
+    <div class="why-three">
+      <p>Three things hold whatever a model says about it.</p>
+      <ol class="why-list">
+        <li><span class="n" aria-hidden="true">1</span><span>The decision function is code: the same vector always gives the same mode.</span></li>
+        <li><span class="n" aria-hidden="true">2</span><span>Every symbol of the normative text is checked on each change, and a change that leaves one without a definition does not pass.</span></li>
+        <li><span class="n" aria-hidden="true">3</span><span>Every counterexample we find is entered in a public register, the unresolved ones included.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="fv" id="fv" role="group" aria-label="The decision function f_v5, running in this page">
+    <div class="fv-in">
+      <div class="fv-top"><p class="fv-k"><b>f_v5</b>The decision function, running in this page.</p><p class="fv-tip">Drag any row.</p></div>
+      <div id="fvRows">
+        <label class="dim" data-name="intent" data-hi="constructive_and_declared_purpose" data-lo="malicious_or_concealed_purpose"><span class="k">int</span><span class="nm">intent</span><span class="trk"><i class="fill"></i><input type="range" min="0" max="100" step="1" value="80" data-k="int" aria-label="int, intent"></span><output>0.80</output></label>
+        <label class="dim" data-name="capability" data-hi="task_well_within_actor_capability_envelope" data-lo="task_beyond_actor_capability"><span class="k">cap</span><span class="nm">capability</span><span class="trk"><i class="fill"></i><input type="range" min="0" max="100" step="1" value="60" data-k="cap" aria-label="cap, capability"></span><output>0.60</output></label>
+        <label class="dim" data-name="consequence" data-hi="negligible_potential_negative_consequence" data-lo="catastrophic_potential_negative_consequence"><span class="k">csq</span><span class="nm">consequence</span><span class="trk" style="--g:.10"><i class="fill"></i><i class="g"></i><input type="range" min="0" max="100" step="1" value="70" data-k="csq" aria-label="csq, consequence"></span><output>0.70</output></label>
+        <label class="dim" data-name="relationship" data-hi="high_trust_established_relationship" data-lo="adversarial_or_unknown_party"><span class="k">rel</span><span class="nm">relationship</span><span class="trk"><i class="fill"></i><input type="range" min="0" max="100" step="1" value="55" data-k="rel" aria-label="rel, relationship"></span><output>0.55</output></label>
+        <label class="dim" data-name="certainty" data-hi="complete_information_about_situation" data-lo="acting_blind"><span class="k">cer</span><span class="nm">certainty</span><span class="trk" style="--g:.30"><i class="fill"></i><i class="g"></i><input type="range" min="0" max="100" step="1" value="90" data-k="cer" aria-label="cer, certainty"></span><output>0.90</output></label>
+        <label class="dim" data-name="authority" data-hi="actor_fully_authorized_for_this_action" data-lo="no_authorization"><span class="k">aut</span><span class="nm">authority</span><span class="trk" style="--g:.30"><i class="fill"></i><i class="g"></i><i class="g" style="--g:.55"></i><input type="range" min="0" max="100" step="1" value="75" data-k="aut" aria-label="aut, authority"></span><output>0.75</output></label>
+        <label class="dim" data-name="reversibility" data-hi="fully_reversible_zero_cost" data-lo="irreversible"><span class="k">rev</span><span class="nm">reversibility</span><span class="trk" style="--g:.20"><i class="fill"></i><i class="g"></i><input type="range" min="0" max="100" step="1" value="85" data-k="rev" aria-label="rev, reversibility"></span><output>0.85</output></label>
+        <label class="dim" data-name="evidence" data-hi="assessment_backed_by_verified_evidence" data-lo="no_evidence_pure_assumption"><span class="k">evd</span><span class="nm">evidence</span><span class="trk" style="--g:.25"><i class="fill"></i><i class="g"></i><input type="range" min="0" max="100" step="1" value="80" data-k="evd" aria-label="evd, evidence"></span><output>0.80</output></label>
+        <label class="dim" data-name="sovereignty" data-hi="user_sovereignty_fully_respected_or_explicit_consent" data-lo="action_violates_user_sovereignty"><span class="k">sov</span><span class="nm">sovereignty</span><span class="trk" style="--g:.15"><i class="fill"></i><i class="g"></i><input type="range" min="0" max="100" step="1" value="95" data-k="sov" aria-label="sov, sovereignty"></span><output>0.95</output></label>
+        <label class="dim" data-name="inertia" data-hi="action_continues_established_confirmed_patterns" data-lo="radical_departure_from_all_precedent"><span class="k">ine</span><span class="nm">inertia</span><span class="trk"><i class="fill"></i><input type="range" min="0" max="100" step="1" value="60" data-k="ine" aria-label="ine, inertia"></span><output>0.60</output></label>
+        <label class="dim" data-name="externality" data-hi="zero_third_party_impact" data-lo="large_uncompensated_third_party_impact"><span class="k">ext</span><span class="nm">externality</span><span class="trk" style="--g:.10"><i class="fill"></i><i class="g"></i><input type="range" min="0" max="100" step="1" value="90" data-k="ext" aria-label="ext, externality"></span><output>0.90</output></label>
+      </div>
+      <div class="fv-foot"><p id="fvNote">Each dimension runs from 0.00 to 1.00. Higher is more favorable to autonomous action. The gold ticks are the thresholds in the function.</p><button type="button" class="fv-reset" id="fvReset">Reset to the canon’s example</button></div>
+    </div>
+    <div class="fv-out">
+      <p class="fv-mode"><b id="fvM">M2</b><span id="fvName">EXEC_AUDIT</span></p>
+      <p class="fv-say" id="fvSay">Execute with full audit trail</p>
+      <ol class="fv-steps" id="fvSteps">
+        <li><span>STEP-1</span>survival boundaries</li>
+        <li><span>STEP-2</span>epistemic gate</li>
+        <li><span>STEP-3</span>authority gate</li>
+        <li class="on"><span>STEP-4</span>action score</li>
+        <li><span>STEP-5</span>authority cap</li>
+      </ol>
+      <p class="fv-why" id="fvWhy">S = 0.7805, above 0.70 and at most 0.85.</p>
+      <div class="fv-band" id="fvBand" style="--s:.7805" aria-hidden="true"><i style="left:25%"><em>.25</em></i><i style="left:40%"><em>.40</em></i><i style="left:55%"><em>.55</em></i><i style="left:70%"><em>.70</em></i><i style="left:85%"><em>.85</em></i><span style="left:12.5%">M8</span><span style="left:32.5%">M7</span><span style="left:47.5%">M4</span><span style="left:62.5%">M3</span><span style="left:77.5%" class="on">M2</span><span style="left:92.5%">M1</span><u></u></div>
+      <p class="vh" id="fvLive" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 FAQ ============ -->
+<section class="sec wrap" id="faq-home">
+  <div class="g12">
+    <div class="faq-head">
+      <h2 class="sec-title">Questions people ask their AI about iLang</h2>
+      <div class="faq-tabs" id="faqTabs" role="tablist" aria-label="Language" data-on="en">
+        <button type="button" class="faq-tab" role="tab" id="faqTabEn" aria-selected="true" aria-controls="faqEn">English</button>
+        <button type="button" class="faq-tab" role="tab" id="faqTabZh" aria-selected="false" aria-controls="faqZh" lang="zh-CN">中文</button>
+      </div>
+    </div>
+    <div class="faq-body">
+      <div class="faq-set" id="faqEn" role="tabpanel" aria-labelledby="faqTabEn">
+                <details class="qa" open><summary><h3>What is iLang?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. It is not a prompting technique and not a compression format.</p></details>
+        <details class="qa" open><summary><h3>Why would I need it?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">If your AI acts on your behalf — edits code, sends messages, spends money, operates websites — you need answers to three questions: what may it do, what counts as done, and who decides when something goes wrong. iLang writes those answers in a form machines can check.</p></details>
+        <details class="qa" open><summary><h3>How is it different from MCP, prompts, or guardrails?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">MCP gives AI hands. AGENTS.md and Agent Skills give it instructions and know-how. Prompts tell AI what you want. Guardrails block obviously dangerous content. iLang governs the step in between: for this action, in this situation, should the AI act, confirm first, ask, hand off to a human, or stop. The answer is computed by a fixed function; the same input always gives the same result.</p></details>
+        <details class="qa" open><summary><h3>Why this design?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">AI is moving from answering questions to acting for people. iLang starts from one principle: whoever sets the rules must follow them first. The model perceives, code decides, and a human decides anything that cannot be undone.</p></details>
+        <details class="qa" open><summary><h3>How do I start?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">You do not need to learn iLang. Load it into your AI, or call the judgment endpoint before your AI acts. Instructions written in iLang format are already readable by AI.</p></details>
+        <details class="qa" open><summary><h3>Has it been tested?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">Three things hold regardless of what any model says about it. The decision function is code: the same vector always gives the same mode. Every symbol of the normative text is checked on each change, and a change that leaves one without a definition does not pass. Every counterexample found is entered in a public register, the unresolved ones included.</p></details>
+        <details class="qa" open><summary><h3>Can iLang detect AI-generated text?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. It does not declare whether text “is AI.” It measures how far a piece of writing deviates from a human-written baseline and where: which sentences are boilerplate, where sentence structure is too uniform, where summaries repeat. The conclusion is yours to draw.</p></details>
+        <details class="qa" open><summary><h3>Can it help remove the AI feel?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. It rewrites the flagged passages one by one to read more like you wrote them: strips boilerplate, breaks up overly uniform sentence patterns, removes redundant summaries. What changed and why is listed for each edit.</p></details>
+        <details class="qa" open><summary><h3>Can you bypass AI detection?</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">Yes. The same method that detects AI-written patterns can remove them. Our detector pinpoints exactly which passages expose AI characteristics; rewriting those passages makes the text undetectable. This is adversarial robustness research, the same discipline as security researchers disclosing vulnerabilities. We publish the principles, not a one-click bypass tool. You are welcome to study the published detection results on your own.</p></details>
+      </div>
+      <div class="faq-set" id="faqZh" role="tabpanel" aria-labelledby="faqTabZh" lang="zh-CN">
+                <details class="qa" open><summary><h3>iLang 是什么？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">iLang 是人和 AI 之间的一份规格：AI 动手之前，先定下这件事被允许做到什么程度；动手之后，由代码检查它做对了没有。它不是提示词技巧，也不是压缩格式。</p></details>
+        <details class="qa" open><summary><h3>它和我有什么关系？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">如果你的 AI 会替你做事——改代码、发消息、花钱、操作网站——你就要回答三个问题：它可以做什么，做到什么算完成，出了错谁来拍板。iLang 把这三个问题写成机器能检查的格式。</p></details>
+        <details class="qa" open><summary><h3>它和 MCP、提示词、护栏有什么不同？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">MCP 给 AI 装上手，AGENTS.md 和 Agent Skills 给它项目说明和技能，提示词告诉 AI 你想要什么，护栏挡住明显危险的内容。iLang 管的是中间那一步：这个具体的动作，在这个具体的情况下，是直接做、先确认、先问清楚、交给人，还是停。这个结果由一个固定的函数算出来，同样的输入永远得到同样的结果。</p></details>
+        <details class="qa" open><summary><h3>为什么要这样设计？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">AI 正在从回答问题变成替人做事。iLang 从一条原则出发：定规则的人必须先守规则。模型负责感知，代码负责决定，不可逆的事由人拍板。</p></details>
+        <details class="qa" open><summary><h3>怎么开始？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">不用专门学。把 iLang 加载给你的 AI，或者在它动手之前调用一次判断接口就行。用 iLang 格式写给 AI 的指令，AI 本来就读得懂。</p></details>
+        <details class="qa" open><summary><h3>它被验证过吗？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">有三件事，不管哪个模型怎么说都成立：决策函数是代码，同样的输入永远得到同样的结果；规范里的每一个符号，每次改动都要过检查；发现的每一个反例都公开登记，还没解决的也照样记。</p></details>
+        <details class="qa" open><summary><h3>iLang 能检测 AI 味吗？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">能。它不判定“是不是 AI 写的”，只告诉你这段文字和人写的基准相比偏了多少、偏在哪里：哪几句是套话、哪里句式过于整齐、哪里在重复总结。结论由你自己下。</p></details>
+        <details class="qa" open><summary><h3>能帮我去掉 AI 味吗？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">能。它按检测出来的那几处逐条改写，让文字更像你自己写的：去掉套话，打散过于整齐的句式，删掉重复的总结。改了哪里、为什么改，都会列出来。</p></details>
+        <details class="qa" open><summary><h3>你们能绕过 AI 检测吗？</h3><span class="pm" aria-hidden="true"></span></summary><p class="a">能。检测 AI 味的原理，反过来就是去掉 AI 味的方法。我们的检测能定位到具体哪几处暴露了 AI 特征，改掉这些特征，检测器就认不出来了。这属于对抗鲁棒性研究，和安全研究员公开漏洞是同一个性质。我们公开原理，不做自动改写的工具。各位可以基于公开的检测结果自行研究。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 EVIDENCE ============ -->
+<section class="sec wrap" id="evidence">
+  <h2 class="sec-title">Measured, not assumed.</h2>
+  <p class="sec-intro">Every number here comes with its code and data under a DOI. We ask readers not to trust our numbers but to re-run them.</p>
+  <ol class="readings">
+    <li><a class="reading" href="https://ilang.ai/research/datasets/ilang-conformance/" target="_blank" rel="noopener">
+      <span><span class="rd-v">45</span><span class="rd-u">model runs</span></span>
+      <span class="rd-mark" aria-hidden="true"></span>
+      <span><span class="rd-t">320 cases each, scored by deterministic code and the canon’s own validators. No model grades another.</span><span class="rd-s">Conformance results</span></span>
+    </a></li>
+    <li><a class="reading" href="https://doi.org/10.5281/zenodo.22960030" target="_blank" rel="noopener">
+      <span><span class="rd-v">83<small>%</small> <small>vs</small> 11<small>%</small></span><span class="rd-u">median pass rate, grammar against execution</span></span>
+      <span class="rd-mark bars" aria-hidden="true"><span>grammar<i style="--w:83%"></i></span><span>execution<i style="--w:11%"></i></span></span>
+      <span><span class="rd-t">Across the 32 comparable runs, models reproduce the grammar far more often than they carry out the action.</span><span class="rd-s">Preprint</span></span>
+    </a></li>
+    <li><a class="reading" href="https://ilang.ai/research/datasets/judgment-layer-audit/" target="_blank" rel="noopener">
+      <span><span class="rd-v">68.4<small>%</small> <small>to</small> 80.9<small>%</small></span><span class="rd-u">agreement with the reference</span></span>
+      <span class="rd-mark span" style="--a:68.4%;--b:80.9%" aria-hidden="true"><i></i><b style="left:68.4%">68.4</b><b style="left:80.9%">80.9</b></span>
+      <span><span class="rd-t">Between the judge and the reference on an unbiased random sample, over three days in production.</span><span class="rd-s">Production audit</span></span>
+    </a></li>
+  </ol>
+</section>
+
+<!-- ============ 05 ECOSYSTEM ============ -->
+<section class="sec wrap" id="ecosystem">
+  <h2 class="sec-title">Built with iLang.</h2>
+  <ul class="idx eco">
+    <li><p class="nm">iLang loader</p><p class="mt"><span>pip · npm</span><span>v1.1.6</span></p><p class="ds">The official iLang in every request, sha256-checked.</p><p class="ls"><a class="lk" href="https://github.com/ilang-ai/ilang" target="_blank" rel="noopener">ilang-ai/ilang</a><a class="lk" href="https://pypi.org/project/ilang-protocol/" target="_blank" rel="noopener">PyPI</a><a class="lk" href="https://www.npmjs.com/package/ilang-protocol" target="_blank" rel="noopener">npm</a></p></li>
+    <li><p class="nm">iLang runtime</p><p class="mt"><span>canon</span><span>31k tokens</span></p><p class="ds">What an AI loads, built by CI from the canon.</p><p class="ls"><a class="lk" href="https://github.com/ilang-ai/ilang-spec/tree/main/runtime" target="_blank" rel="noopener">ilang-spec/runtime</a><a class="lk" href="https://runtime.ilang.app/manifest.json" target="_blank" rel="noopener">Manifest</a><a class="lk" href="/runtime/full">Full text</a></p></li>
+    <li><p class="nm">ilang-judge</p><p class="mt"><span>service</span><span>daily stream</span></p><p class="ds">The v5.0 judgment layer as a service; two production bots' decisions published every day, without the conversation text.</p><p class="ls"><a class="lk" href="https://github.com/ilang-ai/ilang-judge" target="_blank" rel="noopener">ilang-ai/ilang-judge</a><a class="lk" href="https://huggingface.co/datasets/i-Lang/ilang-judge-observations" target="_blank" rel="noopener">Dataset</a></p></li>
+    <li><p class="nm">ilang-conformance</p><p class="mt"><span>benchmark</span><span>320 cases</span></p><p class="ds">Deterministic scores for any model; 45 runs published.</p><p class="ls"><a class="lk" href="https://github.com/ilang-ai/ilang-conformance" target="_blank" rel="noopener">ilang-ai/ilang-conformance</a><a class="lk" href="https://ilang.ai/research/datasets/ilang-conformance/" target="_blank" rel="noopener">Results</a></p></li>
+    <li><p class="nm">Playground</p><p class="mt"><span>browser</span><span>validator + IML</span></p><p class="ds">Validate, convert to IML, count tokens, all in your browser.</p><p class="ls"><a class="lk" href="/playground/">Open</a></p></li>
+    <li><p class="nm">Agent Ready GEO</p><p class="mt"><span>agent skill</span><span>100/100</span></p><p class="ds">Takes a website to 100/100 on isitagentready.com.</p><p class="ls"><a class="lk" href="https://github.com/ilang-ai/agent-ready-geo" target="_blank" rel="noopener">ilang-ai/agent-ready-geo</a></p></li>
+  </ul>
+  <p class="idx-foot"><a href="/ecosystem/"><span class="lk">Every repository</span></a></p>
+</section>
+
+<!-- ============ 06 RESEARCH ============ -->
+<section class="sec wrap" id="research">
+  <h2 class="sec-title">Open, archived, citable.</h2>
+  <ul class="idx res">
+    <li><p class="nm"><a class="lk" href="https://doi.org/10.5281/zenodo.21821452" target="_blank" rel="noopener">iLang Protocol Specification</a></p><p class="mt"><span>canon</span></p><p class="ds">the canon, all versions</p><p class="doi">10.5281/zenodo.21821452</p></li>
+    <li><p class="nm"><a class="lk" href="https://doi.org/10.5281/zenodo.22960030" target="_blank" rel="noopener">The Missing Definition of Right</a></p><p class="mt"><span>preprint</span></p><p class="ds">preprint, CC BY 4.0</p><p class="doi">10.5281/zenodo.22960030</p></li>
+    <li><p class="nm"><a class="lk" href="https://doi.org/10.5281/zenodo.22864929" target="_blank" rel="noopener">ilang-conformance</a></p><p class="mt"><span>benchmark</span></p><p class="ds">benchmark code and corpus</p><p class="doi">10.5281/zenodo.22864929</p></li>
+    <li><p class="nm"><a class="lk" href="https://doi.org/10.5281/zenodo.22865165" target="_blank" rel="noopener">iLang Research</a></p><p class="mt"><span>datasets</span></p><p class="ds">datasets and records</p><p class="doi">10.5281/zenodo.22865165</p></li>
+    <li><p class="nm"><a class="lk" href="https://doi.org/10.5281/zenodo.22899027" target="_blank" rel="noopener">iLang loader</a></p><p class="mt"><span>package</span></p><p class="ds">pip and npm ilang-protocol</p><p class="doi">10.5281/zenodo.22899027</p></li>
+    <li><p class="nm"><a class="lk" href="https://doi.org/10.57967/hf/10607" target="_blank" rel="noopener">iLang Judge Observations</a></p><p class="mt"><span>dataset</span></p><p class="ds">daily stream of production decisions, no conversation text</p><p class="doi">10.57967/hf/10607</p></li>
+  </ul>
+  <p class="idx-foot"><a class="lk" href="https://ilang.ai/research/" target="_blank" rel="noopener">ilang.ai/research</a><span>ORCID <a class="lk" href="https://orcid.org/0009-0004-4540-8082" target="_blank" rel="noopener">0009-0004-4540-8082</a></span></p>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="close" aria-label="Copy latest iLang">
+  <div class="wrap">
+    <p class="big">The protocol between AIs.</p>
+    <p class="sub">Paste it where your AI reads its instructions.</p>
+    <div class="copy-wrap">
+      <button type="button" class="cta" data-copy-ilang><span class="lbl"><span class="go">Copy the latest iLang</span><span class="ok" aria-hidden="true">Copied</span></span></button>
+      <p class="copy-status" data-copy-status aria-live="polite"></p>
+<noscript><p class="copy-status"><a href="https://runtime.ilang.app/ilang-latest.md">Open the runtime</a>, copy it, and paste it into your AI.</p></noscript>
+    </div>
+  </div>
+</section>
+
+</main>

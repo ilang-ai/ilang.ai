@@ -1,0 +1,62 @@
+<title>Code Chain 1.1: the judgment chain of a change to a repository, inside the commit | iLang</title>
+<meta name="description" content="Code Chain 1.1: one FACT line with the owner's words verbatim and one JUDGE block, stored verbatim at the end of the commit message under the label ai.ilang.chain, so the commit hash covers the chain and a gate reads it back from git log. In iLang and IML 0.6.">
+<meta property="og:title" content="iLang Code Chain 1.1">
+<meta property="og:description" content="The provenance layer of iLang for a change to a repository. The request and the judgment travel at the end of the commit message; a gate reads them back from git log with two validators. iLang and IML 0.6 forms, each line explained.">
+<meta property="og:url" content="https://ilang.ai/code-chain/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ilang.ai/og/ilang-og-v1-2026-12-11.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ilang.ai/code-chain/">
+<meta name="citation_title" content="iLang Code Chain 1.1: the judgment chain of a change to a repository">
+<meta name="citation_author" content="iLang Inc.">
+<meta name="citation_publication_date" content="2026/12/06">
+<meta name="citation_doi" content="10.5281/zenodo.24890077">
+<meta name="citation_publisher" content="iLang Inc.">
+<meta name="citation_language" content="en">
+<meta name="citation_fulltext_html_url" content="https://ilang.ai/code-chain/">
+<meta name="citation_abstract_html_url" content="https://ilang.ai/code-chain/">
+<link rel="alternate" type="text/markdown" href="/code-chain/index.md">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"iLang Code Chain 1.1","alternateName":"Code Chain 1.1","version":"1.1","datePublished":"2026-11-19","dateModified":"2026-12-06","inLanguage":"en","description":"The provenance layer of iLang for a change to a repository, written in iLang: the FACT line that carries the owner's words verbatim and the change in one clause, and the JUDGE block that allowed the act, are stored verbatim at the end of the commit message under the label ai.ilang.chain, where the commit hash covers them and a signed commit binds them to a key; a gate reads them back from git log with the canon's two validators and counts before it forbids. Shipped as an iLang document and as its IML 0.6 form; first run on DeepSeekHarness.","programmingLanguage":"iLang","license":"https://opensource.org/licenses/MIT","url":"https://ilang.ai/code-chain/","codeRepository":"https://github.com/ilang-ai/ilang-spec/tree/main/products/code-chain","identifier":"10.5281/zenodo.24384598","isPartOf":{"@type":"SoftwareSourceCode","name":"iLang Protocol Specification","codeRepository":"https://github.com/ilang-ai/ilang-spec","identifier":"10.5281/zenodo.21821452"},"author":{"@id":"https://ilang.ai/#organization"},"publisher":{"@type":"Organization","name":"iLang Inc.","url":"https://ilang.ai"},"encoding":[{"@type":"MediaObject","name":"CODE-CHAIN.ilang.md","encodingFormat":"text/markdown","contentUrl":"https://ilang.ai/code-chain/CODE-CHAIN.ilang.md","sha256":"f3843c63cb7124ec376655b82f50b4e4988a97670895710513034858a6a9dd51"},{"@type":"MediaObject","name":"CODE-CHAIN.iml","encodingFormat":"text/plain","contentUrl":"https://ilang.ai/code-chain/CODE-CHAIN.iml","sha256":"79e86a48725b8c74fc787c0fb5b3130bf0f1d7c5ce02f3b1903fe229d798edb2"}]}</script>
+
+<style>
+.soul-labels{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:clamp(18px,2.4vw,30px);font-family:var(--f-num);font-size:.8rem;letter-spacing:.02em;color:var(--ink-3)}
+.soul-labels b{font-weight:500;color:var(--seal-text)}
+.soul-labels a{text-transform:none;letter-spacing:0;font-family:var(--f-sans);font-size:.92rem;color:var(--ink)}
+.soul-win{margin-top:0}
+.content .soul-win pre{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;line-height:1.7}
+.content .soul-win pre code{white-space:inherit;overflow-wrap:anywhere;word-break:break-word}
+.soul-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--ink-3);margin:-14px 0 0}
+.soul-meta code{font-family:var(--f-mono);font-size:.78rem;background:none;padding:0;color:var(--ink-2)}
+.soul-meta a{font-family:var(--f-sans);letter-spacing:0;font-size:.86rem}
+.content .soul-copy-fallback{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+/* where to paste it: a term and its line, one hairline between rows */
+.content .soul-paste{margin:0 0 20px;max-width:46em}
+.soul-paste>div{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr);column-gap:24px;padding:14px 0;border-bottom:1px solid var(--rule-soft)}
+.soul-paste>div:first-child{padding-top:2px}
+.soul-paste dt{font-weight:650;color:var(--ink);line-height:1.6}
+.soul-paste dd{margin:0;color:var(--ink-2);line-height:1.65}
+/* line by line: the number in the gutter, the line as written, then what it makes the AI do */
+.content .soul-lines{list-style:none;margin:0;padding:0;max-width:none;counter-reset:none;border-top:1px solid var(--rule)}
+.content .soul-lines li p{max-width:31em}
+.content .soul-next{margin-top:clamp(28px,4vw,56px);padding-top:18px;border-top:1px solid var(--rule);max-width:31em}
+.content .fb{max-width:31em}
+.content .soul-lines li{margin:0;padding:17px 0 19px;display:grid;grid-template-columns:2.4rem minmax(0,1fr);column-gap:12px;scroll-margin-top:calc(var(--nav-h) + 20px)}
+.content .soul-lines li:first-child{padding-top:2px}
+.soul-lines .ln{grid-row:1/3;font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--seal-text);padding-top:5px;transition:color .25s}
+.content .soul-lines code{display:block;background:none;padding:0;border-radius:0;font-size:.78rem;line-height:1.65;color:var(--ink-3);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;transition:color .25s}
+.content .soul-lines p{margin:7px 0 0;max-width:46em;color:var(--ink);font-size:1.02rem;line-height:1.65}
+.soul-lines li:hover .ln,.soul-lines li:hover code{color:var(--ink-2)}
+.soul-lines li:hover .ln{color:var(--ink)}
+.anim .soul-lines li:target{animation:mark 1.8s var(--ease)}
+@media (max-width:640px){.soul-paste>div{grid-template-columns:1fr;row-gap:4px}.content .soul-lines li{grid-template-columns:2rem minmax(0,1fr)}}
+.content .soul-demo{margin:0 0 22px;max-width:46em}
+.soul-demo img{display:block;width:min(100%,256px);height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.soul-demo figcaption{font-family:var(--f-num);font-size:.78rem;letter-spacing:.02em;color:var(--ink-3);margin-top:9px;line-height:1.6}
+.soul-demo figcaption code{font-family:var(--f-mono);font-size:.76rem;background:none;padding:0;color:var(--ink-2)}
+.content .soul-acc{list-style:none;margin:0 0 20px;padding:0;max-width:46em;border-top:1px solid var(--rule-soft)}
+.soul-acc li{display:grid;grid-template-columns:5.5em minmax(0,1fr);column-gap:18px;padding:11px 0;border-bottom:1px solid var(--rule-soft);line-height:1.6}
+.soul-acc b{font-family:var(--f-num);font-weight:500;font-size:.8rem;letter-spacing:.02em;color:var(--seal-text);padding-top:3px}
+@media (max-width:640px){.soul-acc li{grid-template-columns:1fr;row-gap:2px}}
+</style>

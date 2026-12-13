@@ -1,0 +1,46 @@
+---
+// ilang.ai v5: the shell every page gets. The page brings its own head (title, description, Open Graph, canonical,
+// JSON-LD, its own styles) and its own <main>, both byte for byte from the hand-written page; the shell adds what
+// every page shares: the tag, the fonts, the navigation, the footer and the site script.
+import "@/styles/global.css";
+import Navigation from "@/components/Navigation.astro";
+import Footer from "@/components/Footer.astro";
+interface Props { head?: string; tail?: string; nav?: string; lang?: string; home?: boolean }
+const { head = "", tail = "", nav = "", lang = "en", home = false } = Astro.props;
+---
+<html lang={lang} class="no-js">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-X32B7WW8Q9"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X32B7WW8Q9');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<Fragment set:html={head} />
+<link rel="icon" href="/ilang-logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/ilang-favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f6f1">
+<script is:inline>
+// Before first paint: mark that scripts run, and let the page move unless the reader asked for less motion. If the
+// rest of the scripts never arrive, motion is switched off again.
+(function(){var d=document.documentElement,c=d.classList;c.remove('no-js');c.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('anim');window.__ilangSafe=setTimeout(function(){c.remove('anim')},3000)}}catch(e){}})();
+</script>
+</head>
+<body class:list={[home && "home"]}>
+<a class="skip" href="#main">Skip to content</a>
+<Navigation current={nav} />
+<slot />
+<Footer home={home} />
+<script is:inline src="/assets/site.js?v=5.0.0"></script>
+<Fragment set:html={tail} />
+</body>
+</html>

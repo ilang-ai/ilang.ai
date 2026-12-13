@@ -1,0 +1,44 @@
+<main id="main">
+<section class="page-hero"><div class="container" data-path="ilang.ai / ai-see">
+<h1>AI See</h1>
+<p class="sub">Web-to-markdown proxy for AI. Prepend i.ilang.ai/ to any URL. AI reads the page. No installation, no API key.</p>
+</div></section>
+
+<section class="content"><div class="container">
+
+<h2>Give any AI eyes</h2>
+<p>AI models cannot browse the web. They work only with text in their context window. AI See converts any web page into clean, structured markdown that AI can read and reason about.</p>
+
+<h3>How it works</h3>
+<pre style="background:var(--code-bg);color:var(--code-text);padding:20px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6"><code>https://i.ilang.ai/example.com</code></pre>
+
+<p>Prepend <code>i.ilang.ai/</code> to any URL. AI See fetches the page, strips navigation, ads, and scripts, and returns clean markdown. Paste the result into any AI conversation.</p>
+
+<h2>Use cases</h2>
+<table>
+<tr><th>Scenario</th><th>Without AI See</th><th>With AI See</th></tr>
+<tr><td>Research a competitor's landing page</td><td>Copy-paste messy HTML, lose formatting</td><td>Clean markdown with structure preserved</td></tr>
+<tr><td>Analyze documentation</td><td>Screenshot + describe to AI</td><td>Full text, headings, code blocks intact</td></tr>
+<tr><td>Compare two web pages</td><td>Open two tabs, manually summarize</td><td>Feed both markdown outputs to AI</td></tr>
+<tr><td>Monitor page changes</td><td>Manual diff</td><td>Fetch both versions, ask AI to diff</td></tr>
+</table>
+
+<h2>Works with any AI</h2>
+<p>AI See outputs standard markdown. Use it with ChatGPT, Claude, Gemini, DeepSeek, Kimi, or any model that accepts text input. No API key required. No installation.</p>
+
+<h2>In I-Lang syntax</h2>
+<pre style="background:var(--code-bg);color:var(--code-text);padding:20px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6"><code>[READ:@SRC|path=https://i.ilang.ai/example.com]
+=>[SCAN|for=pricing,features]
+=>[FMT|fmt=md]
+=>[OUT]</code></pre>
+
+<h2>Try it now</h2>
+<p>Replace <code>example.com</code> with any URL:</p>
+<pre style="background:var(--bg-2);padding:20px;border-radius:8px;overflow-x:auto;font-size:16px"><code>https://i.ilang.ai/<strong>your-url-here</strong></code></pre>
+
+<p>Then paste the output into your AI conversation.</p>
+
+<p style="margin-top:40px"><a href="/" style="color:var(--accent);font-weight:600">Learn more about I-Lang →</a></p>
+
+</div></section>
+</main>

@@ -1,0 +1,88 @@
+<section class="page-hero"><div class="container" data-path="ilang.ai / playground">
+<h1>iLang Playground</h1>
+<p class="sub">Convert iLang operation chains to IML and back, validate iLang documents, read any iLang line by line in English or Chinese, and count tokens. Everything runs in this page.</p>
+<div class="versions">
+  <span class="pill">IML 0.6.2 codec, ported</span>
+  <span class="pill">canon grammar validator, ilang-spec c7ae253, ported</span>
+  <span class="pill">reader: canon body forms B1 to B8, the dictionary of this site, f_v5 as frozen</span>
+  <span class="pill">cl100k_base tokenizer</span>
+</div>
+</div></section>
+
+<main id="main" class="container">
+<div class="tabs" role="tablist" aria-label="Playground tools">
+  <button class="tab" role="tab" id="t-convert" aria-controls="p-convert" aria-selected="true">Convert</button>
+  <button class="tab" role="tab" id="t-validate" aria-controls="p-validate" aria-selected="false" tabindex="-1">Validate</button>
+  <button class="tab" role="tab" id="t-read" aria-controls="p-read" aria-selected="false" tabindex="-1">Read</button>
+  <button class="tab" role="tab" id="t-count" aria-controls="p-count" aria-selected="false" tabindex="-1">Count</button>
+</div>
+
+<section class="panel" id="p-convert" role="tabpanel" aria-labelledby="t-convert">
+  <p class="lead">Write iLang operation chains, one per line, and read the IML beside them; edit the IML and the iLang follows. The conversion is exact: whatever converts comes back unchanged. Chains only: documents with declarations are converted by the <a href="https://github.com/ilang-ai/iml-protocol" target="_blank" rel="noopener">reference codec</a>.</p>
+  <div class="toolbar">
+    <label for="c-example">Example <select id="c-example"></select></label>
+    <label><input type="checkbox" id="c-doc"> Document form (one header for all chains)</label>
+  </div>
+  <div class="grid2">
+    <div class="pane">
+      <div class="pane-head"><h2><label for="c-ilang">iLang</label></h2><button class="btn" data-copy="c-ilang">Copy</button></div>
+      <textarea id="c-ilang" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="msg" id="c-ilang-msg" role="status" aria-live="polite"></div>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><h2><label for="c-iml">IML 0.6</label></h2><button class="btn" data-copy="c-iml">Copy</button></div>
+      <textarea id="c-iml" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="msg" id="c-iml-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="table-wrap"><table class="counts" aria-label="Size of the two texts">
+    <thead><tr><th>Text</th><th>cl100k_base tokens</th><th>UTF-8 bytes</th><th>Characters</th></tr></thead>
+    <tbody><tr><td>iLang</td><td id="c-t1">…</td><td id="c-b1">0</td><td id="c-n1">0</td></tr>
+    <tr><td>IML</td><td id="c-t2">…</td><td id="c-b2">0</td><td id="c-n2">0</td></tr></tbody>
+  </table></div>
+  <p class="note">Every IML message starts with its version and registry digest, <code>#iml/0.6/ba5fde00dd69</code>, which is 15 cl100k_base tokens. For a single chain the IML message is therefore usually longer than the iLang line; the document form carries the header once for all chains. Measured figures for the full corpora are in the <a href="https://github.com/ilang-ai/iml-protocol/tree/main/measurements" target="_blank" rel="noopener">IML measurement reports</a>.</p>
+</section>
+
+<section class="panel" id="p-validate" role="tabpanel" aria-labelledby="t-validate" hidden>
+  <p class="lead">Paste an iLang document, such as an agent's SOUL file, and read what the canon grammar validator reports. A text whose first line is <code>::ILANG::v5.0</code> is read as a raw iLang document; any other text is read as Markdown, and its iLang lines and fenced blocks are checked.</p>
+  <div class="toolbar"><label for="v-example">Example <select id="v-example"></select></label></div>
+  <label for="v-in" class="sr-only">iLang document</label>
+  <textarea id="v-in" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="::ILANG::v5.0&#10;::GENE{verify_first|conf:confirmed|scope:global}&#10;  T:check_before_execute"></textarea>
+  <div class="summary" id="v-summary" aria-live="polite"></div>
+  <div class="stats" id="v-stats"></div>
+  <ul class="findings" id="v-findings"><li class="empty">Nothing to check yet.</li></ul>
+</section>
+
+<section class="panel" id="p-read" role="tabpanel" aria-labelledby="t-read" hidden>
+  <p class="lead">Paste any iLang and read it line by line: what each declaration is, what a <code>T:</code> line does and an <code>A:</code> line forbids, where a boundary stops, what a chain does step by step, and the mode a judgment vector resolves to under <code>f_v5</code>. The reading says what the line does; the line stays the instruction. Nothing is turned into a prompt.</p>
+  <div class="toolbar">
+    <label for="r-example">Example <select id="r-example"></select></label>
+    <div class="seg" role="group" aria-label="Language of the reading">
+      <button type="button" class="seg-b" id="r-en" aria-pressed="true">English</button>
+      <button type="button" class="seg-b" id="r-zh" aria-pressed="false" lang="zh">中文</button>
+    </div>
+  </div>
+  <label for="r-in" class="sr-only">iLang text</label>
+  <textarea id="r-in" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="::ILANG::v5.0&#10;::GENE{verify_first|conf:confirmed|scope:global}&#10;  T:check_before_execute&#10;  A:blind_execution⇒fatal"></textarea>
+  <div class="summary" id="r-summary" aria-live="polite"></div>
+  <ol class="reading" id="r-out" aria-label="The reading, line by line"><li class="rl empty">Nothing to read yet.</li></ol>
+  <p class="note">Every reading comes from a rule and an entry: the line forms of the <a href="/spec/">canon</a> (§1.2, B1 to B8; §1.6 and §1.7) and the <a href="/dictionary/">dictionary</a> of this site (<code>/ai/data.json</code>). A vector is run through <code>f_v5</code> exactly as Part II §3 freezes it. No model is called, so the same text always reads the same way.</p>
+</section>
+
+<section class="panel" id="p-count" role="tabpanel" aria-labelledby="t-count" hidden>
+  <p class="lead">Put any two texts side by side, for example an instruction written in prose and the same instruction in iLang, and compare their sizes. Nothing is translated here: you supply both texts.</p>
+  <div class="grid2">
+    <div class="pane"><div class="pane-head"><h2><label for="n-a">Text A</label></h2></div><textarea id="n-a" spellcheck="false">Read the file at /data.csv, filter rows where score > 80, sort by date</textarea></div>
+    <div class="pane"><div class="pane-head"><h2><label for="n-b">Text B</label></h2></div><textarea id="n-b" spellcheck="false">[READ:@SRC|path=/data.csv]=>[FILT|whr=score>80]=>[SORT|srt=date]=>[Ω]</textarea></div>
+  </div>
+  <div class="table-wrap"><table class="counts" aria-label="Size of text A and text B">
+    <thead><tr><th>Text</th><th>cl100k_base tokens</th><th>UTF-8 bytes</th><th>Characters</th></tr></thead>
+    <tbody><tr><td>A</td><td id="n-t1">…</td><td id="n-b1">0</td><td id="n-n1">0</td></tr>
+    <tr><td>B</td><td id="n-t2">…</td><td id="n-b2">0</td><td id="n-n2">0</td></tr>
+    <tr><td>B minus A</td><td id="n-t3">…</td><td id="n-b3">0</td><td id="n-n3">0</td></tr></tbody>
+  </table></div>
+  <p class="note">Tokens are counted with cl100k_base, the tokenizer of GPT-4 and GPT-3.5, loaded once from this site (about 1.7 MB). Other models use other tokenizers and count differently.</p>
+</section>
+
+<p class="privacy"><strong>Your input never leaves your browser.</strong> The converter, the validator, the reader and the tokenizer run in this page, and nothing you type is sent anywhere or stored. The tools and the tokenizer's vocabulary are loaded from ilang.ai; the site's Cloudflare Web Analytics counts page views, not what you type.</p>
+</main>

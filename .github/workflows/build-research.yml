@@ -1,8 +1,9 @@
-name: Build research (ilang-research into research/)
+name: Build research (ilang-research into public/research/)
 
 # research.ilang.ai moved to ilang.ai/research/ on 2026-12-10. This workflow clones the public repository
 # ilang-ai/ilang-research, builds it with Hugo for the base URL https://ilang.ai/research/ and commits the output
-# as the research/ directory of this site, which Cloudflare Pages serves as plain files. Nothing is proxied or
+# as the public/research/ directory of this site, which the Astro build copies to dist/research/ unchanged and
+# Cloudflare Pages serves as plain files. Nothing is proxied or
 # redirected on the way. It runs every 15 minutes and on demand, needs no secret beyond GITHUB_TOKEN, and does
 # nothing when .github/research-source already names the commit it would build.
 
@@ -40,7 +41,7 @@ jobs:
         run: |
           have=$(cat .github/research-source 2>/dev/null || true)
           if [ "$have" = "$SHA" ]; then
-            echo "research/ is already built from $SHA"
+            echo "public/research/ is already built from $SHA"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "source moved from ${have:-nothing} to $SHA"
@@ -66,18 +67,18 @@ jobs:
             exit 1
           fi
 
-      - name: Replace research/ and commit
+      - name: Replace public/research/ and commit
         if: steps.gate.outputs.changed == 'true'
         env:
           SHA: ${{ steps.src.outputs.sha }}
         run: |
-          rsync -a --delete "$RUNNER_TEMP/public/" research/
+          rsync -a --delete "$RUNNER_TEMP/public/" public/research/
           echo "$SHA" > .github/research-source
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A research .github/research-source
+          git add -A public/research .github/research-source
           if git diff --cached --quiet; then
-            echo "research/ unchanged; nothing to commit"
+            echo "public/research/ unchanged; nothing to commit"
             exit 0
           fi
           git commit -m "ci: rebuild research output (ilang-research ${SHA:0:7})"

@@ -1,0 +1,3 @@
+<script>
+(function(){var b=document.getElementById('btnCopyBrief');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('briefText').textContent;var done=function(){b.textContent='已复制';b.classList.add('copied');setTimeout(function(){b.textContent='复制';b.classList.remove('copied');},1800);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('briefText'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(e){}s.removeAllRanges();}});})();
+</script>

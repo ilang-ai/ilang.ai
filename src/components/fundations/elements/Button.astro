@@ -1,0 +1,123 @@
+---
+const {
+  variant,
+  size,
+  onlyIconSize,
+  iconOnly = false,
+  gap,
+  isLink = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const variantClass = {
+  default: [
+    "text-background",
+    "bg-linear-to-b from-foreground/85 to-foreground",
+    "shadow-button-default",
+    "hover:brightness-125",
+  ],
+  muted: [
+    "text-foreground",
+    "bg-linear-to-b from-background to-muted",
+    "shadow-button-muted",
+    "hover:brightness-97",
+  ],
+  none: [],
+};
+
+const sizeMap = {
+  xs: ["h-8", "px-3", "text-xs", "rounded-md"],
+  sm: ["h-9", "px-4", "text-sm", "rounded-md"],
+  base: ["h-10", "px-4", "text-base", "rounded-lg"],
+  md: ["h-11", "px-5", "text-md", "rounded-lg"],
+  lg: ["h-12", "px-5", "text-lg", "rounded-lg"],
+  xl: ["h-13", "px-6", "text-xl", "rounded-lg"],
+};
+
+const iconSizeMap = {
+  xs: ["size-8", "text-xs", "rounded-md"],
+  sm: ["size-9", "text-sm", "rounded-md"],
+  base: ["size-10", "text-base", "rounded-lg"],
+  md: ["size-11", "text-md", "rounded-lg"],
+  lg: ["size-12", "text-lg", "rounded-lg"],
+  xl: ["size-13", "text-xl", "rounded-lg"],
+};
+
+const gapMap = {
+  xs: ["gap-2"],
+  sm: ["gap-4"],
+  base: ["gap-8"],
+  md: ["gap-10"],
+  lg: ["gap-12"],
+};
+
+const baseClass = [
+  "flex",
+  "justify-center",
+  "text-center",
+  "font-medium",
+  "items-center",
+  "whitespace-nowrap",
+  "duration-200",
+  "ease-out",
+  "transition",
+  "active:scale-98",
+  "focus-visible:outline-none",
+  "focus-visible:ring-3",
+  "focus-visible:ring-accent/40",
+];
+
+const sizeKey = (iconOnly && onlyIconSize) || size || "base";
+const sizeClass = iconOnly
+  ? iconSizeMap[sizeKey] || []
+  : sizeMap[sizeKey] || [];
+const gapClass = !iconOnly && gap ? gapMap[gap] || [] : [];
+const additionalClasses = className ? className.split(" ") : [];
+---
+
+{
+  isLink ? (
+    <a
+      class:list={[
+        ...baseClass,
+        ...(variantClass[variant] || []),
+        ...sizeClass,
+        ...gapClass,
+        ...additionalClasses,
+      ]}
+      {...rest}
+    >
+      {iconOnly ? (
+        <slot name="icon" />
+      ) : (
+        <>
+          <slot name="left-icon" />
+          <slot />
+          <slot name="right-icon" />
+        </>
+      )}
+    </a>
+  ) : (
+    <button
+      class:list={[
+        ...baseClass,
+        ...(variantClass[variant] || []),
+        ...sizeClass,
+        ...gapClass,
+        ...additionalClasses,
+      ]}
+      {...rest}
+    >
+      {iconOnly ? (
+        <slot name="icon" />
+      ) : (
+        <>
+          <slot name="left-icon" />
+          <slot />
+          <slot name="right-icon" />
+        </>
+      )}
+    </button>
+  )
+}

@@ -1,0 +1,16 @@
+<script>
+// Copy: the exact text of the block, trailing newline included. The page is static; nothing is sent anywhere.
+(function(){
+  var fallback = document.createElement('textarea'); fallback.className = 'sb-copy-fallback'; fallback.setAttribute('aria-hidden', 'true'); fallback.tabIndex = -1;
+  document.body.appendChild(fallback);
+  function select(text){ fallback.value = text; fallback.focus(); fallback.select(); fallback.setSelectionRange(0, text.length); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} return ok; }
+  Array.prototype.forEach.call(document.querySelectorAll('.code-copy[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var text = document.getElementById(btn.getAttribute('data-copy')).textContent;
+      var done = function(ok){ btn.textContent = ok ? 'Copied' : 'Select and copy'; btn.classList.toggle('copied', ok); setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(select(text)); });
+      else done(select(text));
+    });
+  });
+})();
+</script>

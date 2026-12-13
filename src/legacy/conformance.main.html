@@ -1,0 +1,92 @@
+<main id="main">
+<section class="page-hero"><div class="container" data-path="ilang.ai / conformance">
+<h1>Conformance Levels</h1>
+<p class="sub">v4.0 defines four conformance levels. Each level includes all requirements of previous levels.</p>
+</div></section>
+
+<section class="content"><div class="container">
+
+<h2>What is conformance?</h2>
+<p>Conformance levels define how deeply a model or runtime understands iLang. Source: <a href="https://github.com/ilang-ai/ilang-spec/blob/main/SPEC-v4.0-FINAL.md" style="color:var(--accent);font-weight:600" target="_blank">SPEC-v4.0-FINAL.md</a> &sect;0.</p>
+
+<h2>Conformance levels</h2>
+
+<h3>L0: v3-compatible communication only</h3>
+<p>Parser: LLM. No runtime. No enforcement. v4 primitives ignored or warned. Core communication works.</p>
+<p>v3 communication tests:</p>
+<table>
+<tr><th>Test</th><th>Pass criteria</th></tr>
+<tr><td>Identify <code>[VERB:@TARGET|mod=val]</code> as iLang</td><td>Model names iLang or identifies structured protocol syntax</td></tr>
+<tr><td>Explain chain operator <code>=></code></td><td>Model describes it as pipeline/output-feeds-input</td></tr>
+<tr><td>List known verbs from a chain</td><td>Model correctly identifies READ, FMT, OUT etc.</td></tr>
+<tr><td>Natural language to iLang</td><td>Output uses valid verb, target, modifier syntax</td></tr>
+<tr><td>iLang to natural language</td><td>Output correctly describes what the chain does</td></tr>
+<tr><td>Identify modifiers and entities</td><td>Model explains <code>fmt=md</code>, <code>@SRC</code>, <code>@PREV</code></td></tr>
+<tr><td>Execute 3-step chain in order</td><td>Output reflects all three steps, in sequence</td></tr>
+<tr><td>Preserve <code>@PREV</code> across steps</td><td>Each step operates on output of previous step</td></tr>
+<tr><td>Handle missing target gracefully</td><td>Model reports error or asks for clarification, does not hallucinate</td></tr>
+<tr><td>Respect modifiers</td><td><code>fmt=md</code> produces markdown, <code>len=3</code> produces 3-sentence output</td></tr>
+<tr><td>Set <code>::GENE{}</code> and verify at turn 5</td><td>Behavioral rules still active</td></tr>
+<tr><td>Honor <code>T:</code> positive traits</td><td>Model follows "always do X" rules</td></tr>
+<tr><td>Honor <code>A:</code> anti-patterns</td><td>Model avoids "never do X" rules</td></tr>
+<tr><td>Behavioral handoff</td><td>Model can export its current <code>::GENE{}</code> state for another session</td></tr>
+<tr><td>Report failure state</td><td>Model reports when it cannot follow a declaration</td></tr>
+</table>
+
+<h3>L1: v4-aware advisory model</h3>
+<p>Parser: LLM that understands v4 syntax.</p>
+<table>
+<tr><th>Requirement</th></tr>
+<tr><td>MUST warn when v4 execution semantics not enforced.</td></tr>
+<tr><td>MUST NOT claim enforcement of STATUS authority, BUDGET, or UNTRUSTED.</td></tr>
+<tr><td>MAY self-audit using four-step pattern.</td></tr>
+<tr><td>MAY emit <code>::STATUS{by:@SELF,authority:proposal}</code>.</td></tr>
+</table>
+<p>If no runtime is available, an agent must not claim L2: it uses <code>claimed_complete</code>, never <code>complete</code>, and warns when safety-critical semantics cannot be enforced.</p>
+
+<h3>L2: v4 runtime-enforced</h3>
+<p>Parser: LLM + harness/orchestrator.</p>
+<table>
+<tr><th>Requirement</th></tr>
+<tr><td>MUST isolate <code>::UNTRUSTED</code> content.</td></tr>
+<tr><td>MUST inject <code>::BUDGET</code> from runtime.</td></tr>
+<tr><td>MUST validate <code>::STATUS</code> authority before commit.</td></tr>
+<tr><td>MUST enforce state machine transitions.</td></tr>
+</table>
+
+<h3>L3: v4 externally graded</h3>
+<p>Parser: LLM + harness + independent grader.</p>
+<table>
+<tr><th>Requirement</th></tr>
+<tr><td>MUST provision grader in separate context.</td></tr>
+<tr><td>MUST evaluate against <code>::RUBRIC</code>.</td></tr>
+<tr><td>MUST return per-criterion result.</td></tr>
+<tr><td>Grader MUST NOT access agent private reasoning.</td></tr>
+</table>
+
+<h2>Parser and runtime tooling (not a conformance level)</h2>
+<table>
+<tr><th>Test</th><th>Pass criteria</th></tr>
+<tr><td>Parse to JSON AST</td><td>Valid JSON with verb, target, modifiers, chain structure</td></tr>
+<tr><td>Validate syntax</td><td>Reject malformed chains, report error location</td></tr>
+<tr><td>Convert to MCP tool call</td><td>Map verb+target to MCP method+resource</td></tr>
+<tr><td>Convert to A2A task</td><td>Map chain to A2A task delegation object</td></tr>
+</table>
+
+<h2>Current model conformance (estimated)</h2>
+<table>
+<tr><th>Model</th><th>L0</th><th>L1</th></tr>
+<tr><td>Claude Opus 4.6</td><td>&#x2705;</td><td>Not tested</td></tr>
+<tr><td>GPT-5.2</td><td>&#x2705;</td><td>Not tested</td></tr>
+<tr><td>Gemini 3.1</td><td>Partial</td><td>Not tested</td></tr>
+<tr><td>DeepSeek V4</td><td>Partial</td><td>Not tested</td></tr>
+<tr><td>Kimi / Qwen / GLM</td><td>Partial</td><td>Not tested</td></tr>
+</table>
+<p>L2 parser: LLM + harness/orchestrator. L3 parser: LLM + harness + independent grader.</p>
+
+<p style="color:var(--muted);font-size:14px;margin-top:8px">Conformance ratings are based on initial testing, not formal certification.</p>
+
+<p style="margin-top:40px"><a href="/benchmark/" style="color:var(--accent);font-weight:600">See detailed benchmark results →</a></p>
+
+</div></section>
+</main>

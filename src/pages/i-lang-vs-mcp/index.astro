@@ -1,0 +1,10 @@
+---
+import Site from "@/layouts/Site.astro";
+import head from "@/legacy/i-lang-vs-mcp.head.html?raw";
+import main from "@/legacy/i-lang-vs-mcp.main.html?raw";
+import tail from "@/legacy/i-lang-vs-mcp.tail.html?raw";
+---
+
+<Site head={head} tail={tail} nav="" lang="en">
+  <Fragment set:html={main} />
+</Site>
