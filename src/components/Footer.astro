@@ -1,6 +1,5 @@
 ---
 // The foot of every page: the columns the pages have always had, word for word, then the mark on the gold dust.
-import Shader from "@/components/assets/Shader.astro";
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 ---
@@ -68,7 +67,7 @@ const { home = false } = Astro.props;
           </div>
         </div>
     <div class="foot-mark" aria-hidden="true">
-      <Shader sweep={false} colors={["--color-background", "--color-highlight", "--color-accent", "--color-info"]} class="foot-shader" />
+      <canvas data-shader data-colors="--color-background,--color-highlight,--color-accent,--color-info" data-sweep="0" class="foot-shader"></canvas>
       <span class="foot-word">iLang</span>
     </div>
     <div class="footer-bottom">
@@ -80,6 +79,7 @@ const { home = false } = Astro.props;
         </div>
   </div>
 </footer>
+<script is:inline src="/assets/shader.js?v=5.0.0" defer></script>
 
 <style is:global>
 .foot{background:var(--paper);color:var(--ink-2);font-size:.92rem;line-height:1.6;position:relative}

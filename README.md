@@ -587,3 +587,7 @@ Maintained by **iLang Inc.**, Canada · 2026
 ## Citation
 
 [CITATION.cff](CITATION.cff); Zenodo archives each release. Concept DOI [10.5281/zenodo.22865167](https://doi.org/10.5281/zenodo.22865167) (all versions).
+
+## How this site is built
+
+Since 2026-12-13 the site is an [Astro](https://astro.build) project on Lexington's Spaziobianco design: `npm ci && npm run build` writes `dist/`, which Cloudflare Pages publishes. Every page's text is the hand-written one: `src/legacy/<page>.{head,main,tail}.html` hold the page's own head tags, its `<main>` and its own scripts, byte for byte; `src/pages/` sets them in the shell (`src/layouts/Site.astro`, `src/components/`, `src/styles/`). Everything under `public/` is served at the same path without the prefix: the machine files (`.well-known/`, `ai/`, `schema/`, `openapi.json`, `llms.txt`, each page's `index.md` twin), `_headers`, `_redirects`, `_routes.json`, and the two outputs CI commits there, `public/research/` and `public/blog/`. `functions/` is unchanged. The blog is still Hugo (`blog-src/`); the build writes `/assets/site.css` for it from the same sources as the Astro shell.

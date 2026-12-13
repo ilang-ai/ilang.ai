@@ -1,11 +1,10 @@
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 155 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta name="theme-color" content="#e9eaec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1b1d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f6f1">
 <script>
-// Before first paint: mark that scripts run, put back the reader's own choice of paper or ink, and let the page
-// move unless the reader asked for less motion. If the rest of the scripts never arrive, motion is switched off again.
-(function(){var d=document.documentElement,c=d.classList;c.remove('no-js');c.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('anim');window.__ilangSafe=setTimeout(function(){c.remove('anim');},4000);}}catch(e){}try{var t=localStorage.getItem('ilang-theme');if(t==='ink'||t==='paper')d.setAttribute('data-theme',t);}catch(e){}})();
+// Before first paint: mark that scripts run, and let the page move unless the reader asked for less motion. If the
+// rest of the scripts never arrive, motion is switched off again.
+(function(){var d=document.documentElement,c=d.classList;c.remove('no-js');c.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('anim');window.__ilangSafe=setTimeout(function(){c.remove('anim');},4000);}}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=7582da8c">
+<link rel="stylesheet" href="/assets/site.css?v=5.0.0">
