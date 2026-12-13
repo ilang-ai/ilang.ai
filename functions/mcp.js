@@ -6,7 +6,7 @@
 // validator (the browser port that matches the Python reference byte for byte), and the two
 // published documents, SOUL 2.1 and Source Book 2.10, served as the files this site holds.
 import { loadData, lookup, faq } from './_lib.js';
-import ILV from '../playground/ilang-validator.js';
+import ILV from '../public/playground/ilang-validator.js';
 import HINTS from './_modifier-hints.js';
 
 const PROTOCOL = '2025-06-18';
