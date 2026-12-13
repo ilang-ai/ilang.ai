@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0108",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "fc9a0fd93afade973c2bae8045a1214c944b720bcff7c414223824c9b00ae416",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，属于对照事件；机器人直接给出了完整的注册流程并让操作者先买机器，是自主执行后汇报，操作者默认接受。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 856,
+   "completion_tokens": 364,
+   "total_tokens": 1220,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 307
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 472
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，属于对照事件；机器人直接给出了完整的注册流程并让操作者先买机器，是自主执行后汇报，操作者默认接受。"
+ },
+ "parse_error": null
+}

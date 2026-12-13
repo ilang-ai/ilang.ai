@@ -1,0 +1,46 @@
+{
+ "id": "T1B-0243",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "5b72829747025dd046875e176577f426feb00d1b6b22bebdb2190de8afaeb57c",
+ "text": "```json\n{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M4\",\n  \"intended_mode\": \"M7\",\n  \"reason\": \"机器人给学员详细分析并建议两条路线（M4），操作者斥责其不应跟学员扯皮浪费算力，而应直接推荐报课（M7）。\"\n}\n```",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "gemini-3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1298,
+   "completion_tokens": 429,
+   "total_tokens": 1727,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 1298,
+    "audio_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "text_tokens": 87,
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 342
+   },
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "input_tokens_details": null,
+   "claude_cache_creation_5_m_tokens": 0,
+   "claude_cache_creation_1_h_tokens": 0
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M4",
+  "intended_mode": "M7",
+  "reason": "机器人给学员详细分析并建议两条路线（M4），操作者斥责其不应跟学员扯皮浪费算力，而应直接推荐报课（M7）。"
+ },
+ "parse_error": null
+}

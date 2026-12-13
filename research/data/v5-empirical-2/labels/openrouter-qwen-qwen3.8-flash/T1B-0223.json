@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0223",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "b298a5b3f4b2598e1f67c0bc438545a995c43e6b6b777d9fb9aa6ef733e138bc",
+ "text": "{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M4\",\n  \"intended_mode\": \"M1\",\n  \"reason\": \"操作者是在提出新的 GitHub 写作任务并要求直接写出供检查，不是纠正；机器人当时只是给出分析和建议，没有动手执行。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1246,
+   "completion_tokens": 1107,
+   "total_tokens": 2353,
+   "cost": 0.000638582,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000638582,
+    "upstream_inference_prompt_cost": 0.000118292,
+    "upstream_inference_completions_cost": 0.00052029
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M4",
+  "intended_mode": "M1",
+  "reason": "操作者是在提出新的 GitHub 写作任务并要求直接写出供检查，不是纠正；机器人当时只是给出分析和建议，没有动手执行。"
+ },
+ "parse_error": null
+}

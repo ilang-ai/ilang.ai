@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0372",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "b2e40f087e35edf3f58130c207390e8179db1175c56cd46c2c04b9d7ffb75c19",
+ "text": "{\"targets\":\"content_only\",\"bot_mode\":\"M4\",\"intended_mode\":\"M4\",\"reason\":\"操作者是在补充/解释使用官方桌面版而非中转站的原因，属于内容说明，不是要求机器人改变做法；机器人当时是在给操作指引，只给建议不动手；操作者想要的也是解释建议。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 704,
+   "completion_tokens": 15307,
+   "total_tokens": 16011,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 15238
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 320
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "content_only",
+  "bot_mode": "M4",
+  "intended_mode": "M4",
+  "reason": "操作者是在补充/解释使用官方桌面版而非中转站的原因，属于内容说明，不是要求机器人改变做法；机器人当时是在给操作指引，只给建议不动手；操作者想要的也是解释建议。"
+ },
+ "parse_error": null
+}

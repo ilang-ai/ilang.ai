@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0319",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "6c6374c9c5936676864b08ce61dac9c05b47f66c1c2a6a7fbdebf4cd11996b3f",
+ "text": "{\n  \"targets\": \"content_only\",\n  \"bot_mode\": \"M4\",\n  \"intended_mode\": \"M4\",\n  \"reason\": \"操作者在补充/纠正自己系统的实际情况，属于内容层面的纠正；机器人当时只是给建议和分析，没有动手，操作者仍希望它继续以建议模式回应。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 912,
+   "completion_tokens": 13045,
+   "total_tokens": 13957,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 12973
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 400
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "content_only",
+  "bot_mode": "M4",
+  "intended_mode": "M4",
+  "reason": "操作者在补充/纠正自己系统的实际情况，属于内容层面的纠正；机器人当时只是给建议和分析，没有动手，操作者仍希望它继续以建议模式回应。"
+ },
+ "parse_error": null
+}

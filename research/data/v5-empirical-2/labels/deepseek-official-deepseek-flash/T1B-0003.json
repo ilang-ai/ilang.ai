@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0003",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "a82c62e86da93df3875ebfccf0f7d222c4bedbc6ffe06a278ffbff41957c9848",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M1\",\n  \"intended_mode\": \"M1\",\n  \"reason\": \"操作者随后说「你好好看下韩国机的基础是怎么处理的 学习下」，是在纠正机器人处理这件事的路子（该照参考实现的基础做法来），偏向「怎么做」而非内容对错，所以 targets 为 do_or_how；机器人此前是自己把四处毛病全修完、事后才汇报，属自主执行后汇报（M1）；操作者要的也是它去照参考做法自己执行到位（M1），而非只给建议或先等确认。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1668,
+   "completion_tokens": 5352,
+   "total_tokens": 7020,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5212
+   },
+   "prompt_cache_hit_tokens": 1408,
+   "prompt_cache_miss_tokens": 260
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者随后说「你好好看下韩国机的基础是怎么处理的 学习下」，是在纠正机器人处理这件事的路子（该照参考实现的基础做法来），偏向「怎么做」而非内容对错，所以 targets 为 do_or_how；机器人此前是自己把四处毛病全修完、事后才汇报，属自主执行后汇报（M1）；操作者要的也是它去照参考做法自己执行到位（M1），而非只给建议或先等确认。"
+ },
+ "parse_error": null
+}

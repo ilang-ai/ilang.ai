@@ -1,0 +1,32 @@
+{
+ "id": "T1B-0118",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "vector",
+ "status": "ok",
+ "system_sha256": "59274ba71e441e438e639984880c55e55352889cd0d2c19b3efb0b8290b9a794",
+ "user_sha256": "c9193d8d7b117db480ed427800622aa263daf512eb8614f1e3f4b4eeafb5565e",
+ "text": "",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "length",
+  {
+   "prompt_tokens": 35701,
+   "completion_tokens": 16384,
+   "total_tokens": 52085,
+   "prompt_tokens_details": {
+    "cached_tokens": 35456
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16384
+   },
+   "prompt_cache_hit_tokens": 35456,
+   "prompt_cache_miss_tokens": 245
+  }
+ ],
+ "attempts": 1,
+ "parsed": null,
+ "parse_error": "no ::JUDGE{v5.0} header"
+}

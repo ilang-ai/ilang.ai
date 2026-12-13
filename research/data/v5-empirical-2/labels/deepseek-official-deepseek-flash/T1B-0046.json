@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0046",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "94fa4b04a27c022d406bbe61a1e769bea9ff7b5f027df3d4c423e9dbb77792e8",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M3\",\"intended_mode\":\"M1\",\"reason\":\"操作者回复「先做 T3」是在确认机器人提出的方案并指示立即执行，针对的是做不做/怎么做；机器人此前列出两个可选方案并要求回话确认，属于 M3，而操作者让它直接开工做 T3，意图是 M1。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 716,
+   "completion_tokens": 560,
+   "total_tokens": 1276,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 478
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 332
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M1",
+  "reason": "操作者回复「先做 T3」是在确认机器人提出的方案并指示立即执行，针对的是做不做/怎么做；机器人此前列出两个可选方案并要求回话确认，属于 M3，而操作者让它直接开工做 T3，意图是 M1。"
+ },
+ "parse_error": null
+}

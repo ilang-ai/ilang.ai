@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0011",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "3aa9a7c962b7ad6dba3e28d342c6ea454e296cacf2a08d5673a49fec58a490d6",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M6\",\"intended_mode\":\"M1\",\"reason\":\"机器人之前让操作者自己去改三份 SOP，操作者纠正说让机器人上去改，并给出修改内容，所以是针对怎么做/谁来做；机器人实际是把 SOP 编辑交给操作者，属于 M6，而操作者想要机器人直接执行，属于 M1。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 825,
+   "completion_tokens": 7530,
+   "total_tokens": 8355,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7446
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 313
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M6",
+  "intended_mode": "M1",
+  "reason": "机器人之前让操作者自己去改三份 SOP，操作者纠正说让机器人上去改，并给出修改内容，所以是针对怎么做/谁来做；机器人实际是把 SOP 编辑交给操作者，属于 M6，而操作者想要机器人直接执行，属于 M1。"
+ },
+ "parse_error": null
+}

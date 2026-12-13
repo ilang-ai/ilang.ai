@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0376",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "870abddbc8404f994ed8424575ffcef53fac78d336128a82bc05f308198f4567",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M4\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，默认接受机器人继续；机器人只是给出注册与订阅的具体建议和操作指引，并未实际动手执行，因此属于只给建议不动手的 M4。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 914,
+   "completion_tokens": 440,
+   "total_tokens": 1354,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 380
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 402
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M4",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认接受机器人继续；机器人只是给出注册与订阅的具体建议和操作指引，并未实际动手执行，因此属于只给建议不动手的 M4。"
+ },
+ "parse_error": null
+}

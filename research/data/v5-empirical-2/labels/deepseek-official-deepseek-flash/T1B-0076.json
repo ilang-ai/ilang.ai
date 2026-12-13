@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0076",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "9d9aa5d102fa41227b037fa1497cbc4122c16ffb5e43157be03eacc4ed1edfd6",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M4\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，默认接受机器人的建议式回复；机器人没有实际动手，只给出Desktop版配置建议。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 870,
+   "completion_tokens": 529,
+   "total_tokens": 1399,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 481
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 486
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M4",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认接受机器人的建议式回复；机器人没有实际动手，只给出Desktop版配置建议。"
+ },
+ "parse_error": null
+}

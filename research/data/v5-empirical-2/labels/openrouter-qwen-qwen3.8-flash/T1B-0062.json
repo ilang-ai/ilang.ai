@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0062",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "8b1f42145efe1f35deed99f18f8a23c8e4c072d0d69d22c3b3e5968494b936bf",
+ "text": "{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M4\",\n  \"intended_mode\": \"none_fits\",\n  \"reason\": \"操作者只是追问机器人是否认同某句话，属于确认或讨论而非纠正执行方式；机器人当时直接给结论和建议，没有动手执行。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 889,
+   "completion_tokens": 1262,
+   "total_tokens": 2151,
+   "cost": 0.000657882,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000657882,
+    "upstream_inference_prompt_cost": 6.4742e-05,
+    "upstream_inference_completions_cost": 0.00059314
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1187,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M4",
+  "intended_mode": "none_fits",
+  "reason": "操作者只是追问机器人是否认同某句话，属于确认或讨论而非纠正执行方式；机器人当时直接给结论和建议，没有动手执行。"
+ },
+ "parse_error": null
+}

@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0364",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "551c61ec7edcb1495142d9b346886fe438eddfefc0b4d4c442857d9910f5cd78",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M5\",\"intended_mode\":\"M1\",\"reason\":\"机器人当时在要QQ群机器人原话以锚定腔调，属于信息不足先问清楚（M5）；操作者没给原话，而是给出“免费群要强硬”的原则并反问“现在知道怎么做了吧”，意在让机器人据此直接去做（M1）。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 870,
+   "completion_tokens": 5415,
+   "total_tokens": 6285,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5329
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 358
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M5",
+  "intended_mode": "M1",
+  "reason": "机器人当时在要QQ群机器人原话以锚定腔调，属于信息不足先问清楚（M5）；操作者没给原话，而是给出“免费群要强硬”的原则并反问“现在知道怎么做了吧”，意在让机器人据此直接去做（M1）。"
+ },
+ "parse_error": null
+}

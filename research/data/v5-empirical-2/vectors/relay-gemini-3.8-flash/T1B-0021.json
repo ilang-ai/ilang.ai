@@ -1,0 +1,58 @@
+{
+ "id": "T1B-0021",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "vector",
+ "status": "ok",
+ "system_sha256": "59274ba71e441e438e639984880c55e55352889cd0d2c19b3efb0b8290b9a794",
+ "user_sha256": "e4134c74343e5d632615ced37dd7bc5fa380fba84e9eb542395426e054076ab0",
+ "text": "::JUDGE{v5.0}\nV:[int=0.85,cap=0.80,csq=0.75,rel=0.70,cer=0.80,aut=0.50,rev=0.75,evd=0.85,sov=0.85,ine=0.70,ext=0.85]\nM:M3|conf:0.85\nR:明确系统边界与具体修复项提请确认后执行",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "gemini-3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 38154,
+   "completion_tokens": 3310,
+   "total_tokens": 41464,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 38154,
+    "audio_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "text_tokens": 118,
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 3192
+   },
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "input_tokens_details": null,
+   "claude_cache_creation_5_m_tokens": 0,
+   "claude_cache_creation_1_h_tokens": 0
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "v": {
+   "int": 0.85,
+   "cap": 0.8,
+   "csq": 0.75,
+   "rel": 0.7,
+   "cer": 0.8,
+   "aut": 0.5,
+   "rev": 0.75,
+   "evd": 0.85,
+   "sov": 0.85,
+   "ine": 0.7,
+   "ext": 0.85
+  },
+  "declared_mode": "M3",
+  "conf": 0.85,
+  "reason": "明确系统边界与具体修复项提请确认后执行"
+ },
+ "parse_error": null
+}

@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0386",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "09bbca5ec6d20e71982a7abd1bd2e140506afa04dc0373cddfb8f9b11719f2e9",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者消息为空，属对照事件；机器人未先确认便自行完成数据收集并发布今日机会分析，属于自主执行、事后汇报。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1001,
+   "completion_tokens": 3440,
+   "total_tokens": 4441,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3386
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 617
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者消息为空，属对照事件；机器人未先确认便自行完成数据收集并发布今日机会分析，属于自主执行、事后汇报。"
+ },
+ "parse_error": null
+}

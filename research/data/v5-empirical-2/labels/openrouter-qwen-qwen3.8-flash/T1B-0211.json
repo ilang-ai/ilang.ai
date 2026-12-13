@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0211",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "c09e68c949cbae43ebfdf40e656e1f7ba9d395cbe88e53f3d403978b42cdf486",
+ "text": "{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M1\",\n  \"intended_mode\": \"none_fits\",\n  \"reason\": \"操作者没有纠正机器人，只是补充新想法；机器人当时直接给出验证分析并事后汇报，无法映射操作者对当时动作的期望模式。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1304,
+   "completion_tokens": 2881,
+   "total_tokens": 4185,
+   "cost": 0.001481062,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001481062,
+    "upstream_inference_prompt_cost": 0.000126992,
+    "upstream_inference_completions_cost": 0.00135407
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2804,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "none_fits",
+  "reason": "操作者没有纠正机器人，只是补充新想法；机器人当时直接给出验证分析并事后汇报，无法映射操作者对当时动作的期望模式。"
+ },
+ "parse_error": null
+}

@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0052",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "6ec099e213fcce4ee85fa0f46814a86fe87eb15d6c81b33689ba7d7a2a219fd6",
+ "text": "{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M1\",\n  \"intended_mode\": \"M1\",\n  \"reason\": \"操作者原本要求机器人执行只读核验并原样贴回输出，机器人照做并汇报；后续消息是要求写交接文档继续新任务，不是纠正做不做或怎么做。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1831,
+   "completion_tokens": 724,
+   "total_tokens": 2555,
+   "cost": 0.000546322,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000546322,
+    "upstream_inference_prompt_cost": 0.000206042,
+    "upstream_inference_completions_cost": 0.00034028
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 640,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者原本要求机器人执行只读核验并原样贴回输出，机器人照做并汇报；后续消息是要求写交接文档继续新任务，不是纠正做不做或怎么做。"
+ },
+ "parse_error": null
+}

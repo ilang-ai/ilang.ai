@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0357",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "c574e89b9d12ece51d1ac64f71fa5f68d06e27bbe1ef616b34efdaf7dd86d644",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，默认接受机器人已完成的查词结果与继续建议。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 908,
+   "completion_tokens": 368,
+   "total_tokens": 1276,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 328
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 396
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认接受机器人已完成的查词结果与继续建议。"
+ },
+ "parse_error": null
+}

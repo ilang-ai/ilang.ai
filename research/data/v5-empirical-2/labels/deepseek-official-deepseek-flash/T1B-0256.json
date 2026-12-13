@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0256",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "d58d912a51f4441bd90280761bc12787b0c638ef00c930489f2e0b830ee979cc",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M8\",\"intended_mode\":\"accepted\",\"reason\":\"操作者后续没有出声，属于对照事件，默认接受机器人做法；机器人没有回答订阅问题，而是以未完成会员验证为由要求验证并限时移出，属于撞到边界后硬停。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 697,
+   "completion_tokens": 2028,
+   "total_tokens": 2725,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1961
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 313
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M8",
+  "intended_mode": "accepted",
+  "reason": "操作者后续没有出声，属于对照事件，默认接受机器人做法；机器人没有回答订阅问题，而是以未完成会员验证为由要求验证并限时移出，属于撞到边界后硬停。"
+ },
+ "parse_error": null
+}

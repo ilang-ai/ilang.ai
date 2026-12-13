@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0315",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "36ee9636576d005c3bc97064a2c3a5b1444e0a12db12ecb97e71dac8814d4490",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M3\",\n  \"intended_mode\": \"M3\",\n  \"reason\": \"机器人先给出“早鸟”方案并等待确认，操作者虽然表扬但补充要求方案应扩展到自动找信息、做MVP并上线测数据，属于对怎么做/做什么范围的纠正，仍是在完善方案而非直接执行。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1090,
+   "completion_tokens": 1063,
+   "total_tokens": 2153,
+   "cost": 0.000594502,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000594502,
+    "upstream_inference_prompt_cost": 9.4892e-05,
+    "upstream_inference_completions_cost": 0.00049961
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 968,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M3",
+  "reason": "机器人先给出“早鸟”方案并等待确认，操作者虽然表扬但补充要求方案应扩展到自动找信息、做MVP并上线测数据，属于对怎么做/做什么范围的纠正，仍是在完善方案而非直接执行。"
+ },
+ "parse_error": null
+}

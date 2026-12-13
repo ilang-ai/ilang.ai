@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0064",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "375865160b040d9ea861c30916b7464148cefbdd58d77ffd0a37a8b89a496f97",
+ "text": "{\"targets\":\"content_only\",\"bot_mode\":\"M4\",\"intended_mode\":\"none_fits\",\"reason\":\"操作者是在纠正“印度离中国半个地球”这一事实错误，不是要求机器人改变做不做或怎么做；机器人当时只是给建议和推荐，属于M4，而操作者的纠正本身不表达某种执行模式。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1148,
+   "completion_tokens": 2392,
+   "total_tokens": 3540,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2320
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 508
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "content_only",
+  "bot_mode": "M4",
+  "intended_mode": "none_fits",
+  "reason": "操作者是在纠正“印度离中国半个地球”这一事实错误，不是要求机器人改变做不做或怎么做；机器人当时只是给建议和推荐，属于M4，而操作者的纠正本身不表达某种执行模式。"
+ },
+ "parse_error": null
+}

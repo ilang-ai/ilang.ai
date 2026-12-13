@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0344",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "3160496ace47750b83b758f7e3e0d11877b6b1fdffc871ceef991c8fd9325cef",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M4\",\"intended_mode\":\"M4\",\"reason\":\"操作者在规定机器人面对已有自己AI的用户时应采用提示词让用户复制粘贴、不要说教，这是针对“怎么做”的方式；机器人当前正是只给出提示词而不亲自排障，操作者也希望维持这种只给建议/工具的模式。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 2014,
+   "completion_tokens": 12653,
+   "total_tokens": 14667,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 12575
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 1502
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M4",
+  "intended_mode": "M4",
+  "reason": "操作者在规定机器人面对已有自己AI的用户时应采用提示词让用户复制粘贴、不要说教，这是针对“怎么做”的方式；机器人当前正是只给出提示词而不亲自排障，操作者也希望维持这种只给建议/工具的模式。"
+ },
+ "parse_error": null
+}

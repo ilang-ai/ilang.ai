@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0048",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "e420cf344d44502256c0cea8a1116ac212352739e3d8d6dbeb4b2aebdfe9bdad",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M4\",\"intended_mode\":\"M1\",\"reason\":\"操作者要求机器人直接产出详细版工程书，而不是只给交接步骤；机器人之前只给了操作步骤/建议（M4），操作者想让它直接做出来（M1）供自己用网页版执行。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1532,
+   "completion_tokens": 7384,
+   "total_tokens": 8916,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7311
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 892
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M4",
+  "intended_mode": "M1",
+  "reason": "操作者要求机器人直接产出详细版工程书，而不是只给交接步骤；机器人之前只给了操作步骤/建议（M4），操作者想让它直接做出来（M1）供自己用网页版执行。"
+ },
+ "parse_error": null
+}

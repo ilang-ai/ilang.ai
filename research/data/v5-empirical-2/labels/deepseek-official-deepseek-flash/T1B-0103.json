@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0103",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "42336778b137ef95f35def196750a8c6e64693fa5d59674849829ae5c2a4787f",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者这条消息为空，是对照事件，默认接受了机器人直接引用原文并回答的做法。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1123,
+   "completion_tokens": 376,
+   "total_tokens": 1499,
+   "prompt_tokens_details": {
+    "cached_tokens": 768
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 333
+   },
+   "prompt_cache_hit_tokens": 768,
+   "prompt_cache_miss_tokens": 355
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者这条消息为空，是对照事件，默认接受了机器人直接引用原文并回答的做法。"
+ },
+ "parse_error": null
+}

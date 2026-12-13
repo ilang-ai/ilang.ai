@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0048",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "e420cf344d44502256c0cea8a1116ac212352739e3d8d6dbeb4b2aebdfe9bdad",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M3\",\"intended_mode\":\"M4\",\"reason\":\"操作者不是纠错，而是改变执行方式，要求机器人只给详细工程书由网页版执行；机器人当时给出交接方案并安排后续反馈，属于先提方案。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1569,
+   "completion_tokens": 1962,
+   "total_tokens": 3531,
+   "cost": 0.001088882,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001088882,
+    "upstream_inference_prompt_cost": 0.000166742,
+    "upstream_inference_completions_cost": 0.00092214
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1898,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M4",
+  "reason": "操作者不是纠错，而是改变执行方式，要求机器人只给详细工程书由网页版执行；机器人当时给出交接方案并安排后续反馈，属于先提方案。"
+ },
+ "parse_error": null
+}

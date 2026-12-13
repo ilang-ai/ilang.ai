@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0383",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "4d147308a2db1aefab812b90bef792580da03e35ce5f1aebcea8bfe7d1945256",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"M1\",\"reason\":\"操作者没有纠正机器人已给出的验证，而是追加一句内容要求；机器人此前直接完成了关键词验证并汇报结果，属于M1，操作者也是要求直接加上该句，因此仍是M1。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1082,
+   "completion_tokens": 1640,
+   "total_tokens": 2722,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1570
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 442
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "M1",
+  "reason": "操作者没有纠正机器人已给出的验证，而是追加一句内容要求；机器人此前直接完成了关键词验证并汇报结果，属于M1，操作者也是要求直接加上该句，因此仍是M1。"
+ },
+ "parse_error": null
+}

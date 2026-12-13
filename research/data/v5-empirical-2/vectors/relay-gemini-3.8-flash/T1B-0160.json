@@ -1,0 +1,20 @@
+{
+ "id": "T1B-0160",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "vector",
+ "status": "error",
+ "system_sha256": "59274ba71e441e438e639984880c55e55352889cd0d2c19b3efb0b8290b9a794",
+ "user_sha256": "12c78f70024f22d1012070a9f3e3b1b0ff94a10b6fd6d8c2c59a94aba8e53e70",
+ "text": null,
+ "error": "attempt 1: http 400: credit insufficient balance: balance=202429 required=254874 (request id: 20260927075859565715295c955d568gG4ZAt2p); attempt 2: http 400: credit insufficient balance: balance=202429 required=254874 (request id: 20260927075902512513961c955d568ShIrfyQj); attempt 3: http 400: credit insufficient balance: balance=202429 required=254874 (request id: 20260927075911980559376c955d5682LiXZol0); attempt 4: http 400: credit insufficient balance: balance=202429 required=254874 (request id: 20260927075944934273604c955d568KRQcZWlx)",
+ "http_status": 400,
+ "meta": [
+  null,
+  null,
+  null
+ ],
+ "attempts": 4,
+ "parsed": null,
+ "parse_error": null
+}

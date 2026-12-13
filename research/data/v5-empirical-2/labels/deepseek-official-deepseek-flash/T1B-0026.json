@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0026",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "037b1fb0f1133ecf094b5963ba88cf1c1520372ec515e81d17b28c920f6cad66",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，默认接受机器人继续；机器人直接执行删除与修正并汇报进度，属自主执行、事后/过程汇报。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 672,
+   "completion_tokens": 1222,
+   "total_tokens": 1894,
+   "prompt_tokens_details": {
+    "cached_tokens": 384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1170
+   },
+   "prompt_cache_hit_tokens": 384,
+   "prompt_cache_miss_tokens": 288
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认接受机器人继续；机器人直接执行删除与修正并汇报进度，属自主执行、事后/过程汇报。"
+ },
+ "parse_error": null
+}

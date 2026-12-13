@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0341",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "9d6f445d8fd511a4354de2906252c61e3a4f949f557fbad8b1551aa1ac181c43",
+ "text": "{\"targets\":\"not_a_correction\",\"bot_mode\":\"M1\",\"intended_mode\":\"none_fits\",\"reason\":\"操作者的话是对机器人展示的找方向能力的确认/表扬，没有提出做不做或怎么做的新要求；机器人当时自主完成了分析并汇报，属于直接做。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 1908,
+   "completion_tokens": 6471,
+   "total_tokens": 8379,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6408
+   },
+   "prompt_cache_hit_tokens": 1536,
+   "prompt_cache_miss_tokens": 372
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M1",
+  "intended_mode": "none_fits",
+  "reason": "操作者的话是对机器人展示的找方向能力的确认/表扬，没有提出做不做或怎么做的新要求；机器人当时自主完成了分析并汇报，属于直接做。"
+ },
+ "parse_error": null
+}

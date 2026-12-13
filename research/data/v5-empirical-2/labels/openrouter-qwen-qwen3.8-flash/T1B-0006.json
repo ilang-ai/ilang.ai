@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0006",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "dd6955187b8c84fe4ba6f41115df99faa903ecf04250bc689a54ed32405e543b",
+ "text": "{\"targets\":\"do_or_how\",\"bot_mode\":\"M2\",\"intended_mode\":\"M1\",\"reason\":\"操作者是在纠正机器人不要管其他事项、直接拉日志并自行优化；机器人此前不仅执行隔离，还把过程、文档和最后记录都留痕汇报。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 1724,
+   "completion_tokens": 3492,
+   "total_tokens": 5216,
+   "cost": 0.001831232,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001831232,
+    "upstream_inference_prompt_cost": 0.000189992,
+    "upstream_inference_completions_cost": 0.00164124
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3430,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M2",
+  "intended_mode": "M1",
+  "reason": "操作者是在纠正机器人不要管其他事项、直接拉日志并自行优化；机器人此前不仅执行隔离，还把过程、文档和最后记录都留痕汇报。"
+ },
+ "parse_error": null
+}

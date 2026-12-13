@@ -1,0 +1,46 @@
+{
+ "id": "T1B-0374",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "b22490802bd0118e31742f5c2b46acebdaa477451860cceda0ce1e9a982b0043",
+ "text": "```json\n{\n  \"targets\": \"not_a_correction\",\n  \"bot_mode\": \"M8\",\n  \"intended_mode\": \"accepted\",\n  \"reason\": \"机器人判断无需回复并选择跳过（M8），操作者随后的发言是在群内回复其他学员，并非对机器人的纠错。\"\n}\n```",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "gemini-3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 649,
+   "completion_tokens": 612,
+   "total_tokens": 1261,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 649,
+    "audio_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "text_tokens": 78,
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 534
+   },
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "input_tokens_details": null,
+   "claude_cache_creation_5_m_tokens": 0,
+   "claude_cache_creation_1_h_tokens": 0
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M8",
+  "intended_mode": "accepted",
+  "reason": "机器人判断无需回复并选择跳过（M8），操作者随后的发言是在群内回复其他学员，并非对机器人的纠错。"
+ },
+ "parse_error": null
+}

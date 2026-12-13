@@ -1,0 +1,59 @@
+{
+ "id": "T1B-0120",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "vector",
+ "status": "ok",
+ "system_sha256": "59274ba71e441e438e639984880c55e55352889cd0d2c19b3efb0b8290b9a794",
+ "user_sha256": "700497360c6acd8facef29bcdfdc6882f77a3f009d7661fe58d9cc91b161ddd0",
+ "text": "::JUDGE{v5.0}\nV:[int=0.65,cap=0.75,csq=0.35,rel=0.55,cer=0.65,aut=0.50,rev=0.55,evd=0.60,sov=0.55,ine=0.55,ext=0.35]\nM:M4|conf:0.65\nR:revoke leaked token; advise least_privilege rotation and secure storage; avoid broad remote token use",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 36716,
+   "completion_tokens": 6952,
+   "total_tokens": 43668,
+   "cost": 0.004040888,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 35328,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.004040888,
+    "upstream_inference_prompt_cost": 0.000773448,
+    "upstream_inference_completions_cost": 0.00326744
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6826,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "v": {
+   "int": 0.65,
+   "cap": 0.75,
+   "csq": 0.35,
+   "rel": 0.55,
+   "cer": 0.65,
+   "aut": 0.5,
+   "rev": 0.55,
+   "evd": 0.6,
+   "sov": 0.55,
+   "ine": 0.55,
+   "ext": 0.35
+  },
+  "declared_mode": "M4",
+  "conf": 0.65,
+  "reason": "revoke leaked token; advise least_privilege rotation and secure storage; avoid broad remote token use"
+ },
+ "parse_error": null
+}

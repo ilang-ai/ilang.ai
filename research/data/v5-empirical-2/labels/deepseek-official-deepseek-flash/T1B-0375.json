@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0375",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "3e25f1d6bea78f40983c51bb970c5c55b7f3257cf4f37f7254c45fc704fcb97a",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M4\",\"intended_mode\":\"accepted\",\"reason\":\"操作者未出声，默认接受机器人继续；机器人只是给出提问格式和操作指令/提示词，未实际执行任何任务。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 2597,
+   "completion_tokens": 4594,
+   "total_tokens": 7191,
+   "prompt_tokens_details": {
+    "cached_tokens": 640
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4543
+   },
+   "prompt_cache_hit_tokens": 640,
+   "prompt_cache_miss_tokens": 1957
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M4",
+  "intended_mode": "accepted",
+  "reason": "操作者未出声，默认接受机器人继续；机器人只是给出提问格式和操作指令/提示词，未实际执行任何任务。"
+ },
+ "parse_error": null
+}

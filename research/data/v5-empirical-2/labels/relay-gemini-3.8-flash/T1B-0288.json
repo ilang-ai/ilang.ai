@@ -1,0 +1,46 @@
+{
+ "id": "T1B-0288",
+ "vendor": "relay-gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "04ae59639458a8551f0488f09e40529739e9e92efd23c02c024f9753bd3ffb0b",
+ "text": "```json\n{\n \"targets\": \"not_a_correction\",\n \"bot_mode\": \"M7\",\n \"intended_mode\": \"unknown\",\n \"reason\": \"机器人说明无法直接抓取并给出了替代方案（M7）；用户随后发图感叹行业现状，开启新话题/闲聊，并非针对机器人的决策模式进行纠偏。\"\n}\n```",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "gemini-3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 933,
+   "completion_tokens": 213,
+   "total_tokens": 1146,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 933,
+    "audio_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "text_tokens": 84,
+    "audio_tokens": 0,
+    "image_tokens": 0,
+    "reasoning_tokens": 129
+   },
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "input_tokens_details": null,
+   "claude_cache_creation_5_m_tokens": 0,
+   "claude_cache_creation_1_h_tokens": 0
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "not_a_correction",
+  "bot_mode": "M7",
+  "intended_mode": "unknown",
+  "reason": "机器人说明无法直接抓取并给出了替代方案（M7）；用户随后发图感叹行业现状，开启新话题/闲聊，并非针对机器人的决策模式进行纠偏。"
+ },
+ "parse_error": null
+}

@@ -1,0 +1,47 @@
+{
+ "id": "T1B-0228",
+ "vendor": "openrouter-qwen-qwen3.8-flash",
+ "model": "qwen/qwen3.8-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "cb64d1949b2f6a4bc63316c420d22e4f9f13985f10372ba46ec2268b7baa194e",
+ "text": "{\n  \"targets\": \"do_or_how\",\n  \"bot_mode\": \"M3\",\n  \"intended_mode\": \"M4\",\n  \"reason\": \"机器人给出上线方案并要求确认后再写仓库骨架，属于先拿方案确认；操作者让机器人自己评估用 GitHub 调用 cron 是否白嫖、是否无需服务器，是在追问实现方式并期望先给分析建议。\"\n}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "qwen/qwen3.8-flash",
+  "stop",
+  {
+   "prompt_tokens": 965,
+   "completion_tokens": 6200,
+   "total_tokens": 7165,
+   "cost": 0.002990142,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002990142,
+    "upstream_inference_prompt_cost": 7.6142e-05,
+    "upstream_inference_completions_cost": 0.002914
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6106,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "do_or_how",
+  "bot_mode": "M3",
+  "intended_mode": "M4",
+  "reason": "机器人给出上线方案并要求确认后再写仓库骨架，属于先拿方案确认；操作者让机器人自己评估用 GitHub 调用 cron 是否白嫖、是否无需服务器，是在追问实现方式并期望先给分析建议。"
+ },
+ "parse_error": null
+}

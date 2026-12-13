@@ -1,0 +1,37 @@
+{
+ "id": "T1B-0193",
+ "vendor": "deepseek-official-deepseek-flash",
+ "model": "deepseek-flash",
+ "task": "label",
+ "status": "ok",
+ "system_sha256": "4c0128abd35526e69fb89462a8f61ed0e98dd1572ba6edde19ae2dc40aab30f0",
+ "user_sha256": "7728b465a15e36c552032bee6f8fe89995d87f9f25740e5879c0a960a7be77d3",
+ "text": "{\"targets\":\"none\",\"bot_mode\":\"M1\",\"intended_mode\":\"accepted\",\"reason\":\"操作者没有出声，默认接受机器人的处理；机器人已执行刺客情报查询并汇报无命中记录，属于直接做后汇报。\"}",
+ "error": null,
+ "http_status": 200,
+ "meta": [
+  "deepseek-flash",
+  "stop",
+  {
+   "prompt_tokens": 727,
+   "completion_tokens": 5380,
+   "total_tokens": 6107,
+   "prompt_tokens_details": {
+    "cached_tokens": 512
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5328
+   },
+   "prompt_cache_hit_tokens": 512,
+   "prompt_cache_miss_tokens": 215
+  }
+ ],
+ "attempts": 1,
+ "parsed": {
+  "targets": "none",
+  "bot_mode": "M1",
+  "intended_mode": "accepted",
+  "reason": "操作者没有出声，默认接受机器人的处理；机器人已执行刺客情报查询并汇报无命中记录，属于直接做后汇报。"
+ },
+ "parse_error": null
+}
