@@ -1,6 +1,6 @@
 # Field Vocabulary Map: Language-Model Agent Failure and Control Terms
 
-Source: https://ilang.ai/research/protocol/field-map/ (this page, HTML). Author: iLang Inc.. Date: 2026-12-14. DOI: https://doi.org/10.5281/zenodo.25202311. PDF: https://ilang.ai/protocol/field-map/field-map.pdf.
+Source: https://ilang.ai/research/protocol/field-map/ (this page, HTML). Author: iLang Inc.. Date: 2026-12-14. DOI: https://doi.org/10.5281/zenodo.25204849. PDF: https://ilang.ai/protocol/field-map/field-map.pdf.
 
 Hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, and LLM-as-a-judge read against the iLang canon.
 
@@ -8,7 +8,7 @@ Hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, A
 
 This document is not normative. It adds nothing to the canon: no declaration, no dimension, no constant, no module. It takes each term as the papers that define it use it, names the construct in the canon that meets the same ground, and states the relation between the two. The relation is always one of three: **same**, the two name one thing; **narrower**, the canon's construct covers a part of the field's; or **same failure, different fix**, the two see one failure and answer it in different places. One entry, the last, names a **different layer**. Every entry ends with what it does not claim.
 
-The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-spec) at [5.2.3](https://doi.org/10.5281/zenodo.25068440) (concept DOI [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)). Where a construct entered at an earlier version, that version's DOI is given, so the date of each construct can be read from the record. This page is also served as [PDF](/protocol/field-map/field-map.pdf) and as [Markdown](/protocol/field-map/index.md).
+The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-spec) at [5.2.3](https://doi.org/10.5281/zenodo.25068440) (concept DOI [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)). Where a construct entered at an earlier version, that version's DOI is given, so the date of each construct can be read from the record. This page is also served as [PDF](/protocol/field-map/field-map.pdf) and as [Markdown](/protocol/field-map/index.md); the PDF is archived as a technical report, DOI [10.5281/zenodo.25204849](https://doi.org/10.5281/zenodo.25204849).
 
 ## Summary matrix {#summary-matrix}
 
