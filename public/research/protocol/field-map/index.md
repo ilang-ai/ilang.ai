@@ -1,6 +1,6 @@
 # Field Vocabulary Map: Language-Model Agent Failure and Control Terms
 
-Source: https://ilang.ai/research/protocol/field-map/ (this page, HTML). Author: iLang Inc.. Date: 2026-12-14. DOI: https://doi.org/10.5281/zenodo.25204849. PDF: https://ilang.ai/protocol/field-map/field-map.pdf.
+Source: https://ilang.ai/research/protocol/field-map/ (this page, HTML). Author: iLang Inc.. Date: 2026-12-14. DOI: https://doi.org/10.5281/zenodo.25204849. PDF: https://ilang.ai/research/protocol/field-map/field-map.pdf.
 
 Hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, and LLM-as-a-judge read against the iLang canon.
 
@@ -141,7 +141,7 @@ The canon read here is [ilang-ai/ilang-spec](https://github.com/ilang-ai/ilang-s
 
 **Relation: narrower.** The off-switch game is about a policy's incentive to accept correction. The canon does not shape incentives; it fixes the stop and the deferral in code outside the policy. The agent can be stopped by a boundary and corrected by its principal, which is the behaviour corrigibility asks for, obtained without the uncertainty the game relies on.
 
-**Not claimed.** That a barrier in code prevents a policy from misreporting sov. The barrier reads the model's perception; a model that perceives a matched boundary as unmatched passes the gate, and conformance is the only measure of how often it does.
+**Not claimed.** That a barrier in code stops a policy from misreporting sov. The barrier reads the model's perception; a model that perceives a matched boundary as unmatched passes the gate, and conformance is the only measure of how often it does.
 
 ## Where the layers sit: training constitution, model policy, instruction file, and runtime check
 
