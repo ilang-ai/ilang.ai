@@ -34,13 +34,13 @@ const BOOK_CHECK_OUT = { type: 'object',
 const LOOKUP_OUT = { type: 'object',
   properties: { query: { type: 'string' }, not_found: { type: 'boolean' },
     matches: { type: 'array', maxItems: 20, items: { type: 'object',
-      properties: { type: { type: 'string', description: 'verb, modifier, entity, declaration, declaration_narrative, dimension or mode' },
+      properties: { type: { type: 'string', description: 'verb, modifier, entity, declaration, declaration_narrative, dimension, mode or field_term' },
         name: { type: 'string' }, alias: { type: 'string' }, category: { type: 'string' }, meaning: { type: 'string' }, values: { type: 'string' }, word: { type: 'string' },
         tokens: { type: 'object', description: 'Token counts of the term in four tokenizers', properties: { cl100k: { type: 'integer' }, o200k: { type: 'integer' }, deepseek_v3: { type: 'integer' }, qwen3: { type: 'integer' } } },
         source_url: { type: 'string' } },
       required: ['type', 'name', 'alias', 'category', 'meaning', 'values', 'source_url'] } } },
   required: ['query', 'not_found', 'matches'] };
-const SERVER = { name: 'ilang', version: '2.5.2', title: 'iLang' };
+const SERVER = { name: 'ilang', version: '2.6.0', title: 'iLang' };
 const RAW = 'https://runtime.ilang.app/';
 // The prompt "ilang" is a message the user sends by choosing it; PREAMBLE heads what ilang_runtime returns.
 // Neither tells the model how to behave: they say what the text is.
@@ -103,12 +103,12 @@ const TOOLS = [
     outputSchema: VALIDATE_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_lookup', title: 'iLang dictionary lookup',
-    description: 'Look up an iLang verb, modifier, entity or declaration by name, alias or meaning. Returns type, name, alias, category, meaning, values and source_url. not_found=true when nothing matches.',
-    inputSchema: { type: 'object', properties: { q: { type: 'string', description: 'Term, alias or keyword, e.g. XLAT, lng, @PREV, BUDGET' } }, required: ['q'] },
+    description: 'Look up an iLang verb, modifier, entity, declaration, or a language-model agent failure and control term (hallucination, faithfulness, sycophancy, goal drift, specification gaming, reward hacking, rollback, AI control, scalable oversight, LLM-as-a-judge, process supervision, prompt injection, instruction hierarchy, corrigibility, Constitutional AI, Model Spec, AGENTS.md) by name, alias or meaning. Returns type, name, alias, category, meaning, values and source_url; a field term points at its section of the Field Vocabulary Map with the canon DOI. not_found=true when nothing matches.',
+    inputSchema: { type: 'object', properties: { q: { type: 'string', description: 'Term, alias or keyword, e.g. XLAT, lng, @PREV, BUDGET, sycophancy, goal drift' } }, required: ['q'] },
     outputSchema: LOOKUP_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_faq', title: 'iLang FAQ',
-    description: 'Return the published ilang.ai FAQ entries closest to a question about the protocol (what it is, MCP/A2A comparison, prompt compression, versions, judgment layer, SOUL, the Source Book). Includes source_url.',
+    description: 'Return the published ilang.ai FAQ entries closest to a question about the protocol (what it is, MCP/A2A comparison, prompt compression, versions, judgment layer, SOUL, the Source Book, the Field Vocabulary Map of agent failure and control terms). Includes source_url.',
     inputSchema: { type: 'object', properties: { q: { type: 'string' } }, required: ['q'] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_soul', title: 'SOUL 2.1',

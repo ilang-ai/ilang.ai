@@ -1,16 +1,16 @@
 ---
 name: ilang-lookup
-description: Retrieve actual public information about the iLang protocol from ilang.ai (dictionary of verbs, modifiers, entities, declarations, and the published FAQ) and answer without inventing terms.
+description: Retrieve actual public information about the iLang protocol from ilang.ai (dictionary of verbs, modifiers, entities, declarations, the published FAQ, and the Field Vocabulary Map of agent failure and control terms) and answer without inventing terms.
 license: MIT
 metadata:
   site: https://ilang.ai
-  version: "1.1.3"
-  updated: "2026-11-28"
+  version: "1.1.4"
+  updated: "2026-12-15"
 ---
 
 # ilang-lookup
 
-Use this skill when a question involves the iLang protocol: a verb, modifier, entity, declaration, version, or how iLang relates to MCP, A2A or token cost.
+Use this skill when a question involves the iLang protocol: a verb, modifier, entity, declaration, version, how iLang relates to MCP, A2A or token cost, or how a term of the field (hallucination, sycophancy, goal drift, reward hacking, AI control, scalable oversight, LLM-as-a-judge, prompt injection, corrigibility) is read against the canon; lookup returns such a term as type field_term with the section of https://ilang.ai/research/protocol/field-map/ and the canon DOI.
 
 ## Endpoints (no authentication)
 

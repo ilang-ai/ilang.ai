@@ -1,6 +1,6 @@
 # ilang.ai for agents
 
-Source: https://ilang.ai/ai/ (this page). Updated 2026-11-28 from ilang-ai/ilang-dict train.csv, the ilang.ai FAQ and ilang-spec products/ (SOUL 2.1, Source Book 2.10).
+Source: https://ilang.ai/ai/ (this page). Updated 2026-12-15 from ilang-ai/ilang-dict train.csv, the ilang.ai FAQ and ilang-spec products/ (SOUL 2.1, Source Book 2.10).
 
 ## Purpose
 
@@ -17,6 +17,7 @@ iLang is an AI-native communication protocol: 88 verbs, 29 core modifiers plus a
 - Source Book 2.10, the engineering book every iLang engineering book is anchored to (paste it into an agent app with a tutorial; the agent writes BOOK.md): https://ilang.ai/source-book/ ; the file https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md and its IML 0.6 form https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.iml
 - Book Demo, two real runs of the Source Book recorded 2026-10-30 and replayed as streamed (a pasted tutorial and one Xiaohongshu link, each becoming BOOK.md; nothing runs on the page): https://ilang.ai/demo/ ; text form https://ilang.ai/demo/index.md
 - Feedback on SOUL or the Source Book: file a counterexample or an amendment through the forms at https://github.com/ilang-ai/ilang-research/issues/new/choose ; the gates the canon defines run automatically and every submission is recorded verbatim under https://github.com/ilang-ai/ilang-research/tree/main/records ; nothing is merged by a machine
+- Field Vocabulary Map, a non-normative mapping of hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, LLM-as-a-judge, prompt injection, corrigibility and Constitutional AI / Model Spec / AGENTS.md against the iLang canon, with 21 paper DOIs and 6 canon DOIs: https://ilang.ai/research/protocol/field-map/ ; Markdown form https://ilang.ai/research/protocol/field-map/index.md ; the same twelve terms answer in lookup as type field_term
 - Full dataset behind both: https://ilang.ai/ai/data.json
 - Machine-readable pages: request any HTML page with Accept: text/markdown, or read https://ilang.ai/llms-full.txt
 - Skill: https://ilang.ai/ai/skills/ilang-lookup/SKILL.md (index: https://ilang.ai/.well-known/agent-skills/index.json)
@@ -46,11 +47,13 @@ iLang is an AI-native communication protocol: 88 verbs, 29 core modifiers plus a
 ::STATE{@MCP, url:https://mcp.ilang.ai/mcp, transport:streamable_http, tools:ilang_runtime+ilang_runtime_lite+ilang_full+ilang_validate+ilang_lookup+ilang_faq+ilang_soul+ilang_source_book+ilang_book_check, prompt:ilang}
 ::STATE{@SOUL, url:https://ilang.ai/soul/SOUL.ilang.md, iml:https://ilang.ai/soul/SOUL.iml, page:https://ilang.ai/soul/, version:2.1, doi:10.5281/zenodo.24641900, license:MIT}
 ::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md, iml:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.iml, page:https://ilang.ai/source-book/, version:2.10, doi:10.5281/zenodo.24641900, license:MIT}
+::STATE{@FIELD_MAP, url:https://ilang.ai/research/protocol/field-map/index.md, page:https://ilang.ai/research/protocol/field-map/, doi:10.5281/zenodo.25202311, terms:12, type_in_lookup:field_term}
 ::STATE{@DEAI, detector:https://ilang.ai/ai-detector/, humanizer:https://ilang.ai/ai-humanizer/, access:web_page, auth:none}
 ::RULE{term_question⇒[GET:@LOOKUP|whr=q=term]=>[CHEK:@PREV|whr=not_found=false]=>[XLAT:@PREV|lng=visitor]=>[Ω]}
 ::RULE{protocol_question⇒[GET:@FAQ|whr=q=question]=>[CHEK:@PREV|whr=not_found=false]=>[XLAT:@PREV|lng=visitor]=>[Ω]}
 ::RULE{wants_a_default_persona_for_an_AI⇒[GET:@SOUL]=>[SEND:@USER|typ=file]=>[Ω]}
 ::RULE{wants_an_engineering_book_from_a_tutorial⇒[GET:@SOURCE_BOOK]=>[SEND:@USER|typ=file]=>[Ω]}
+::RULE{field_alignment_or_failure_term⇒[GET:@LOOKUP|whr=q=term]=>[CHEK:@PREV|whr=not_found=false]=>[GET:@FIELD_MAP]=>[XLAT:@PREV|lng=visitor]=>[Ω]}
 ::RULE{not_found=true⇒say_unknown_do_not_invent}
 ::RULE{answer⇒preserve_identifiers_and_dates|cite_source_url|give_next_step}
 ```

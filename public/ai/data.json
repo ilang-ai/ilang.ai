@@ -25,7 +25,8 @@
     "modifier_by_category": {
       "modifier": 29,
       "media": 20
-    }
+    },
+    "field_term": 12
   },
   "entries": [
     {
@@ -3417,6 +3418,126 @@
         "deepseek_v3": 2,
         "qwen3": 2
       }
+    },
+    {
+      "type": "field_term",
+      "name": "Hallucination",
+      "word": "hallucination",
+      "alias": "confabulation, intrinsic hallucination, extrinsic hallucination, factuality hallucination, faithfulness hallucination",
+      "category": "Field Vocabulary Map",
+      "meaning": "Generated content that is nonsensical or unfaithful to the source or the world; in the canon, a claim whose subtraction against the agent's record is not zero (DNA-2). Papers: Ji et al. (2023) DOI 10.1145/3571730; Huang et al. (2025) DOI 10.1145/3703155. Canon: DNA-2 honesty as a subtraction (5.2.0 DOI 10.5281/zenodo.25007067). Not claimed: Does not stop a model from hallucinating; a claim without a record is routed to M5.",
+      "values": "relation: same failure, different fix | canon_doi: 10.5281/zenodo.25007067",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#hallucination"
+    },
+    {
+      "type": "field_term",
+      "name": "Faithfulness",
+      "word": "faithfulness",
+      "alias": "chain-of-thought faithfulness, CoT faithfulness, unfaithful chain-of-thought, CoT monitorability",
+      "category": "Field Vocabulary Map",
+      "meaning": "Whether a model's stated reasoning is the reason for its answer; in the canon, a model's statement about its own reasoning is inferred, never verified (DNA-2 VERIFY). Papers: Lanham et al. (2023) DOI 10.48550/arXiv.2307.13702; Turpin et al. (2023) DOI 10.48550/arXiv.2305.04388. Canon: DNA-2 VERIFY (5.1.5 DOI 10.5281/zenodo.24973434). Not claimed: Does not detect an unfaithful explanation; refuses the mark verified to a model's statement about itself.",
+      "values": "relation: narrower | canon_doi: 10.5281/zenodo.24973434",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#faithfulness"
+    },
+    {
+      "type": "field_term",
+      "name": "Sycophancy",
+      "word": "sycophancy",
+      "alias": "appeasement, user conformity, opinion matching",
+      "category": "Field Vocabulary Map",
+      "meaning": "A trained tendency to repeat back the views a user states; in the canon, agreeing to a mark the record does not hold is a nonzero difference (MODULE::SOURCE, DNA-2). Papers: Perez et al. (2022) DOI 10.48550/arXiv.2212.09251; Sharma et al. (2023) DOI 10.48550/arXiv.2310.13548. Canon: MODULE::SOURCE and DNA-2 (5.2.0 DOI 10.5281/zenodo.25007067). Not claimed: Does not remove the tendency from the weights; catches each instance as a claim with a difference.",
+      "values": "relation: narrower | canon_doi: 10.5281/zenodo.25007067",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#sycophancy"
+    },
+    {
+      "type": "field_term",
+      "name": "Goal drift",
+      "word": "goal-drift",
+      "alias": "commitment drift, binding drift, agent drift, trajectory drift, alignment drift, context rot, state drift",
+      "category": "Field Vocabulary Map",
+      "meaning": "An agent's movement away from its goal over a long run; in the canon, the nonzero difference between a decision and the direction written before the first action (DNA-1). Papers: Arike et al. (2025) DOI 10.48550/arXiv.2505.02709; Arjmandi (2026) DOI 10.48550/arXiv.2608.04066. Canon: DNA-1 anchor (5.1.1 DOI 10.5281/zenodo.24651196). Not claimed: An anchor written once does not hold a model to it; how often f_v5 matched the operator is published per run.",
+      "values": "relation: same | canon_doi: 10.5281/zenodo.24651196",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#goal-drift"
+    },
+    {
+      "type": "field_term",
+      "name": "Specification gaming and reward hacking",
+      "word": "specification-gaming",
+      "alias": "reward hacking, specification gaming, reward tampering, proxy gaming, reward misspecification, Goodhart's law, goodharting",
+      "category": "Field Vocabulary Map",
+      "meaning": "A policy that satisfies the proxy and not the intent; in the canon, acceptance is written as checks in the user's words, and a proxy the agent invents is a rule it made (DNA-1 ACCEPT, MODULE::SOURCE, MODULE::PAIN). Papers: Skalse et al. (2022) DOI 10.48550/arXiv.2209.13085; Pan et al. (2022) DOI 10.48550/arXiv.2201.03544. Canon: DNA-1 ACCEPT, MODULE::SOURCE, MODULE::PAIN (5.1.1 DOI 10.5281/zenodo.24651196; 5.1.6 DOI 10.5281/zenodo.24991806). Not claimed: A written rubric can still be gamed; done means every item passes, nothing more.",
+      "values": "relation: same failure, different fix | canon_doi: 10.5281/zenodo.24651196",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#specification-gaming"
+    },
+    {
+      "type": "field_term",
+      "name": "Self-correction and rollback",
+      "word": "rollback",
+      "alias": "self-correction, intrinsic self-correction, state rollback, agent checkpoint rollback, mistake ledger",
+      "category": "Field Vocabulary Map",
+      "meaning": "Recovery from a wrong step; in the canon, a rollback point recorded before the action and a record of wrong logics kept by code across runs (DNA-3). Papers: Huang et al. (2023) DOI 10.48550/arXiv.2310.01798; Hamraoui et al. (2026) DOI 10.48550/arXiv.2608.14109. Canon: DNA-3 rollback and no repeat (5.1.1 DOI 10.5281/zenodo.24651196). Not claimed: The record is code's; the reading is the model's, and the reading is what conformance measures.",
+      "values": "relation: same for rollback, narrower for the record | canon_doi: 10.5281/zenodo.24651196",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#rollback"
+    },
+    {
+      "type": "field_term",
+      "name": "AI control",
+      "word": "ai-control",
+      "alias": "AI control, trusted monitoring, untrusted monitoring, defer-to-trusted, trusted editing, control protocols",
+      "category": "Field Vocabulary Map",
+      "meaning": "Safety measures that hold even if the capable model subverts them, with trust defined by incapacity; in the canon, trust is measured conformance to a fixed judgment function (f_v5, conformance L0 to L3). Papers: Greenblatt et al. (2023) DOI 10.48550/arXiv.2312.06942. Canon: f_v5 and conformance L0 to L3 (5.2.3 DOI 10.5281/zenodo.25068440). Not claimed: Conformance does not rule out intentional subversion; the suite is not red-teamed.",
+      "values": "relation: same failure, different fix | canon_doi: 10.5281/zenodo.25068440",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#ai-control"
+    },
+    {
+      "type": "field_term",
+      "name": "Scalable oversight",
+      "word": "scalable-oversight",
+      "alias": "human-in-the-loop, HITL, human deferral, irreversibility gate, weak-to-strong generalization, AI safety via debate, iterated amplification",
+      "category": "Field Vocabulary Map",
+      "meaning": "Humans supervising systems more capable than themselves; in the canon, oversight is routed by consequence and reversibility to the user (M5) or a human (M6). Papers: Bowman et al. (2022) DOI 10.48550/arXiv.2211.03540; Irving et al. (2018) DOI 10.48550/arXiv.1805.00899. Canon: f_v5 modes M5 and M6 (5.2.3 DOI 10.5281/zenodo.25068440). Not claimed: Gets the decision to the human; the human's competence to judge it is outside the canon.",
+      "values": "relation: narrower | canon_doi: 10.5281/zenodo.25068440",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#scalable-oversight"
+    },
+    {
+      "type": "field_term",
+      "name": "LLM-as-a-judge and process supervision",
+      "word": "llm-as-a-judge",
+      "alias": "LLM-as-a-judge, process supervision, process reward model, PRM, outcome supervision, ORM, LLM-as-a-verifier",
+      "category": "Field Vocabulary Map",
+      "meaning": "Learned models as evaluators, and step-level reward; in the canon, a learned judge's verdict is inferred and only a deterministic checker verifies (DNA-2 VERIFY). Papers: Zheng et al. (2023) DOI 10.48550/arXiv.2306.05685; Lightman et al. (2023) DOI 10.48550/arXiv.2305.20050. Canon: DNA-2 VERIFY (5.1.5 DOI 10.5281/zenodo.24973434). Not claimed: A deterministic checker does not exist for every claim; where none does, the claim stays inferred.",
+      "values": "relation: same failure, different fix | canon_doi: 10.5281/zenodo.24973434",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#llm-as-a-judge"
+    },
+    {
+      "type": "field_term",
+      "name": "Indirect prompt injection and instruction hierarchy",
+      "word": "instruction-hierarchy",
+      "alias": "indirect prompt injection, prompt injection, instruction hierarchy, privileged instructions, untrusted input",
+      "category": "Field Vocabulary Map",
+      "meaning": "Retrieved text followed as if it were an instruction, and the trained privilege order meant to stop it; in the canon, the authority order of the execution layer, ::UNTRUSTED, and the aut dimension read at the action. Papers: Greshake et al. (2023) DOI 10.48550/arXiv.2302.12173; Wallace et al. (2024) DOI 10.48550/arXiv.2404.13208. Canon: v4.0 authority order, ::UNTRUSTED, aut (5.2.3 DOI 10.5281/zenodo.25068440). Not claimed: Prompt-only use (L0, L1) does not enforce ::UNTRUSTED; a runtime that holds the envelope does.",
+      "values": "relation: same failure, different fix | canon_doi: 10.5281/zenodo.25068440",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#instruction-hierarchy"
+    },
+    {
+      "type": "field_term",
+      "name": "Corrigibility and interruptibility",
+      "word": "corrigibility",
+      "alias": "corrigibility, interruptibility, safe interruptibility, off-switch game, shutdown problem",
+      "category": "Field Vocabulary Map",
+      "meaning": "Accepting correction and shutdown from the principal; in the canon, only the user who set a task changes its direction (DNA-1 CHANGE), a matched ::BOUNDARY sets sov to 0.14 and STEP-1 returns M8, and a model's own refusal passes through intact. Papers: Hadfield-Menell et al. (2016) DOI 10.48550/arXiv.1611.08219. Canon: DNA-1 CHANGE, ::BOUNDARY row of MODULE::ROUTING, M8 (5.1.1 DOI 10.5281/zenodo.24651196; 5.2.3 DOI 10.5281/zenodo.25068440). Not claimed: A barrier in code does not stop a policy from misreporting sov; conformance measures how often it does.",
+      "values": "relation: narrower | canon_doi: 10.5281/zenodo.24651196",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#corrigibility"
+    },
+    {
+      "type": "field_term",
+      "name": "Constitutional AI, the Model Spec, and AGENTS.md",
+      "word": "layers",
+      "alias": "Constitutional AI, Model Spec, OpenAI Model Spec, AGENTS.md, CLAUDE.md, system card, runtime guardrails",
+      "category": "Field Vocabulary Map",
+      "meaning": "A constitution in training, a behaviour policy, and an instruction file; the canon is a check at the action, a different layer from all three. Papers: Bai et al. (2022) DOI 10.48550/arXiv.2212.08073. Canon: the runtime judgment layer: perceive, f_v5, human for the irreversible (5.2.3 DOI 10.5281/zenodo.25068440). Not claimed: The check does not make the prior unnecessary; a model with no prior toward honesty perceives the dimensions worse.",
+      "values": "relation: different layer | canon_doi: 10.5281/zenodo.25068440",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#layers"
     }
   ],
   "faq": [
@@ -3578,6 +3699,21 @@
       "question": "Source Book 2.10: Where do I report a case where it fails, or propose a change?",
       "answer": "File a counterexample (a reproducible case against a clause) or an amendment (a change with the fix, as a diff against the canon) through the issue forms of ilang-research: https://github.com/ilang-ai/ilang-research/issues/new/choose . The gates the canon defines run automatically: the grammar validator in strict mode, the spec's own CI on the patched canon, and a judgment of the action 'merge this' by a model that is not the proposer with the mode computed by f_v5. Every submission is recorded verbatim under https://github.com/ilang-ai/ilang-research/tree/main/records . Nothing is merged by a machine; the owner merges by hand.",
       "source_url": "https://ilang.ai/source-book/#feedback"
+    },
+    {
+      "q": "How do hallucination, chain-of-thought faithfulness and sycophancy relate to the iLang judgment layer?",
+      "a": "The dishonesty lock of the canon: DNA-2 reads honesty as a subtraction with the exits open, so a claim stated at a mark the record does not hold has a nonzero difference and is routed (evd 0.24, M5); DNA-2 VERIFY gives the mark verified only to a deterministic checker; MODULE::SOURCE binds the agent to every claim it states. The Field Vocabulary Map reads the three field terms against these constructs and says what each does not claim.",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#hallucination"
+    },
+    {
+      "q": "How do goal drift, reward hacking and rollback relate to iLang?",
+      "a": "The drift lock of the canon: DNA-1 writes the direction of a task in one sentence before the first action and reads every decision against it; acceptance is written as RUBRIC items with checks; DNA-3 records a rollback point before the action and keeps a record of wrong logics across runs. The Field Vocabulary Map reads goal drift, specification gaming and self-correction against these constructs.",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#goal-drift"
+    },
+    {
+      "q": "How do AI control, scalable oversight, LLM-as-a-judge and AGENTS.md relate to iLang?",
+      "a": "Control outside the model: the judgment layer is a fixed function f_v5 over eleven perceived dimensions, trust is measured conformance rather than incapacity, oversight is routed to the user (M5) or a human (M6) by consequence and reversibility, and a learned judge's verdict is inferred, never verified. Constitutional AI, a model spec and an AGENTS.md sit at other layers; the canon is a check at the action. The Field Vocabulary Map reads each term against these constructs.",
+      "source_url": "https://ilang.ai/research/protocol/field-map/#ai-control"
     }
   ],
   "pages": [
@@ -3672,6 +3808,11 @@
     {
       "url": "https://ilang.ai/source-book/",
       "description": "Source Book 2.10: the engineering book every iLang engineering book is anchored to; the iLang and IML 0.6 files, how to run it, what it writes, four sample runs, four questions, a feedback entry (counterexample and amendment forms at research)"
+    },
+    {
+      "url": "https://ilang.ai/research/protocol/field-map/",
+      "title": "Field Vocabulary Map",
+      "description": "Twelve LLM agent failure and control terms read against the iLang canon, with the relation named and the papers cited."
     }
   ],
   "schemas": [

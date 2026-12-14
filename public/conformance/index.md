@@ -9,6 +9,8 @@ v4.0 defines four conformance levels. Each level includes all requirements of pr
 
 Conformance levels define how deeply a model or runtime understands iLang. Source: [SPEC-v4.0-FINAL.md](https://github.com/ilang-ai/ilang-spec/blob/main/SPEC-v4.0-FINAL.md) §0.
 
+How measured L0 to L3 conformance differs from incapacity-based trust in AI control (trusted and untrusted models), scalable oversight and LLM-as-a-judge is read term by term in the Field Vocabulary Map: https://ilang.ai/research/protocol/field-map/#ai-control
+
 ## Conformance levels
 
 ### L0: v3-compatible communication only

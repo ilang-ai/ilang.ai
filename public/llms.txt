@@ -123,7 +123,7 @@ AI is moving from answering questions to acting for people. iLang starts from on
 - [The Missing Definition of Right: An Axiomatic Protocol for AI Judgment, with Conformance and Production Evidence](https://ilang.ai/research/papers/missing-definition-of-right/)
 - [Selective Forgetting in Large Language Models: Why Memory Pruning Outperforms Memory Augmentation](https://ilang.ai/research/papers/selective-forgetting/)
 - [Agent Input Authority Mapping](https://ilang.ai/research/protocol/agent-input/)
-- [Field Vocabulary Map](https://ilang.ai/research/protocol/field-map/): hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, LLM-as-a-judge and constitutional AI, each read against the construct of the iLang canon that meets the same ground, with the relation named and the papers cited.
+- [Field Vocabulary Map](https://ilang.ai/research/protocol/field-map/): hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, LLM-as-a-judge, prompt injection, corrigibility and constitutional AI, each read against the construct of the iLang canon that meets the same ground, with the relation named and the papers cited; Markdown at https://ilang.ai/research/protocol/field-map/index.md, PDF at https://ilang.ai/research/protocol/field-map/field-map.pdf
 - [Chinese iLang (爱语言): Compression via Classical Poetry](https://ilang.ai/research/protocol/chinese/)
 - [IML: the I-Lang Machine Layer](https://ilang.ai/research/protocol/machine-layer/)
 - [iLang Protocol v4.0: Overview](https://ilang.ai/research/protocol/overview/)

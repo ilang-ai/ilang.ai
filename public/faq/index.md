@@ -91,5 +91,9 @@ No. iLang is not a prompt engineering framework. It is an open AI-native communi
 
 Yes. iLang Detect and iLang Humanizer are tools built on iLang, the protocol, by iLang Inc. iLang Detect provides sentence-level AI analysis with rewriting suggestions across 6 dimensions. iLang Humanizer is a free AI humanizer built on the DeAI three-layer method: remove AI filler phrases, restructure rhythm, mark positions for your authentic voice. It is an editor, not a generator. Both run at [ilang.ai/ai-detector/](https://ilang.ai/ai-detector/) and [ilang.ai/ai-humanizer/](https://ilang.ai/ai-humanizer/).
 
+### How do hallucination, sycophancy, goal drift, AI control, and scalable oversight relate to the iLang judgment layer?
+
+A non-normative research note, the Field Vocabulary Map for language-model agent failures and runtime control (https://ilang.ai/research/protocol/field-map/), reads twelve terms from the research literature against existing constructs of the iLang canon (version 5.2.3, concept DOI 10.5281/zenodo.21821452). Each entry states the defining papers, the canon construct with its version DOI, the relation (same, narrower, same failure with a different fix, or a different layer), and what the construct does not claim.
+
 ---
 Markdown rendering of the HTML page for agents; the HTML page is canonical.
