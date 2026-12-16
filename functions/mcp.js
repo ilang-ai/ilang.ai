@@ -4,7 +4,7 @@
 // (ilang-spec/runtime), checked against the manifest's sha256 before it is served, so this
 // server holds no copy of the rules. Plus dictionary and FAQ lookup, the canon grammar
 // validator (the browser port that matches the Python reference byte for byte), and the two
-// published documents, SOUL 2.1 and Source Book 2.10, served as the files this site holds.
+// published documents, SOUL 2.1 and Source Book 2.11, served as the files this site holds.
 import { loadData, lookup, faq } from './_lib.js';
 import ILV from '../public/playground/ilang-validator.js';
 import HINTS from './_modifier-hints.js';
@@ -55,7 +55,7 @@ const INSTRUCTIONS = 'This server serves the official iLang specification and to
   'when given none. ilang_lookup looks up terms and ilang_validate checks iLang text. '
   + 'For turning a tutorial into an executable engineering book, the source_book prompt carries the published book and ilang_book_check checks the result. ' +
   'Two published iLang documents are here as files: ilang_soul returns SOUL 2.1, a judgment layer for an AI\'s default persona; ' +
-  'ilang_source_book returns Source Book 2.10, the engineering book every iLang engineering book is anchored to. form=iml gives the IML 0.6 form.';
+  'ilang_source_book returns Source Book 2.11, the engineering book every iLang engineering book is anchored to. form=iml gives the IML 0.6 form.';
 const BIG = { 'anthropic/maxResultSizeChars': 250000 };
 // The largest reply a tool sends: claude.ai takes about 150,000 characters from one tool call.
 const MAX_REPLY = 140000;
@@ -117,10 +117,10 @@ const TOOLS = [
       'It is meant for a person to add to their own AI\'s instructions. form=iml returns the IML 0.6 form instead.',
     inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
-  { name: 'ilang_source_book', title: 'Source Book 2.10',
-    description: 'Return Source Book 2.10, the engineering book every iLang engineering book is anchored to: pasted into an agent app that has a shell, files and the web, ' +
+  { name: 'ilang_source_book', title: 'Source Book 2.11',
+    description: 'Return Source Book 2.11, the engineering book every iLang engineering book is anchored to: pasted into an agent app that has a shell, files and the web, ' +
       'and given a tutorial, the agent confirms the tutorial\'s numbers against official sources and writes BOOK.md, an English iLang book any agent can carry out. ' +
-      'The text comes back as the file on ilang.ai/source-book/ (about 8,300 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. form=iml returns the IML 0.6 form instead.',
+      'The text comes back as the file on ilang.ai/source-book/ (about 9,000 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. form=iml returns the IML 0.6 form instead.',
     inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: 'ilang_book_check', title: 'Check an engineering book',
@@ -137,7 +137,7 @@ const PROMPTS = [
     description: 'Put the official iLang runtime in this conversation, verified against the canon. Nothing to paste.',
     arguments: [{ name: 'media', description: 'yes to add the image, video and audio extension', required: false }] },
   { name: 'source_book', title: 'Write an engineering book from a tutorial',
-    description: 'Run Source Book 2.10 in this conversation: the published book comes in with your tutorial filled in; the model fetches, confirms the numbers, writes BOOK.md and checks it with ilang_book_check. The work runs on this conversation\'s own model and tools.',
+    description: 'Run Source Book 2.11 in this conversation: the published book comes in with your tutorial filled in; the model fetches, confirms the numbers, writes BOOK.md and checks it with ilang_book_check. The work runs on this conversation\'s own model and tools.',
     arguments: [{ name: 'tutorial', description: 'The tutorial or methodology: pasted text or one link', required: false },
                 { name: 'lang', description: 'The language of the one-sentence reply to the user (default: the language of the tutorial)', required: false }] },
 ];
@@ -150,7 +150,7 @@ const RESOURCES = [
     description: 'Image, video and audio vocabulary, about 18,100 tokens' },
   { uri: 'ilang://products/soul', name: 'ilang-soul', title: 'SOUL 2.1', mimeType: 'text/markdown',
     description: 'A judgment layer for an AI\'s default persona, the published iLang document; ilang://products/soul/iml is the IML 0.6 form' },
-  { uri: 'ilang://products/source-book', name: 'ilang-source-book', title: 'Source Book 2.10', mimeType: 'text/markdown',
+  { uri: 'ilang://products/source-book', name: 'ilang-source-book', title: 'Source Book 2.11', mimeType: 'text/markdown',
     description: 'The engineering book every iLang engineering book is anchored to; ilang://products/source-book/iml is the IML 0.6 form' },
 ];
 
@@ -307,8 +307,8 @@ const yes = (v) => v === true || /^(1|true|yes|y|media)$/i.test(String(v || '').
 const PRODUCTS = {
   ilang_soul: { product: 'SOUL', version: '2.1', date: '2026-11-28', license: 'MIT', doi: '10.5281/zenodo.24890077', page: '/soul/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
     canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/soul', files: { ilang: '/soul/SOUL.ilang.md', iml: '/soul/SOUL.iml' } },
-  ilang_source_book: { product: 'Source Book', version: '2.10', date: '2026-11-28', license: 'MIT', doi: '10.5281/zenodo.24641900', page: '/source-book/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
-    canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book', files: { ilang: '/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md', iml: '/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.iml' } },
+  ilang_source_book: { product: 'Source Book', version: '2.11', date: '2026-12-16', license: 'MIT', doi: '10.5281/zenodo.25282962', page: '/source-book/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
+    canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book', files: { ilang: '/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.ilang.md', iml: '/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.iml' } },
 };
 async function product(name, form, env, origin) {
   const p = PRODUCTS[name];

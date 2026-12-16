@@ -9,7 +9,7 @@
 ::STATE{@MCP, url:https://mcp.ilang.ai/mcp, transport:streamable_http, card:https://ilang.ai/.well-known/mcp/server-card.json, auth:none}
 ::STATE{@SKILLS, url:https://ilang.ai/.well-known/agent-skills/index.json}
 ::STATE{@SOUL, url:https://ilang.ai/soul/SOUL.ilang.md, iml:https://ilang.ai/soul/SOUL.iml, version:2.1, doi:10.5281/zenodo.24641900, auth:none}
-::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md, iml:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.iml, version:2.10, doi:10.5281/zenodo.24641900, auth:none}
+::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.ilang.md, iml:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.iml, version:2.11, doi:10.5281/zenodo.25282962, auth:none}
 ::STATE{@ARD, url:https://ilang.ai/.well-known/ai-catalog.json}
 ::STATE{@AUTH, url:https://ilang.ai/auth.md, status:under_construction, available:false}
 ::STATE{@A2A, url:https://ilang.ai/.well-known/agent-card.json, status:planned, available:false}

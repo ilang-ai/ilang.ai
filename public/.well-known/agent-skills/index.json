@@ -4,9 +4,9 @@
     {
       "name": "ilang-lookup",
       "type": "skill-md",
-      "description": "Retrieve actual public information about the iLang protocol from ilang.ai: dictionary lookup, FAQ, the Field Vocabulary Map of agent failure and control terms, and the two published documents SOUL 2.1 and Source Book 2.10, with rules for citing and never inventing terms.",
+      "description": "Retrieve actual public information about the iLang protocol from ilang.ai: dictionary lookup, FAQ, the Field Vocabulary Map of agent failure and control terms, and the two published documents SOUL 2.1 and Source Book 2.11, with rules for citing and never inventing terms.",
       "url": "https://ilang.ai/ai/skills/ilang-lookup/SKILL.md",
-      "digest": "sha256:08891115a93a90c925951a37374d254adc6f4765a0062abda3ec8d5e294ee7ad"
+      "digest": "sha256:380f9b6c8d1dfda87ecd913afb9e62b8b093cced07677ea40ba070f736eb2b8f"
     }
   ]
 }
