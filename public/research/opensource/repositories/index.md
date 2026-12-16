@@ -2,20 +2,20 @@
 
 Source: https://ilang.ai/research/opensource/repositories/ (this page, HTML). Author: iLang Inc.. Date: 2026-09-21.
 
-Every public repository of iLang Inc., each archived on Zenodo with a concept DOI that resolves to all versions. Nineteen repositories, all MIT, as of 10 December 2026.
+Every public repository of iLang Inc., each archived on Zenodo with a concept DOI that resolves to all versions. Nineteen repositories, all MIT, as of 16 December 2026.
 
 
 ##### Why this page exists
 
 A repository can be rewritten; an archived release cannot. Every public repository below is archived on Zenodo, and each release since 21 September 2026 is archived automatically: a version bump in the repository's `CITATION.cff` tags the release, and the archive and its DOI follow from the release event. The **concept DOI** in the table resolves to all versions of that work, so it stays correct as the code moves.
 
-All nineteen are MIT licensed. Versions are as of 10 December 2026.
+All nineteen are MIT licensed. Versions are as of 16 December 2026.
 
 ##### The protocol
 
 | Work | What it is | Version | Concept DOI |
 |---|---|---|---|
-| [ilang-spec](https://github.com/ilang-ai/ilang-spec) | The iLang canon: 88 verbs, two syntaxes, the v5.0 judgment layer | 5.2.3 | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452) |
+| [ilang-spec](https://github.com/ilang-ai/ilang-spec) | The iLang canon: 88 verbs, two syntaxes, the v5.0 judgment layer | 5.2.4 | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452) |
 | [ilang-dict](https://github.com/ilang-ai/ilang-dict) | The complete vocabulary: verbs, modifiers, entities, declarations, plus a machine-readable table | 2.3.3 | [10.5281/zenodo.22865123](https://doi.org/10.5281/zenodo.22865123) |
 | [iml-protocol](https://github.com/ilang-ai/iml-protocol) | [The machine layer](/protocol/machine-layer/): fixed-width codes for the declaration set. Experimental | 0.6.2 | [10.5281/zenodo.22823285](https://doi.org/10.5281/zenodo.22823285) |
 | [ilang](https://github.com/ilang-ai/ilang) | The loader: gives any model the official iLang runtime, sha256-verified and cached. `pip install ilang-protocol` or `npm install ilang-protocol` | 1.1.6 | [10.5281/zenodo.22899027](https://doi.org/10.5281/zenodo.22899027) |
@@ -28,7 +28,7 @@ All nineteen are MIT licensed. Versions are as of 10 December 2026.
 |---|---|---|---|
 | [ilang-conformance](https://github.com/ilang-ai/ilang-conformance) | 320-case deterministic conformance suite, [45 scored model runs](/datasets/ilang-conformance/) of September 2026 and the [censored/uncensored pairs](/datasets/ilang-conformance-v2/) of December 2026 | 2.3.0 | [10.5281/zenodo.22864929](https://doi.org/10.5281/zenodo.22864929) |
 | [ilang-Benchmark](https://github.com/ilang-ai/ilang-Benchmark) | Prompt benchmark harness, and the [judgment learnability study](/datasets/judgment-learnability/) | 1.0.1 | [10.5281/zenodo.22865111](https://doi.org/10.5281/zenodo.22865111) |
-| [ilang-research](https://github.com/ilang-ai/ilang-research) | This site: papers, datasets and records | 1.11.0 | [10.5281/zenodo.22865165](https://doi.org/10.5281/zenodo.22865165) |
+| [ilang-research](https://github.com/ilang-ai/ilang-research) | This site: papers, datasets and records | 1.13.2 | [10.5281/zenodo.22865165](https://doi.org/10.5281/zenodo.22865165) |
 
 ##### Agent skills and tools
 
@@ -43,7 +43,7 @@ All nineteen are MIT licensed. Versions are as of 10 December 2026.
 | [TelegramGuard](https://github.com/ilang-ai/TelegramGuard) | A Telegram group guardian whose moderation rules are protocol text, not prose | 1.1.0 | [10.5281/zenodo.22865154](https://doi.org/10.5281/zenodo.22865154) |
 | [trae](https://github.com/ilang-ai/trae) | ZeroCode: Chinese-language coding skills for the Trae IDE | 2.0.3 | [10.5281/zenodo.22865151](https://doi.org/10.5281/zenodo.22865151) |
 | [ilang-judge](https://github.com/ilang-ai/ilang-judge) | The v5.0 judgment layer as a service (`POST /v1/judge`), observer plugins for Hermes and LangBot, and an exporter that publishes [decisions without conversations](/datasets/ilang-judge-observations/) | 0.3.2 | [10.5281/zenodo.23065587](https://doi.org/10.5281/zenodo.23065587) |
-| [ilang-media-timeline](https://github.com/ilang-ai/ilang-media-timeline) | Word-anchored video timeline engine for iLang blueprints: renders takes, seals every file with its Media Chain 1.2 record, takes the owner's verdict | 0.3.1 | [10.5281/zenodo.24807369](https://doi.org/10.5281/zenodo.24807369) |
+| [ilang-media-timeline](https://github.com/ilang-ai/ilang-media-timeline) | Word-anchored video timeline engine for iLang blueprints: renders takes, seals every file with its Media Chain 1.2 record, takes the owner's verdict | 0.3.2 | [10.5281/zenodo.24807369](https://doi.org/10.5281/zenodo.24807369) |
 
 ##### Citing
 
