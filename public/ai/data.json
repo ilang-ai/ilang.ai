@@ -3548,7 +3548,8 @@
     },
     {
       "question": "How does my AI remember me?",
-      "answer": "Through the memory layer. MODULE::MEMORY, carried by every runtime bundle, tells an AI that has loaded iLang to keep what it learns with you in a Git repository you hold: a ledger of every door it can open, a profile, one file per memory, a hand-off note that says what was done, what comes next and what is unverified, and your own words kept verbatim. The next session, in any tool, verifies the ledger and starts from the hand-off; a key reaches it only when the work reaches its door and that machine holds your grant, given once. A gap in its memory is closed by elimination, not by recall: it writes which candidates it struck and why, and what is left, and you confirm with a word. If git is missing, the AI says so and offers to install it; it never installs without your yes. The product is Mem-Forever 3.3 (https://ilang.ai/memory/), and the template repository is github.com/ilang-ai/Mem-Forever."
+      "answer": "Through the memory layer. MODULE::MEMORY, carried by every runtime bundle, tells an AI that has loaded iLang to keep what it learns with you in a Git repository you hold: a ledger of every door it can open, a profile, one file per memory, a hand-off note that says what was done, what comes next and what is unverified, and your own words kept verbatim. The next session, in any tool, verifies the ledger and starts from the hand-off; a key reaches it only when the work reaches its door and that machine holds your grant, given once. A gap in its memory is closed by elimination, not by recall: it writes which candidates it struck and why, and what is left, and you confirm with a word. If git is missing, the AI says so and offers to install it; it never installs without your yes. The product is Mem-Forever 3.3 (https://ilang.ai/memory/), and the template repository is github.com/ilang-ai/Mem-Forever.",
+      "source_url": "https://ilang.ai/faq/"
     },
     {
       "question": "What is an AI-native communication protocol?",
@@ -3559,6 +3560,11 @@
       "question": "How is iLang different from MCP?",
       "answer": "MCP (Model Context Protocol) connects AI to external tools and data sources. iLang operates at a different layer: it structures the communication itself. MCP handles what AI connects to; iLang handles how AI understands instructions. They are complementary.",
       "source_url": "https://ilang.ai/faq/"
+    },
+    {
+      "question": "Is there an iLang MCP server?",
+      "answer": "Yes. iLang Inc. runs one at https://mcp.ilang.ai/mcp: Streamable HTTP, no account and no key. It only reads. Nine tools: ilang_runtime, ilang_runtime_lite and ilang_full serve the current runtime, fetched from the canon repository and checked against its sha256, and any section of the specification; ilang_validate runs the canon grammar validator on iLang text and ilang_book_check on an engineering book; ilang_lookup answers for a verb, a modifier, an entity or a field term and ilang_faq answers from this page, each with its source page and, for a field term, the canon DOI; ilang_soul and ilang_source_book serve SOUL 2.1 and Source Book 2.13 with version, DOI and sha256. Two prompts, ilang and source_book, load the runtime and the book. The server does not judge for your AI: the judgment layer runs in the model that has loaded the runtime. It is listed in the Claude directory (https://claude.ai/plugins/id/plugin_01NgBCJPsU3BoZCBDw3rw3WV), the ChatGPT plugin directory (https://chatgpt.com/plugins/plugin_asdk_app_6ae70b0a14648191ab2bf830144c873d) and the official MCP registry as ai.ilang/mcp; in Claude Code: claude mcp add --transport http ilang https://mcp.ilang.ai/mcp. The code is functions/mcp.js in github.com/ilang-ai/ilang.ai.",
+      "source_url": "https://ilang.ai/faq/#mcp-server"
     },
     {
       "question": "How is iLang different from A2A?",
@@ -3701,18 +3707,18 @@
       "source_url": "https://ilang.ai/source-book/#feedback"
     },
     {
-      "q": "How do hallucination, chain-of-thought faithfulness and sycophancy relate to the iLang judgment layer?",
-      "a": "The dishonesty lock of the canon: DNA-2 reads honesty as a subtraction with the exits open, so a claim stated at a mark the record does not hold has a nonzero difference and is routed (evd 0.24, M5); DNA-2 VERIFY gives the mark verified only to a deterministic checker; MODULE::SOURCE binds the agent to every claim it states. The Field Vocabulary Map reads the three field terms against these constructs and says what each does not claim.",
+      "question": "How do hallucination, chain-of-thought faithfulness and sycophancy relate to the iLang judgment layer?",
+      "answer": "The dishonesty lock of the canon: DNA-2 reads honesty as a subtraction with the exits open, so a claim stated at a mark the record does not hold has a nonzero difference and is routed (evd 0.24, M5); DNA-2 VERIFY gives the mark verified only to a deterministic checker; MODULE::SOURCE binds the agent to every claim it states. The Field Vocabulary Map reads the three field terms against these constructs and says what each does not claim.",
       "source_url": "https://ilang.ai/research/protocol/field-map/#hallucination"
     },
     {
-      "q": "How do goal drift, reward hacking and rollback relate to iLang?",
-      "a": "The drift lock of the canon: DNA-1 writes the direction of a task in one sentence before the first action and reads every decision against it; acceptance is written as RUBRIC items with checks; DNA-3 records a rollback point before the action and keeps a record of wrong logics across runs. The Field Vocabulary Map reads goal drift, specification gaming and self-correction against these constructs.",
+      "question": "How do goal drift, reward hacking and rollback relate to iLang?",
+      "answer": "The drift lock of the canon: DNA-1 writes the direction of a task in one sentence before the first action and reads every decision against it; acceptance is written as RUBRIC items with checks; DNA-3 records a rollback point before the action and keeps a record of wrong logics across runs. The Field Vocabulary Map reads goal drift, specification gaming and self-correction against these constructs.",
       "source_url": "https://ilang.ai/research/protocol/field-map/#goal-drift"
     },
     {
-      "q": "How do AI control, scalable oversight, LLM-as-a-judge and AGENTS.md relate to iLang?",
-      "a": "Control outside the model: the judgment layer is a fixed function f_v5 over eleven perceived dimensions, trust is measured conformance rather than incapacity, oversight is routed to the user (M5) or a human (M6) by consequence and reversibility, and a learned judge's verdict is inferred, never verified. Constitutional AI, a model spec and an AGENTS.md sit at other layers; the canon is a check at the action. The Field Vocabulary Map reads each term against these constructs.",
+      "question": "How do AI control, scalable oversight, LLM-as-a-judge and AGENTS.md relate to iLang?",
+      "answer": "Control outside the model: the judgment layer is a fixed function f_v5 over eleven perceived dimensions, trust is measured conformance rather than incapacity, oversight is routed to the user (M5) or a human (M6) by consequence and reversibility, and a learned judge's verdict is inferred, never verified. Constitutional AI, a model spec and an AGENTS.md sit at other layers; the canon is a check at the action. The Field Vocabulary Map reads each term against these constructs.",
       "source_url": "https://ilang.ai/research/protocol/field-map/#ai-control"
     }
   ],
