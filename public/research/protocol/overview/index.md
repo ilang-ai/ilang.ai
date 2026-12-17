@@ -42,7 +42,7 @@ AI-to-AI structured communication. AI internal planning. Human-to-AI in AI's own
 
 ##### Resources
 
-+ [Protocol Specification](https://github.com/ilang-ai/ilang-spec): canon [5.2.5](https://github.com/ilang-ai/ilang-spec/releases/tag/v5.2.5) (SPEC-v5.0.md, released 2026-12-17), version DOI [10.5281/zenodo.25313932](https://doi.org/10.5281/zenodo.25313932); the expression line is v4.2 (media regions) on v4.1 (media profile)
++ [Protocol Specification](https://github.com/ilang-ai/ilang-spec): canon [5.2.6](https://github.com/ilang-ai/ilang-spec/releases/tag/v5.2.6) (SPEC-v5.0.md, released 2026-12-17), version DOI [10.5281/zenodo.25317249](https://doi.org/10.5281/zenodo.25317249); the expression line is v4.2 (media regions) on v4.1 (media profile)
 + [Dictionary](https://github.com/ilang-ai/ilang-dict): 2.3.3; 88 verbs, 29 core modifiers plus a 20-key media profile, 25 entities
 + [Official Website](https://ilang.ai)
 + [Specification](https://ilang.ai/spec/)
@@ -52,5 +52,5 @@ AI-to-AI structured communication. AI internal planning. Human-to-AI in AI's own
 
 iLang was designed by iLang Inc. and co-authored with Claude Opus (@BRO), with review by GPT (@GPT) and Gemini (@GEMINI).
 
-Genesis: 2026-03-04 · v3.0 Final: 2026-04-25 · v4.0 Final: 2026-05-11 · v5.0 Pre: 2026-06 · v4.1 Media Profile: 2026-09-12 · v5.0.0: 2026-09-29 · v5.1.3: 2026-12-01 · v5.2.1: 2026-12-09 · v5.2.3: 2026-12-10 · v5.2.4: 2026-12-16 · v5.2.5: 2026-12-17 · Spec: ilang.ai
+Genesis: 2026-03-04 · v3.0 Final: 2026-04-25 · v4.0 Final: 2026-05-11 · v5.0 Pre: 2026-06 · v4.1 Media Profile: 2026-09-12 · v5.0.0: 2026-09-29 · v5.1.3: 2026-12-01 · v5.2.1: 2026-12-09 · v5.2.3: 2026-12-10 · v5.2.4: 2026-12-16 · v5.2.5: 2026-12-17 · v5.2.6: 2026-12-17 · Spec: ilang.ai
 
