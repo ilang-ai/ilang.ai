@@ -4,8 +4,8 @@ description: Retrieve actual public information about the iLang protocol from il
 license: MIT
 metadata:
   site: https://ilang.ai
-  version: "1.1.5"
-  updated: "2026-12-16"
+version: "1.1.6"
+  updated: "2026-12-17"
 ---
 
 # ilang-lookup
@@ -17,7 +17,7 @@ Use this skill when a question involves the iLang protocol: a verb, modifier, en
 - `GET https://ilang.ai/api/agent/lookup?q=TERM` returns dictionary entries: type, name, alias, category, meaning, values, source_url. Empty match returns `not_found: true`.
 - `GET https://ilang.ai/api/agent/faq?q=QUESTION` returns the closest published FAQ entries with `source_url`.
 - MCP: `https://mcp.ilang.ai/mcp` (Streamable HTTP) with tools `ilang_lookup` and `ilang_faq`, same semantics; `ilang_soul` and `ilang_source_book` return the two published documents below (form=iml for the IML 0.6 form). Prompt `source_book` brings the Source Book in with a tutorial filled in; `ilang_book_check` runs its acceptance items A1 and A2 on a book.
-- SOUL 2.1, a judgment layer for an AI's default persona: `https://ilang.ai/soul/SOUL.ilang.md` (IML: `/soul/SOUL.iml`), page https://ilang.ai/soul/. Source Book 2.11, the engineering book every iLang engineering book is anchored to: `https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.ilang.md` (IML: `/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.iml`), page https://ilang.ai/source-book/. Both MIT; DOI 10.5281/zenodo.24641900 for both.
+- SOUL 2.1, a judgment layer for an AI's default persona: `https://ilang.ai/soul/SOUL.ilang.md` (IML: `/soul/SOUL.iml`), page https://ilang.ai/soul/. Source Book 2.12, the engineering book every iLang engineering book is anchored to: `https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.ilang.md` (IML: `/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.iml`), page https://ilang.ai/source-book/. Both MIT; DOI 10.5281/zenodo.24641900 for both.
 - Full data: `https://ilang.ai/ai/data.json`. Pages as Markdown: send `Accept: text/markdown`.
 
 ## Instructions (iLang)
@@ -27,7 +27,7 @@ Use this skill when a question involves the iLang protocol: a verb, modifier, en
 ::STATE{@LOOKUP, url:https://ilang.ai/api/agent/lookup, method:GET, param:q}
 ::STATE{@FAQ, url:https://ilang.ai/api/agent/faq, method:GET, param:q}
 ::STATE{@SOUL, url:https://ilang.ai/soul/SOUL.ilang.md, version:2.1, doi:10.5281/zenodo.24641900}
-::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.ilang.md, version:2.11, doi:10.5281/zenodo.25282962}
+::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.ilang.md, version:2.12, doi:10.5281/zenodo.25313932}
 ::RULE{wants_a_default_persona_for_an_AI⇒[GET:@SOUL]=>[SEND:@USER|typ=file]=>[Ω]}
 ::RULE{wants_an_engineering_book_from_a_tutorial⇒[GET:@SOURCE_BOOK]=>[SEND:@USER|typ=file]=>[Ω]}
 ::RULE{question_names_a_term⇒[GET:@LOOKUP|whr=q=term]=>[CHEK:@PREV|whr=not_found=false]=>[Ω]}

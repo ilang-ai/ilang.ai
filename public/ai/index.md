@@ -1,6 +1,6 @@
 # ilang.ai for agents
 
-Source: https://ilang.ai/ai/ (this page). Updated 2026-12-16 from ilang-ai/ilang-dict train.csv, the ilang.ai FAQ and ilang-spec products/ (SOUL 2.1, Source Book 2.11).
+Source: https://ilang.ai/ai/ (this page). Updated 2026-12-17 from ilang-ai/ilang-dict train.csv, the ilang.ai FAQ and ilang-spec products/ (SOUL 2.1, Source Book 2.12).
 
 ## Purpose
 
@@ -14,7 +14,7 @@ iLang is an AI-native communication protocol: 88 verbs, 29 core modifiers plus a
 - FAQ answers about the protocol: GET https://ilang.ai/api/agent/faq?q=QUESTION
 - MCP (Streamable HTTP, no auth): https://mcp.ilang.ai/mcp. Prompt `ilang` and tool ilang_runtime load the official iLang; ilang_runtime_lite loads its syntax and vocabulary alone; ilang_full reads a left-out section; ilang_validate runs the canon grammar validator (an unknown modifier comes back with did_you_mean); ilang_lookup and ilang_faq as above; ilang_soul and ilang_source_book return the two published documents below; prompt `source_book` brings the Source Book in with a tutorial filled in and ilang_book_check runs its acceptance items A1 and A2 on the book the host's model writes
 - SOUL 2.1, a judgment layer for an AI's default persona (paste it where the AI reads its instructions): https://ilang.ai/soul/ ; the file https://ilang.ai/soul/SOUL.ilang.md and its IML 0.6 form https://ilang.ai/soul/SOUL.iml
-- Source Book 2.11, the engineering book every iLang engineering book is anchored to (paste it into an agent app with a tutorial; the agent writes BOOK.md): https://ilang.ai/source-book/ ; the file https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.ilang.md and its IML 0.6 form https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.iml
+- Source Book 2.12, the engineering book every iLang engineering book is anchored to (paste it into an agent app with a tutorial; the agent writes BOOK.md): https://ilang.ai/source-book/ ; the file https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.ilang.md and its IML 0.6 form https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.iml
 - Book Demo, two real runs of the Source Book recorded 2026-10-30 and replayed as streamed (a pasted tutorial and one Xiaohongshu link, each becoming BOOK.md; nothing runs on the page): https://ilang.ai/demo/ ; text form https://ilang.ai/demo/index.md
 - Feedback on SOUL or the Source Book: file a counterexample or an amendment through the forms at https://github.com/ilang-ai/ilang-research/issues/new/choose ; the gates the canon defines run automatically and every submission is recorded verbatim under https://github.com/ilang-ai/ilang-research/tree/main/records ; nothing is merged by a machine
 - Field Vocabulary Map, a non-normative mapping of hallucination, faithfulness, sycophancy, goal drift, reward hacking, rollback, AI control, scalable oversight, LLM-as-a-judge, prompt injection, corrigibility and Constitutional AI / Model Spec / AGENTS.md against the iLang canon, with 21 paper DOIs and 6 canon DOIs: https://ilang.ai/research/protocol/field-map/ ; Markdown form https://ilang.ai/research/protocol/field-map/index.md ; the same twelve terms answer in lookup as type field_term
@@ -46,7 +46,7 @@ iLang is an AI-native communication protocol: 88 verbs, 29 core modifiers plus a
 ::STATE{@FAQ, url:https://ilang.ai/api/agent/faq, method:GET, param:q}
 ::STATE{@MCP, url:https://mcp.ilang.ai/mcp, transport:streamable_http, tools:ilang_runtime+ilang_runtime_lite+ilang_full+ilang_validate+ilang_lookup+ilang_faq+ilang_soul+ilang_source_book+ilang_book_check, prompt:ilang}
 ::STATE{@SOUL, url:https://ilang.ai/soul/SOUL.ilang.md, iml:https://ilang.ai/soul/SOUL.iml, page:https://ilang.ai/soul/, version:2.1, doi:10.5281/zenodo.24641900, license:MIT}
-::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.ilang.md, iml:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.11-2026-12-16.iml, page:https://ilang.ai/source-book/, version:2.11, doi:10.5281/zenodo.25282962, license:MIT}
+::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.ilang.md, iml:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.iml, page:https://ilang.ai/source-book/, version:2.12, doi:10.5281/zenodo.25313932, license:MIT}
 ::STATE{@FIELD_MAP, url:https://ilang.ai/research/protocol/field-map/index.md, page:https://ilang.ai/research/protocol/field-map/, doi:10.5281/zenodo.25202311, terms:12, type_in_lookup:field_term}
 ::STATE{@DEAI, detector:https://ilang.ai/ai-detector/, humanizer:https://ilang.ai/ai-humanizer/, access:web_page, auth:none}
 ::RULE{term_question⇒[GET:@LOOKUP|whr=q=term]=>[CHEK:@PREV|whr=not_found=false]=>[XLAT:@PREV|lng=visitor]=>[Ω]}

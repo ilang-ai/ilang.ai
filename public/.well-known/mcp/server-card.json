@@ -5,7 +5,7 @@
     "version": "2.5.2",
     "title": "iLang"
   },
-  "description": "Gives a model the official iLang: the runtime a model loads (about 30,700 tokens, verified against the canon's sha256), its syntax and vocabulary alone (about 19,000 characters) for writing and checking iLang, the full text for any section it leaves out, the canon grammar validator, lookup over the dictionary and the ilang.ai FAQ, and the two published iLang documents, SOUL 2.1 and Source Book 2.11, as files with version, DOI and sha256. Read-only, no authentication.",
+  "description": "Gives a model the official iLang: the runtime a model loads (about 30,700 tokens, verified against the canon's sha256), its syntax and vocabulary alone (about 19,000 characters) for writing and checking iLang, the full text for any section it leaves out, the canon grammar validator, lookup over the dictionary and the ilang.ai FAQ, and the two published iLang documents, SOUL 2.1 and Source Book 2.12, as files with version, DOI and sha256. Read-only, no authentication.",
   "protocolVersion": "2025-06-18",
   "endpoint": "https://mcp.ilang.ai/mcp",
   "transport": {
@@ -96,7 +96,7 @@
     },
     {
       "name": "ilang_source_book",
-      "description": "Return Source Book 2.11, the engineering book every iLang engineering book is anchored to, as the published iLang file with version, date, DOI and sha256; form=iml for the IML 0.6 form.",
+      "description": "Return Source Book 2.12, the engineering book every iLang engineering book is anchored to, as the published iLang file with version, date, DOI and sha256; form=iml for the IML 0.6 form.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -126,7 +126,7 @@
     },
     {
       "name": "source_book",
-      "description": "Bring Source Book 2.11 into the conversation with a tutorial filled in; the host's own model writes BOOK.md and checks it with ilang_book_check."
+      "description": "Bring Source Book 2.12 into the conversation with a tutorial filled in; the host's own model writes BOOK.md and checks it with ilang_book_check."
     }
   ],
   "resources": [
