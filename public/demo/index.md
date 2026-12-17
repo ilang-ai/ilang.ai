@@ -2,7 +2,7 @@
 
 Two real runs of the Source Book, recorded on 2026-10-30 and replayed here exactly as the engine streamed them: every tool call, every pause while the model thinks, every word of its reply. A pasted tutorial and one Xiaohongshu link each become BOOK.md, an English iLang engineering book any agent can carry out. Nothing runs on this page: no model, no key, no input of yours.
 
-Page: https://ilang.ai/demo/ . Recorded 2026-10-30 with Source Book 2.8 on deepseek-flash; the current Source Book is 2.12 (https://ilang.ai/source-book/), which adds the feedback entry, one self-check (the steps, together and one by one, serve the goal), the opening three lines (what the book does, what it will write, call and cost, what it still needs) and one rule: when you push back, the agent judges it on the merits.
+Page: https://ilang.ai/demo/ . Recorded 2026-10-30 with Source Book 2.8 on deepseek-flash; the current Source Book is 2.13 (https://ilang.ai/source-book/), which adds the feedback entry, one self-check (the steps, together and one by one, serve the goal), the opening three lines (what the book does, what it will write, call and cost, what it still needs) and one rule, carried into every book it writes: when you push back, the agent judges it on the merits.
 
 ## Run 1: A pasted tutorial
 
@@ -223,7 +223,7 @@ BOOK.md:
 
 ## Run it yourself
 
-Paste Source Book 2.12 (https://ilang.ai/source-book/) into an agent app that has a shell, files and the web, give the agent a tutorial as text or one link, and it writes BOOK.md the same way. Or connect the iLang MCP (https://mcp.ilang.ai/mcp) and ask for the source_book prompt: the book comes filled in, and ilang_book_check runs the same validator. These runs used Source Book 2.8; 2.12, the current version, adds the feedback entry, one self-check (the steps, together and one by one, serve the goal), the opening three lines (what the book does, what it will write, call and cost, what it still needs) and one rule: when you push back, the agent judges it on the merits.
+Paste Source Book 2.13 (https://ilang.ai/source-book/) into an agent app that has a shell, files and the web, give the agent a tutorial as text or one link, and it writes BOOK.md the same way. Or connect the iLang MCP (https://mcp.ilang.ai/mcp) and ask for the source_book prompt: the book comes filled in, and ilang_book_check runs the same validator. These runs used Source Book 2.8; 2.13, the current version, adds the feedback entry, one self-check (the steps, together and one by one, serve the goal), the opening three lines (what the book does, what it will write, call and cost, what it still needs) and one rule, carried into every book it writes: when you push back, the agent judges it on the merits.
 
 ## Feedback
 

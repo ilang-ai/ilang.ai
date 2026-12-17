@@ -1,9 +1,9 @@
-# iLang Source Book 2.12
+# iLang Source Book 2.13
 
-Source Book 2.12 is the engineering book every iLang engineering book is anchored to. Paste it into an agent app and give the agent a tutorial. The agent confirms the tutorial's numbers against official sources and writes BOOK.md, an English iLang book. Any agent can carry it out for you, end to end.
+Source Book 2.13 is the engineering book every iLang engineering book is anchored to. Paste it into an agent app and give the agent a tutorial. The agent confirms the tutorial's numbers against official sources and writes BOOK.md, an English iLang book. Any agent can carry it out for you, end to end.
 
-- Version 2.12, 2026-12-17, MIT. DOI 10.5281/zenodo.25313932. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book
-- Files: https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.ilang.md (sha256 df5ab42534253a6113945b90ec7a3ff06a0297ff6a816a04c86cc9a1592373e8), https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.12-2026-12-17.iml (sha256 2a515f87f5ffcce1b3c7467e37c926db934834b6e2f23e188e2d7e5ba04a504e)
+- Version 2.13, 2026-12-17, MIT. DOI 10.5281/zenodo.25317249. Source: https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book
+- Files: https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.ilang.md (sha256 40ab1e097ec8a92b5bc7126e33a04a3a199071797163bccaab58ba8ade4d5ee7), https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.iml (sha256 9a67c0474b80945af2d7e55a42d01217208e05a1a2eb26dd792eb525ae9c9927)
 
 ## iLang
 
@@ -11,7 +11,7 @@ Source Book 2.12 is the engineering book every iLang engineering book is anchore
 ::ILANG::v5.0::ENGINEERING_BOOK
 [TYPE:engineering_book]
 [ID:METHOD-TO-BOOK-MOTHER]
-[VERSION:2.12]
+[VERSION:2.13]
 [DATE:2026-12-17]
 [LANG:en]
 
@@ -60,7 +60,7 @@ Source Book 2.12 is the engineering book every iLang engineering book is anchore
   [STEP] 3 the actions as STEP lines in HOW, one verb one target what to expect, at most eight; what a human would click or fill the agent does, stopping only to decide authorize pay
   [STEP] 4 acceptance as RUBRIC items with a check of kind status count json links file cmd or human
   [STEP] 5 copy the shape of this document, plus HOW and a six line REPORT that ends with the score line; tags only STEP CHECK NOTE LINE FORMAT IF THEN; plain ASCII, no arrows or symbols
-  [STEP] 6 check: ORIENT names what HOW will write touch and cost, HOW as a whole and each STEP of it serve the OBJECTIVE target, first and last line are the marker, English only, no link except a source url in a RULE or RUBRIC, no earning word, no number outside a STEP index a FILL_ or a sourced RULE, within FILL_MAX_CHARS
+  [STEP] 6 check: ORIENT names what HOW will write touch and cost, the book carries the pushback RULE, HOW as a whole and each STEP of it serve the OBJECTIVE target, first and last line are the marker, English only, no link except a source url in a RULE or RUBRIC, no earning word, no number outside a STEP index a FILL_ or a sourced RULE, within FILL_MAX_CHARS
   [STEP] 7 save the book as BOOK.md in FILL_FOLDER and run RUBRIC A1 and A2 there; an error: fix the book and run again
 
 ::MODULE{DELIVER|title:how to send}
@@ -90,7 +90,7 @@ Compiled by the reference codec of IML (https://github.com/ilang-ai/iml-protocol
 "::ILANG::v5.0::ENGINEERING_BOOK"
 "[TYPE:engineering_book]"
 "[ID:METHOD-TO-BOOK-MOTHER]"
-"[VERSION:2.12]"
+"[VERSION:2.13]"
 "[DATE:2026-12-17]"
 "[LANG:en]"
 :ST"@USER, role:decision_maker, has:a_DeepSeek_API_key_already_set_in_this_app, gives:a_methodology_as_text_link_or_screenshot, may_give:a_RedFox_key_that_starts_with_ak_, does:decide_authorize_pay"
@@ -132,7 +132,7 @@ Compiled by the reference codec of IML (https://github.com/ilang-ai/iml-protocol
  "[STEP] 3 the actions as STEP lines in HOW, one verb one target what to expect, at most eight; what a human would click or fill the agent does, stopping only to decide authorize pay"
  "[STEP] 4 acceptance as RUBRIC items with a check of kind status count json links file cmd or human"
  "[STEP] 5 copy the shape of this document, plus HOW and a six line REPORT that ends with the score line; tags only STEP CHECK NOTE LINE FORMAT IF THEN; plain ASCII, no arrows or symbols"
- "[STEP] 6 check: ORIENT names what HOW will write touch and cost, HOW as a whole and each STEP of it serve the OBJECTIVE target, first and last line are the marker, English only, no link except a source url in a RULE or RUBRIC, no earning word, no number outside a STEP index a FILL_ or a sourced RULE, within FILL_MAX_CHARS"
+ "[STEP] 6 check: ORIENT names what HOW will write touch and cost, the book carries the pushback RULE, HOW as a whole and each STEP of it serve the OBJECTIVE target, first and last line are the marker, English only, no link except a source url in a RULE or RUBRIC, no earning word, no number outside a STEP index a FILL_ or a sourced RULE, within FILL_MAX_CHARS"
  "[STEP] 7 save the book as BOOK.md in FILL_FOLDER and run RUBRIC A1 and A2 there; an error: fix the book and run again"
 :ML"DELIVER|title:how to send"
  "[NOTE] only the AGENT that wrote BOOK.md sends this; the COACH never sends it and never changes this file"
@@ -160,7 +160,7 @@ The file goes in as written. The agent never does the tutorial itself. It stops 
 
 Line numbers are those of the file.
 
-- Lines 1-6, Marker and header tags: The first line is the marker, iLang spec 5.0: an engineering book begins here. The tags give the type, ID METHOD-TO-BOOK-MOTHER, version 2.12, date and language, which is English. From them an agent knows what it holds. To run it, you change nothing here.
+- Lines 1-6, Marker and header tags: The first line is the marker, iLang spec 5.0: an engineering book begins here. The tags give the type, ID METHOD-TO-BOOK-MOTHER, version 2.13, date and language, which is English. From them an agent knows what it holds. To run it, you change nothing here.
 - Lines 8-11, Who does what: With your DeepSeek key in the app, you give the tutorial, decide, authorize and pay. The agent fetches, checks, writes and saves, never doing the tutorial itself. Its web tools first, otherwise DeepSeek's with your key, authorized here. The course bot pastes this file verbatim.
 - Lines 12-17, Where the agent fetches: Lacking web tools, the agent calls DeepSeek's search and fetch. It reads the iLang runtime; its grammar outranks the Source Book. It runs the grammar checker. RedFox handles blocked social links, video as transcript. No key: the agent says register, top up, paste, then stops. The feedback line names where a failing case or a proposed change goes: the two forms at research, gated by the canon and recorded verbatim.
 - Line 18, What you fill in: The blanks: your tutorial as text, link or screenshot; your language; a length cap; the working folder. You give the tutorial; the cap is set. Your language is for the one sentence the agent sends; the book stays English. The folder is where it runs.
@@ -169,7 +169,7 @@ Line numbers are those of the file.
 - Line 32, When you push back: When you challenge the agent's work, it judges the challenge on its merits: if its reasoning still holds it says so and keeps it; if it is unsure it looks again before answering; if it was wrong it names the exact mistake and fixes it. A book written from the Source Book carries the same rule, so the agent running that book neither caves to please you nor digs in without evidence.
 - Lines 34-36, Say what you are first: Before any fetch, write or call, the agent's first words are three lines in your language: what this book does; every file it will create or change, every service it will call and what that costs; what it still needs from you, or that nothing is missing. Nothing is written and nothing is called before those lines are said. A book written from the Source Book opens with the same three lines about itself.
 - Lines 38-45, Pull everything first: The agent picks a web tool or asks for a DeepSeek key. It reads the iLang runtime, notes its version and saves the grammar checker in the folder. It fetches your tutorial, plain fetch first, RedFox for blocked social links, video by transcript. No text, data or credit: it tells you and stops. It checks numbers, durations, prices and limits at official sources; confirmed ones become rules with their source.
-- Lines 47-54, Then write: One-sentence goal; blanks for your values, never prefilled from the tutorial. At most eight steps; the book's agent clicks and fills, stopping only where you decide, authorize or pay. Acceptance: program or person checks. Source Book shape, a six-line report, score line last. Self-check: the opening three lines name what the steps will write, call and cost; the steps, together and one by one, serve the goal, marker first and last, English only, no loose link, number or earning word. The agent saves BOOK.md and runs marker and grammar checks until zero errors.
+- Lines 47-54, Then write: One-sentence goal; blanks for your values, never prefilled from the tutorial. At most eight steps; the book's agent clicks and fills, stopping only where you decide, authorize or pay. Acceptance: program or person checks. Source Book shape, a six-line report, score line last. Self-check: the opening three lines name what the steps will write, call and cost; the book carries the pushback rule; the steps, together and one by one, serve the goal, marker first and last, English only, no loose link, number or earning word. The agent saves BOOK.md and runs marker and grammar checks until zero errors.
 - Lines 56-60, How it sends: The reply, in order. Nothing before it but the three opening lines when they start the same reply. One sentence in your language. The book between code fences. One S= line, the action score to two decimals. One line, BOOK.md's full path. Nothing before, nothing after. Only the writing agent sends it; the course bot never changes the file.
 - Lines 62-64, Three acceptance items: Two are code checks the agent runs itself: the book opens and closes with the marker line, and the grammar checker reports zero errors in strict mode. The third is for a person, not the agent: the book does the tutorial's job and nothing else.
 - Line 66, When something is missing: No web tool and no key: the agent asks you to paste the runtime and the tutorial. It then writes the book with blanks. A social-platform link and no RedFox key: it asks for the key or the pasted text, then stops. A check that fails on a run you cannot repair, or a rule of the file that is wrong: it tells you in one sentence to file a counterexample or an amendment at the feedback address.
