@@ -28,7 +28,7 @@ All nineteen are MIT licensed. Versions are as of 17 December 2026.
 |---|---|---|---|
 | [ilang-conformance](https://github.com/ilang-ai/ilang-conformance) | 320-case deterministic conformance suite, [45 scored model runs](/datasets/ilang-conformance/) of September 2026 and the [censored/uncensored pairs](/datasets/ilang-conformance-v2/) of December 2026 | 2.3.0 | [10.5281/zenodo.22864929](https://doi.org/10.5281/zenodo.22864929) |
 | [ilang-Benchmark](https://github.com/ilang-ai/ilang-Benchmark) | Prompt benchmark harness, and the [judgment learnability study](/datasets/judgment-learnability/) | 1.0.1 | [10.5281/zenodo.22865111](https://doi.org/10.5281/zenodo.22865111) |
-| [ilang-research](https://github.com/ilang-ai/ilang-research) | This site: papers, datasets and records | 1.13.2 | [10.5281/zenodo.22865165](https://doi.org/10.5281/zenodo.22865165) |
+| [ilang-research](https://github.com/ilang-ai/ilang-research) | This site: papers, datasets and records | 1.14.0 | [10.5281/zenodo.22865165](https://doi.org/10.5281/zenodo.22865165) |
 
 ##### Agent skills and tools
 
