@@ -86,6 +86,7 @@ Every number here comes with its code and data under a DOI. We ask readers not t
 - **ilang-conformance** (benchmark, 320 cases): Deterministic scores for any model; 45 runs published. [GitHub](https://github.com/ilang-ai/ilang-conformance) · [Results](https://ilang.ai/research/datasets/ilang-conformance/)
 - **Playground** (browser, validator + IML): Validate, convert to IML, count tokens, all in your browser. [Open](https://ilang.ai/playground/)
 - **Agent Ready GEO** (agent skill, 100/100): Takes a website to 100/100 on isitagentready.com. [GitHub](https://github.com/ilang-ai/agent-ready-geo)
+- **DSH toolkit** (DeepSeek Harness, MIT): One sentence and your DeepSeek Harness remembers you: memory, tutorial, one-click install, skills. [deepseekharness.market](https://deepseekharness.market/) · [GitHub](https://github.com/adsorgcn/DeepSeekHarness)
 
 [Every repository →](https://ilang.ai/ecosystem/)
 
