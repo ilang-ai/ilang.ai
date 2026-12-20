@@ -3,7 +3,7 @@ Source: https://ilang.ai/privacy
 
 # Privacy Policy
 
-Last updated: December 6, 2026
+Last updated: December 20, 2026
 
 ## Who we are
 
@@ -26,6 +26,8 @@ What it receives: the arguments of each call you or your AI make, namely the sea
 How it is used: only to build the reply to that call. The checks run on our server, lookups read the dictionary and FAQ published on this site, and the specification comes from our own canon files. Nothing you send is passed to an AI model provider or any other third party.
 
 Retention: our server code does not log, store or share what a call sends. Each request is processed in memory and discarded once the reply is sent, so there is nothing for us to keep, delete or use for analytics or model training. The server runs on Cloudflare, which processes each request to deliver it and keeps its own operational records under its own privacy policy.
+**Counting, not logging.** Since 2026-12-20 the MCP server counts its use. For each call it keeps the method, the tool name, the client software named in the User-Agent, the host the call came in by, and an agent id: a keyed hash of the network address and that software name whose key changes every month, so distinct agents can be counted and no one can be identified. The arguments, the text and the address itself are not kept. The counts are stored in Cloudflare Workers Analytics Engine and sent as events, without the address, to Google Analytics 4. The totals are public at https://ilang.ai/api/pulse.
+
 
 ## Third-party services
 

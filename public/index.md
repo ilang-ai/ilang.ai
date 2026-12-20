@@ -81,12 +81,21 @@ Every number here comes with its code and data under a DOI. We ask readers not t
 
 ## Built with iLang.
 
+Live count of the protocol server's use, over the last 30 days: calls, distinct agents and kinds of client software, by tool and by client, at https://ilang.ai/api/pulse (JSON; kept without cookies or addresses, see https://ilang.ai/privacy/#counting). iLang's genesis date is 2026-03-04.
+
 - **iLang loader** (pip · npm, v1.1.6): The official iLang in every request, sha256-checked. [GitHub](https://github.com/ilang-ai/ilang) · [PyPI](https://pypi.org/project/ilang-protocol/) · [npm](https://www.npmjs.com/package/ilang-protocol)
 - **iLang runtime** (canon, 31k tokens): What an AI loads, built by CI from the canon. [GitHub](https://github.com/ilang-ai/ilang-spec/tree/main/runtime) · [Manifest](https://runtime.ilang.app/manifest.json) · [Full text](https://ilang.ai/runtime/full)
 - **ilang-conformance** (benchmark, 320 cases): Deterministic scores for any model; 45 runs published. [GitHub](https://github.com/ilang-ai/ilang-conformance) · [Results](https://ilang.ai/research/datasets/ilang-conformance/)
 - **Playground** (browser, validator + IML): Validate, convert to IML, count tokens, all in your browser. [Open](https://ilang.ai/playground/)
 - **Agent Ready GEO** (agent skill, 100/100): Takes a website to 100/100 on isitagentready.com. [GitHub](https://github.com/ilang-ai/agent-ready-geo)
 - **DSH toolkit** (DeepSeek Harness, MIT): One sentence and your DeepSeek Harness remembers you: memory, tutorial, one-click install, skills. [deepseekharness.market](https://deepseekharness.market/) · [GitHub](https://github.com/adsorgcn/DeepSeekHarness)
+- **WorkBuddy experts** (Tencent WorkBuddy, 3 experts): The DSH toolkit, an X operator and a WeChat-article writer as WorkBuddy experts; any agent that reads SKILL.md can install them. [GitHub](https://github.com/adsorgcn/WorkBuddy) · [ilang.guide/workbuddy](https://ilang.guide/workbuddy/)
+- **iLang Media Timeline** (engine, v0.3.2): A word-anchored video timeline engine for iLang blueprints; every file it renders is sealed with its Media Chain record. [GitHub](https://github.com/ilang-ai/ilang-media-timeline)
+- **RailCheckout** (checkout, v1.1.0): Three payment rails on Cloudflare Workers and D1, deployed by any agent from one sentence; in the DSH one-click pack. [GitHub](https://github.com/adsorgcn/railcheckout) · [npm](https://www.npmjs.com/package/railcheckout)
+- **DeAI** (voice, v1.7.0): Makes an AI draft sound like you, from an evidence-based profile of your own writing; written in iLang v5.0. [GitHub](https://github.com/adsorgcn/DeAI)
+- **ilang.guide** (guide, one page per host): How to load iLang into each host, tested there; every page has a Markdown twin for the agent. [ilang.guide](https://ilang.guide/)
+
+Listed and installable from: [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae70b0a14648191ab2bf830144c873d) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.ilang) · [Hermes marketplace](https://hermes-agent.nousresearch.com/marketplace/ilang) · [Codex plugin](https://github.com/ilang-ai/ilang/tree/main/plugins/ilang) · [Gemini CLI extension](https://github.com/ilang-ai/ilang/blob/main/gemini-extension.json) · [Glama](https://glama.ai/mcp/connectors/ai.ilang/mcp) · [npm](https://www.npmjs.com/package/ilang-protocol) · [PyPI](https://pypi.org/project/ilang-protocol/) · [Hugging Face](https://huggingface.co/i-Lang) · [Wikidata](https://www.wikidata.org/wiki/Q142386588)
 
 [Every repository →](https://ilang.ai/ecosystem/)
 

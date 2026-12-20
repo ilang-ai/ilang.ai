@@ -194,6 +194,11 @@ code.in{font-family:var(--f-mono);font-size:.9em;color:var(--ink)}
 .idx .ls a{white-space:nowrap}
 .idx .doi{font-family:var(--f-mono);font-size:.78rem;color:var(--ink-3);text-align:right;overflow-wrap:anywhere}
 .idx-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:18px;font-size:.95rem}
+/* the pulse: the live count of the protocol server's use, and where iLang is listed */
+.pulse b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-family:var(--f-num)}
+.pulse .pl-live[hidden]{display:none}
+.no-js .pulse .pl-day{display:none}
+.hosts{margin-top:clamp(20px,2.4vw,32px)}
 .idx .nm a,.idx-foot a{display:inline-block;padding:5px 0}
 
 /* ---------- closing panel ---------- */
