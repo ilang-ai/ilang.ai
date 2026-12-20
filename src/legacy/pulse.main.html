@@ -31,21 +31,5 @@
   <p>The running total has two parts. Before 20 December 2026 the doors did not count; for those days the number is what Cloudflare recorded at each of them, pulled once from its analytics and kept as a file in the site’s repository: the protocol server’s gateway from 1 November, the other two from 20 November, which is as far back as Cloudflare keeps. Direct calls to ilang.ai/mcp in that period are not in it, so the total is a floor. Since 20 December each door counts for itself and adds each finished day to the total. The figures for the last 30 days, by tool, client and door, come from the doors’ own rows only.</p>
   <p>What travels as text is not counted: the runtime pasted into a chat, a copy inside DeepSeek Harness, WorkBuddy or Hermes, a clone of the canon.</p>
 
-  <h2 id="use">Use the numbers</h2>
-  <p>The same numbers, as JSON, for your own page or agent. Cached ten minutes; CORS open.</p>
-  <pre><code>GET https://ilang.ai/api/pulse</code></pre>
-  <dl class="fields">
-    <dt>total</dt><dd>calls since <code>total_from</code></dd>
-    <dt>rate_per_hour</dt><dd>calls in the last 60 minutes</dd>
-    <dt>calls</dt><dd>calls in the last 30 days</dd>
-    <dt>clients_total</dt><dd>kinds of client software</dd>
-    <dt>peak_day</dt><dd>the busiest day and its calls</dd>
-    <dt>by_day</dt><dd>calls per day</dd>
-    <dt>day, genesis</dt><dd>the day iLang is on, from 2026-03-04</dd>
-  </dl>
-  <p>A badge with the headline numbers, for a README or a card:</p>
-  <pre><code>[![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)</code></pre>
-  <p><img src="/api/pulse-badge" alt="iLang in use: the live badge" height="22" loading="lazy"></p>
-  <p>The Chinese site mirrors the JSON every ten minutes at <a class="lk" href="https://ilang.cn/api/pulse" target="_blank" rel="noopener">ilang.cn/api/pulse</a> and shows the same board at <a class="lk" href="https://ilang.cn/pulse/" target="_blank" rel="noopener">ilang.cn/pulse/</a>.</p>
 </div></section>
 </main>
