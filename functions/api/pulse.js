@@ -1,6 +1,6 @@
 // The live count of the protocol server's use, read from the rows the server writes (functions/_pulse.js): calls,
 // distinct agents and kinds of client software over the last 30 days, by tool, by client and by entry host. The home
-// page reads it; anyone may. Nothing here identifies anyone: the rows hold no address and no text. Cached ten minutes.
+// page reads it; anyone may. Nothing here identifies anyone: the rows hold no address and no text. Cached in ten-minute buckets.
 import { json } from '../_lib.js';
 const GENESIS = Date.UTC(2026, 2, 4);   // 2026-03-04, the genesis date iLang declares for itself
 const SINCE = '2026-12-20';             // the day counting began; nothing before it is in these numbers
@@ -19,7 +19,9 @@ const rows = (list, key) => list.map((x) => ({ [key]: x[key], calls: n(x.calls),
 
 export async function onRequestGet(context) {
   const { request, env, waitUntil } = context;
-  const key = new Request(new URL(request.url).origin + '/api/pulse', { method: 'GET' });
+  // The cache key carries the ten-minute bucket, so an entry ends with its bucket and never needs purging.
+  const TTL = 600, now = Math.floor(Date.now() / 1000), bucket = Math.floor(now / TTL), left = (bucket + 1) * TTL - now;
+  const key = new Request(new URL(request.url).origin + '/api/pulse?b=' + bucket, { method: 'GET' });
   const cache = caches.default;
   const hit = await cache.match(key);
   if (hit) return hit;
@@ -41,7 +43,7 @@ export async function onRequestGet(context) {
   } catch (e) {
     return json(Object.assign(base, { calls: null, agents: null, clients: null, note: 'counter unavailable: ' + e.message }), 200, { 'Cache-Control': 'no-store' });
   }
-  const res = json(body, 200, { 'Cache-Control': 'public, max-age=600' });
+  const res = json(body, 200, { 'Cache-Control': 'public, max-age=' + left });
   if (typeof waitUntil === 'function') waitUntil(cache.put(key, res.clone()));
   return res;
 }
