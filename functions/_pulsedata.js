@@ -12,7 +12,6 @@ export const SINCE = '2026-12-20';             // the day the server began count
 export const TTL = 600;
 const DATASET = 'ilang_mcp';
 const W30 = " FROM " + DATASET + " WHERE timestamp > NOW() - INTERVAL '30' DAY";
-const HOW = 'Running totals. total = what Cloudflare recorded at each door before its cutover (doors) + every row the doors counted since. since = the rows since the cutover: calls, agents (distinct agent ids, added up month by month because the id changes monthly), clients (distinct kinds of client software). by_client, by_tool, by_entry, by_method = the same running totals per key. calls = the last 30 days at the three doors; calls_rows_30d, agents_30d, clients_30d = the rows of the last 30 days. One row per request or JSON-RPC message at each of the three doors of iLang (the protocol server mcp.ilang.ai and ilang.ai/mcp, the DSH MCP and site dsh.ilang.guide, the runtime files runtime.ilang.app): method, tool or path, client software from the User-Agent, host, door, and a keyed hash of network address and client software whose key changes monthly. Nothing a call carries is kept: no arguments, no text, no address. total = what Cloudflare recorded at each door before it counted for itself (see doors) + every row counted since; the 30-day figures are from the rows only. agents = distinct hashes in the window; clients = distinct kinds of client software. Counts are weighted by _sample_interval.';
 
 export function bucket() {
   const now = Math.floor(Date.now() / 1000), b = Math.floor(now / TTL);
@@ -98,15 +97,13 @@ async function ledger(env, today) {
 export async function pulseData(env) {
   const nowIso = new Date().toISOString(), today = dayOf(nowIso);
   const day = Math.floor((Date.now() - GENESIS) / 864e5) + 1;
-  const b = { requests: base.requests, doors: base.doors.map((d) => ({ door: d.door, requests: d.requests, from: d.from, until: d.until, source: d.source })) };
-  const out = { protocol: 'iLang', genesis: '2026-03-04', day, window_days: 30, counting_since: SINCE, base: b, updated: nowIso, how: HOW };
-  if (!env.CF_PULSE_TOKEN || !env.CF_ACCOUNT_ID) return Object.assign(out, { total: null, calls: null, agents: null, clients: null, note: 'counter not configured' });
+  const out = { protocol: 'iLang', genesis: '2026-03-04', day, total_from: '2026-11-01', updated: nowIso };
+  if (!env.CF_PULSE_TOKEN || !env.CF_ACCOUNT_ID) return Object.assign(out, { total: null, calls: null, note: 'counter not configured' });
   try {
-    const [tot, byDay, lastHour, byDoor, led] = await Promise.all([
+    const [tot, byDay, lastHour, led] = await Promise.all([
       sql(env, 'SELECT SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents, COUNT(DISTINCT blob3) AS clients' + W30),
       sql(env, "SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents FROM " + DATASET + " WHERE timestamp > NOW() - INTERVAL '89' DAY GROUP BY d ORDER BY d"),
       sql(env, 'SELECT SUM(_sample_interval) AS calls FROM ' + DATASET + " WHERE timestamp > NOW() - INTERVAL '1' HOUR"),
-      sql(env, 'SELECT blob6 AS door, SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents' + W30 + ' GROUP BY door ORDER BY calls DESC LIMIT 10'),
       ledger(env, today),
     ]);
     const t = tot[0] || {};
@@ -121,16 +118,8 @@ export async function pulseData(env) {
     const from30 = addDays(today, -29);
     let calls30 = 0;
     for (const r of series) if (r.day >= from30) calls30 += r.calls;
-    const doors = base.doors.map((d) => ({ door: d.door, name: d.name, hosts: d.hosts, base_requests: d.requests, base_from: d.from, base_until: d.until,
-      calls_since: n(led.by_door[d.door]), calls_total: d.requests + n(led.by_door[d.door]),
-      calls_30d: n((byDoor.find((x) => (x.door || 'mcp') === d.door) || {}).calls), agents_30d: n((byDoor.find((x) => (x.door || 'mcp') === d.door) || {}).agents) }));
-    return Object.assign(out, { total, total_from: '2026-11-01', rate_per_hour: n((lastHour[0] || {}).calls), today_calls: led.today_calls, doors,
-      since: { from: SINCE, calls: led.since_total, agents: led.agents_total, clients: led.clients_total, ledger_through: led.through, months: led.months },
-      peak_day: peak, agents_total: led.agents_total, clients_total: led.clients_total, agents_month: led.agents_month,
-      calls: calls30, calls_rows_30d: n(t.calls), agents_30d: n(t.agents), clients_30d: n(t.clients),
-      by_client: led.by_client, by_tool: led.by_tool, by_entry: led.by_entry, by_method: led.by_method,
-      by_day: series });
+    return Object.assign(out, { total, rate_per_hour: n((lastHour[0] || {}).calls), calls: calls30, clients_total: led.clients_total, peak_day: peak, by_day: series });
   } catch (e) {
-    return Object.assign(out, { total: null, calls: null, agents: null, clients: null, note: 'counter unavailable: ' + e.message });
+    return Object.assign(out, { total: null, calls: null, note: 'counter unavailable: ' + e.message });
   }
 }

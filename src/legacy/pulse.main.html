@@ -24,10 +24,6 @@
       <div class="lc-bars" role="img" aria-label="Calls per day, a bar for each day"></div>
       <div class="lc-axis"><span data-pulse-axis="first"></span><span data-pulse-axis="peak"></span><span data-pulse-axis="last"></span></div>
     </div>
-    <div class="live-tables">
-      <table class="live-t" data-pulse-table="doors"><caption>By door</caption><thead><tr><th scope="col">Door</th><th scope="col">Calls</th></tr></thead><tbody><tr><td colspan="2" class="live-wait">The numbers are at <a class="lk" href="/api/pulse?format=json">/api/pulse</a>.</td></tr></tbody></table>
-    </div>
-    <p class="live-stamp" data-pulse-stamp></p>
   </section>
 
   <h2 id="how">How we count</h2>
@@ -39,16 +35,13 @@
   <p>The same numbers, as JSON, for your own page or agent. Cached ten minutes; CORS open.</p>
   <pre><code>GET https://ilang.ai/api/pulse</code></pre>
   <dl class="fields">
-    <dt>total</dt><dd>calls at the three doors since <code>total_from</code>: what Cloudflare recorded at each door before its cutover (<code>doors</code>) plus every row the doors counted since</dd>
-    <dt>rate_per_hour</dt><dd>messages in the last 60 minutes</dd>
-    <dt>since</dt><dd>the rows since 2026-12-20, running: calls, agents (distinct agent ids, added up month by month), clients (distinct kinds of client software)</dd>
-    <dt>agents_total, clients_total, peak_day</dt><dd>the same agents and clients; the busiest day of the series</dd>
-    <dt>calls, calls_rows_30d, agents_30d, clients_30d</dt><dd>the last 30 days: at the three doors; the doors’ own rows</dd>
-    <dt>doors</dt><dd>each door with its base, its hosts and its last 30 days</dd>
-    <dt>doors</dt><dd>each door with its base, its hosts and its running total</dd>
-    <dt>by_client, by_tool, by_entry, by_method</dt><dd>running totals since 2026-12-20, each row with calls and agents</dd>
-    <dt>by_day</dt><dd>calls per day with the source of each day, <code>cloudflare</code> (before the cutover) or <code>server</code> (the doors themselves)</dd>
-    <dt>day, genesis</dt><dd>the day iLang is on, from its genesis date 2026-03-04</dd>
+    <dt>total</dt><dd>calls since <code>total_from</code></dd>
+    <dt>rate_per_hour</dt><dd>calls in the last 60 minutes</dd>
+    <dt>calls</dt><dd>calls in the last 30 days</dd>
+    <dt>clients_total</dt><dd>kinds of client software</dd>
+    <dt>peak_day</dt><dd>the busiest day and its calls</dd>
+    <dt>by_day</dt><dd>calls per day</dd>
+    <dt>day, genesis</dt><dd>the day iLang is on, from 2026-03-04</dd>
   </dl>
   <p>A badge with the headline numbers, for a README or a card:</p>
   <pre><code>[![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)</code></pre>
