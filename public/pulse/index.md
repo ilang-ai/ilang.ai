@@ -10,7 +10,9 @@ JSON: https://ilang.ai/api/pulse (cached ten minutes, CORS open). Badge (SVG): h
 - `total`: calls at the three doors since `total_from` (2026-11-01): what Cloudflare recorded at each door before it began counting for itself on 2026-12-20 (the gateway from 2026-11-01, the other two from 2026-11-20, as far back as Cloudflare keeps), plus every row the doors have counted since. Direct calls to ilang.ai/mcp before the cutover are not in it, so it is a floor.
 - `doors`: each door with its base, its hosts and its last 30 days.
 - `rate_per_hour`: messages in the last 60 minutes.
-- `calls`, `agents`, `clients`: the last 30 days, from the server's own rows: messages, distinct agent ids, distinct kinds of client software.
+- `calls`: the last 30 days at the three doors.
+- `agents_today`, `clients_today`: today, UTC: distinct agent ids and distinct kinds of client software.
+- `calls_rows_30d`, `agents`, `clients`: the doors' own rows of the last 30 days.
 - `by_client`, `by_tool`, `by_entry`, `by_method`: the last 30 days, each row with calls and agents.
 - `by_day`: calls per day with the source of each day, `cloudflare` (before the cutover) or `server` (the doors themselves).
 - `day`, `genesis`: the day iLang is on, from its genesis date 2026-03-04.

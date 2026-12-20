@@ -124,7 +124,7 @@
       if (ax.peak) ax.peak.textContent = T.peak + fmt(peak.calls) + ' · ' + peak.day;
     }
     put('day', Math.floor((Date.now() - genesis) / 864e5) + 1);
-    var shown = {}, keys = ['calls', 'agents', 'clients'], tick = null;
+    var shown = {}, keys = Object.keys(fields).filter(function(k){ return k !== 'day' && k !== 'total' && k !== 'rate'; }), tick = null;
     function count(d){
       // the total climbs at the last hour's rate between refreshes and snaps to the server's number on each
       if (tick) { clearInterval(tick); tick = null; }

@@ -15,10 +15,10 @@
       <p class="lt-note"><span data-pulse-rate hidden><b data-pulse="rate">·</b> an hour right now · </span>and counting</p>
     </div>
     <dl class="live-grid">
-      <div class="live-cell"><dt>Day of iLang</dt><dd data-pulse="day">·</dd><small>since 2026-03-04</small></div>
-      <div class="live-cell"><dt>Calls, last 30 days</dt><dd data-pulse="calls">·</dd><small>requests and JSON-RPC messages at the three doors</small></div>
-      <div class="live-cell"><dt>Distinct agents</dt><dd data-pulse="agents">·</dd><small>no cookies, no addresses kept</small></div>
-      <div class="live-cell"><dt>Kinds of client software</dt><dd data-pulse="clients">·</dd><small>read from the User-Agent</small></div>
+      <div class="live-cell"><dt>Day of iLang</dt><dd data-pulse="day">·</dd></div>
+      <div class="live-cell"><dt>Calls, last 30 days</dt><dd data-pulse="calls">·</dd></div>
+      <div class="live-cell"><dt>Agents today</dt><dd data-pulse="agents_today">·</dd></div>
+      <div class="live-cell"><dt>Kinds of client software today</dt><dd data-pulse="clients_today">·</dd></div>
     </dl>
     <div class="live-chart" data-pulse-chart>
       <div class="lc-head"><span>Calls per day</span><span class="lc-legend"><i class="gw"></i> what Cloudflare recorded at the doors, before 2026-12-20 <i class="sv"></i> the doors themselves, since</span></div>
@@ -44,7 +44,9 @@
   <dl class="fields">
     <dt>total</dt><dd>calls at the three doors since <code>total_from</code>: what Cloudflare recorded at each door before its cutover (<code>doors</code>) plus every row the doors counted since</dd>
     <dt>rate_per_hour</dt><dd>messages in the last 60 minutes</dd>
-    <dt>calls, agents, clients</dt><dd>the last 30 days: messages, distinct agent ids, distinct kinds of client software</dd>
+    <dt>calls</dt><dd>the last 30 days at the three doors</dd>
+    <dt>agents_today, clients_today</dt><dd>today, UTC: distinct agent ids and distinct kinds of client software</dd>
+    <dt>calls_rows_30d, agents, clients</dt><dd>the doors’ own rows of the last 30 days</dd>
     <dt>doors</dt><dd>each door with its base, its hosts and its last 30 days</dd>
     <dt>by_client, by_tool, by_entry, by_method</dt><dd>the last 30 days, each row with calls and agents</dd>
     <dt>by_day</dt><dd>calls per day with the source of each day, <code>cloudflare</code> (before the cutover) or <code>server</code> (the doors themselves)</dd>
