@@ -8,7 +8,7 @@
 import { loadData, lookup, faq } from './_lib.js';
 import ILV from '../public/playground/ilang-validator.js';
 import HINTS from './_modifier-hints.js';
-import { describe, record } from './_pulse.js';
+import { describe as describeCall, record } from './_pulse.js';
 
 const PROTOCOL = '2025-06-18';
 
@@ -430,7 +430,7 @@ export async function onRequestPost(context) {
   try { body = await request.json(); } catch (e) { return new Response(JSON.stringify(rpcErr(null, -32700, 'Parse error')), { status: 400, headers: Object.assign({ 'Content-Type': 'application/json' }, CORS) }); }
   const msgs = Array.isArray(body) ? body : [body];
   const out = [], calls = [];
-  for (const m of msgs) { const d = describe(m); if (d) calls.push(d); const r = await handle(m, env, origin); if (r) out.push(r); }
+  for (const m of msgs) { const d = describeCall(m); if (d) calls.push(d); const r = await handle(m, env, origin); if (r) out.push(r); }
   // Counting, not logging: what each message was, never what it carried (functions/_pulse.js; /privacy/#counting).
   try { await record(context, calls); } catch (e) {}
   if (out.length === 0) return new Response(null, { status: 202, headers: CORS });
