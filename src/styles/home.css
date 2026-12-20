@@ -45,6 +45,29 @@
 .anim .dial .needle{transition:transform .7s var(--ease)}
 .dial.live .needle{transition:transform .08s linear}
 .dial-cap{margin-top:14px;font-size:.9rem;color:var(--ink-3);max-width:46ch}
+/* ---------- the live board: the protocol server's use, in the first screen ---------- */
+.live{margin-top:clamp(36px,4.6vw,64px);border-top:1px solid var(--ink);padding-top:14px}
+.live-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+.live-head h2{font-family:var(--f-sans);font-weight:600;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:10px;margin:0}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--signal)}
+.anim .live-dot{animation:live-pulse 2.4s ease-out infinite}
+@keyframes live-pulse{0%{box-shadow:0 0 0 0 oklch(58% 0.12 76 / .45)}70%{box-shadow:0 0 0 10px oklch(58% 0.12 76 / 0)}100%{box-shadow:0 0 0 0 oklch(58% 0.12 76 / 0)}}
+.live-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.88rem;color:var(--ink-3);margin:0}
+.live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);margin:18px 0 0}
+.live-cell{border-left:1px solid var(--line);padding:4px 0 6px clamp(12px,1.4vw,18px)}
+.live-cell dt{font-size:.84rem;color:var(--ink-3);text-wrap:balance}
+.live-cell dd{margin:6px 0 0;font-family:var(--f-display);font-weight:500;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.02;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.live-cell small{display:block;margin-top:6px;font-size:.8rem;color:var(--ink-3)}
+.live-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:18px;margin-top:clamp(20px,2.6vw,32px)}
+.live-t{width:100%;border-collapse:collapse;font-size:.9rem}
+.live-t caption{text-align:left;font-size:.84rem;color:var(--ink-3);padding-bottom:8px;letter-spacing:.02em}
+.live-t th{font-weight:500;color:var(--ink-3);font-size:.8rem;text-align:left;border-bottom:1px solid var(--line);padding:0 0 6px}
+.live-t th+th,.live-t td+td{text-align:right;font-variant-numeric:tabular-nums;width:5.5em}
+.live-t td{padding:7px 0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.live-t td:first-child{position:relative}
+.live-t td i{position:absolute;left:0;bottom:-1px;height:2px;background:var(--signal);width:var(--w);transition:width .9s var(--ease)}
+.live-t .live-wait{color:var(--ink-3)}
+.live-stamp{margin:10px 0 0;font-size:.8rem;color:var(--ink-3);font-family:var(--f-mono);letter-spacing:.02em;min-height:1.2em}
 .hero-grid{margin-top:clamp(40px,5.2vw,80px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(28px,4.6vw,80px);align-items:start}
 .hero-def,.cta-row,.hero-lede,.models,.models-note{grid-column:1}
 .hero-lede{align-self:end}
@@ -194,10 +217,7 @@ code.in{font-family:var(--f-mono);font-size:.9em;color:var(--ink)}
 .idx .ls a{white-space:nowrap}
 .idx .doi{font-family:var(--f-mono);font-size:.78rem;color:var(--ink-3);text-align:right;overflow-wrap:anywhere}
 .idx-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:18px;font-size:.95rem}
-/* the pulse: the live count of the protocol server's use, and where iLang is listed */
-.pulse b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-family:var(--f-num)}
-.pulse .pl-live[hidden]{display:none}
-.no-js .pulse .pl-day{display:none}
+/* where iLang is listed and installable from */
 .hosts{margin-top:clamp(20px,2.4vw,32px)}
 .idx .nm a,.idx-foot a{display:inline-block;padding:5px 0}
 
@@ -217,7 +237,7 @@ code.in{font-family:var(--f-mono);font-size:.9em;color:var(--ink)}
   .why-lead,.why-text,.why-three,.faq-head,.faq-body{grid-column:1/-1}
   .why-three{margin-top:28px}.faq-body{margin-top:24px}
   .ways{grid-template-columns:1fr;gap:16px}
-  .hero-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}.live-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.live-tables{grid-template-columns:1fr}
   .def{grid-column:1;grid-row:auto;margin-top:clamp(28px,5vw,40px)}
   .fv{grid-template-columns:1fr}.fv-out{border-left:0;border-top:1px solid var(--face-line)}
   .reading{grid-template-columns:1fr;row-gap:14px}.rd-mark:empty{display:none}

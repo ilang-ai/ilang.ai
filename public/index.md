@@ -15,6 +15,10 @@ You keep saying what you want in your own words: your goals, your conditions, wh
 
 [Copy latest iLang](https://runtime.ilang.app/ilang-latest.md) [Read the specification →](https://ilang.ai/spec/)
 
+## iLang in use
+
+A live board on the page: the day iLang is on (genesis 2026-03-04) and, over the last 30 days, calls to the protocol server, distinct agents and kinds of client software, by client and by tool. The numbers are at https://ilang.ai/api/pulse (JSON, refreshed every ten minutes; kept without cookies or addresses, see https://ilang.ai/privacy#counting). A badge with the same numbers: https://ilang.ai/api/pulse-badge
+
 ## Artifacts
 
 Six iLang documents from the canon, pasted as written. Each page holds the file in iLang and in IML 0.6, with its DOI.
@@ -80,8 +84,6 @@ Every number here comes with its code and data under a DOI. We ask readers not t
 - **68.4% → 80.9%**: agreement between the judge and the reference on an unbiased random sample, over three days in production. [Production audit →](https://ilang.ai/research/datasets/judgment-layer-audit/)
 
 ## Built with iLang.
-
-Live count of the protocol server's use, over the last 30 days: calls, distinct agents and kinds of client software, by tool and by client, at https://ilang.ai/api/pulse (JSON; kept without cookies or addresses, see https://ilang.ai/privacy#counting). iLang's genesis date is 2026-03-04.
 
 - **iLang loader** (pip · npm, v1.1.6): The official iLang in every request, sha256-checked. [GitHub](https://github.com/ilang-ai/ilang) · [PyPI](https://pypi.org/project/ilang-protocol/) · [npm](https://www.npmjs.com/package/ilang-protocol)
 - **iLang runtime** (canon, 31k tokens): What an AI loads, built by CI from the canon. [GitHub](https://github.com/ilang-ai/ilang-spec/tree/main/runtime) · [Manifest](https://runtime.ilang.app/manifest.json) · [Full text](https://ilang.ai/runtime/full)

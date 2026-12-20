@@ -92,28 +92,46 @@
     (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(function(){ get().catch(function(){}); });
   })();
 
-  // ---- the pulse on the home page: the day iLang is on, and the live count from /api/pulse. Without the count,
-  // the day still shows; without scripts, only the link to the count.
+  // ---- the live board on the home page: the day iLang is on, the 30-day count from /api/pulse, by client and by
+  // tool; filled on load and every ten minutes while the page stays open. Without scripts, the links remain.
   (function(){
-    var box = $('#pulse'); if (!box) return;
+    var box = $('#live'); if (!box) return;
     var fields = {}; $$('[data-pulse]', box).forEach(function(b){ fields[b.getAttribute('data-pulse')] = b; });
-    function put(k, v){ var el = fields[k]; if (el && v != null && isFinite(v)) el.textContent = Number(v).toLocaleString('en-US'); }
-    var genesis = Date.parse(box.getAttribute('data-genesis') + 'T00:00:00Z');
+    var tables = {}; $$('[data-pulse-table]', box).forEach(function(t){ tables[t.getAttribute('data-pulse-table')] = t.tBodies[0]; });
+    var stamp = $('[data-pulse-stamp]', box), genesis = Date.parse(box.getAttribute('data-genesis') + 'T00:00:00Z');
+    var T = { none: '(none)', empty: 'Nothing counted yet.', since: 'Counted since ', updated: ' · updated ', utc: ' UTC' };
+    function fmt(v){ return Number(v).toLocaleString('en-US'); }
+    function put(k, v){ var el = fields[k]; if (el && v != null && isFinite(v)) el.textContent = fmt(v); }
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function rows(body, list, key){
+      if (!body || !list) return;
+      var top = list.slice(0, 8), max = Math.max.apply(null, top.map(function(r){ return Number(r.calls) || 0; }).concat([1]));
+      body.innerHTML = top.length ? top.map(function(r){
+        return '<tr><td><i style="--w:' + Math.round(100 * (Number(r.calls) || 0) / max) + '%"></i>' + esc(r[key] || T.none) + '</td><td>' + fmt(r.calls) + '</td><td>' + fmt(r.agents) + '</td></tr>';
+      }).join('') : '<tr><td colspan="3" class="live-wait">' + T.empty + '</td></tr>';
+    }
     put('day', Math.floor((Date.now() - genesis) / 864e5) + 1);
-    var live = $('[data-pulse-live]', box), keys = ['calls', 'agents', 'clients'];
-    fetch('/api/pulse', { headers: { accept: 'application/json' } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if (!d || d.calls == null || !live) return;
-      live.hidden = false;
-      if (reduce || !root.classList.contains('anim')) { keys.forEach(function(k){ put(k, d[k]); }); return; }
+    var shown = {}, keys = ['calls', 'agents', 'clients'];
+    function render(d){
+      rows(tables.by_client, d.by_client, 'client'); rows(tables.by_tool, d.by_tool, 'tool');
+      if (stamp && d.updated) stamp.textContent = T.since + (d.counting_since || '') + T.updated + new Date(d.updated).toISOString().replace('T', ' ').slice(0, 16) + T.utc;
+      if (reduce || !root.classList.contains('anim')) { keys.forEach(function(k){ put(k, d[k]); shown[k] = Number(d[k]); }); return; }
+      var from = {}; keys.forEach(function(k){ from[k] = shown[k] || 0; });
       var t0 = null;
       function step(now){
         if (t0 === null) t0 = now;
         var p = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3);
-        keys.forEach(function(k){ put(k, Math.round(Number(d[k]) * e)); });
-        if (p < 1) requestAnimationFrame(step);
+        keys.forEach(function(k){ put(k, Math.round(from[k] + (Number(d[k]) - from[k]) * e)); });
+        if (p < 1) requestAnimationFrame(step); else keys.forEach(function(k){ shown[k] = Number(d[k]); });
       }
       requestAnimationFrame(step);
-    }).catch(function(){});
+    }
+    function load(){
+      fetch('/api/pulse', { headers: { accept: 'application/json' } }).then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ if (d && d.calls != null) render(d); }).catch(function(){});
+    }
+    load();
+    setInterval(load, 600000);
   })();
 
 })();
