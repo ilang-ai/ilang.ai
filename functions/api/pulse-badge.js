@@ -7,7 +7,7 @@ const width = (t) => Math.round(t.length * 6.4 + 18);
 function svg(d) {
   const left = 'iLang in use';
   const right = d.calls == null ? 'counting from ' + d.counting_since
-    : 'day ' + d.day + ' \u00b7 ' + fmt(d.calls) + ' calls \u00b7 ' + fmt(d.agents) + ' agents \u00b7 ' + fmt(d.clients) + ' clients \u00b7 30d';
+    : fmt(d.total) + ' calls since ' + d.total_from + ' \u00b7 ' + fmt(d.agents) + ' agents \u00b7 ' + fmt(d.clients) + ' clients in 30d \u00b7 day ' + d.day;
   const lw = width(left) + 12, rw = width(right), H = 22, W = lw + rw, label = left + ': ' + right;
   return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" role="img" aria-label="' + label + '">' +
     '<title>' + label + '</title>' +

@@ -1,0 +1,210 @@
+{
+ "source": "Cloudflare GraphQL workersInvocationsAdaptive, scriptName ilang-mcp-gateway (mcp.ilang.ai), sum.requests by datetimeHour",
+ "from": "2026-11-01T09:00:00Z",
+ "until": "2026-12-20T06:00:00Z",
+ "requests": 203250,
+ "pulled_at": "2026-12-20T06:50Z",
+ "note": "Requests the mcp.ilang.ai gateway answered before the server began counting for itself on 2026-12-20. Cloudflare keeps 30 days of hourly counts at a time; this file was assembled from two pulls and is not recomputed. Direct calls to ilang.ai/mcp before the cutover are not in it.",
+ "by_day": [
+  {
+   "day": "2026-11-01",
+   "calls": 180
+  },
+  {
+   "day": "2026-11-02",
+   "calls": 4070
+  },
+  {
+   "day": "2026-11-03",
+   "calls": 1740
+  },
+  {
+   "day": "2026-11-04",
+   "calls": 2190
+  },
+  {
+   "day": "2026-11-05",
+   "calls": 640
+  },
+  {
+   "day": "2026-11-06",
+   "calls": 620
+  },
+  {
+   "day": "2026-11-07",
+   "calls": 1070
+  },
+  {
+   "day": "2026-11-08",
+   "calls": 1890
+  },
+  {
+   "day": "2026-11-09",
+   "calls": 1770
+  },
+  {
+   "day": "2026-11-10",
+   "calls": 1600
+  },
+  {
+   "day": "2026-11-11",
+   "calls": 1300
+  },
+  {
+   "day": "2026-11-12",
+   "calls": 690
+  },
+  {
+   "day": "2026-11-13",
+   "calls": 1870
+  },
+  {
+   "day": "2026-11-14",
+   "calls": 3480
+  },
+  {
+   "day": "2026-11-15",
+   "calls": 3180
+  },
+  {
+   "day": "2026-11-16",
+   "calls": 4710
+  },
+  {
+   "day": "2026-11-17",
+   "calls": 4040
+  },
+  {
+   "day": "2026-11-18",
+   "calls": 3500
+  },
+  {
+   "day": "2026-11-19",
+   "calls": 5000
+  },
+  {
+   "day": "2026-11-20",
+   "calls": 5110
+  },
+  {
+   "day": "2026-11-21",
+   "calls": 8950
+  },
+  {
+   "day": "2026-11-22",
+   "calls": 5230
+  },
+  {
+   "day": "2026-11-23",
+   "calls": 8880
+  },
+  {
+   "day": "2026-11-24",
+   "calls": 9610
+  },
+  {
+   "day": "2026-11-25",
+   "calls": 6500
+  },
+  {
+   "day": "2026-11-26",
+   "calls": 5430
+  },
+  {
+   "day": "2026-11-27",
+   "calls": 4680
+  },
+  {
+   "day": "2026-11-28",
+   "calls": 2882
+  },
+  {
+   "day": "2026-11-29",
+   "calls": 3816
+  },
+  {
+   "day": "2026-11-30",
+   "calls": 3844
+  },
+  {
+   "day": "2026-12-01",
+   "calls": 4602
+  },
+  {
+   "day": "2026-12-02",
+   "calls": 2996
+  },
+  {
+   "day": "2026-12-03",
+   "calls": 4339
+  },
+  {
+   "day": "2026-12-04",
+   "calls": 5477
+  },
+  {
+   "day": "2026-12-05",
+   "calls": 5044
+  },
+  {
+   "day": "2026-12-06",
+   "calls": 4009
+  },
+  {
+   "day": "2026-12-07",
+   "calls": 3931
+  },
+  {
+   "day": "2026-12-08",
+   "calls": 13070
+  },
+  {
+   "day": "2026-12-09",
+   "calls": 3205
+  },
+  {
+   "day": "2026-12-10",
+   "calls": 3319
+  },
+  {
+   "day": "2026-12-11",
+   "calls": 4802
+  },
+  {
+   "day": "2026-12-12",
+   "calls": 4349
+  },
+  {
+   "day": "2026-12-13",
+   "calls": 4264
+  },
+  {
+   "day": "2026-12-14",
+   "calls": 3117
+  },
+  {
+   "day": "2026-12-15",
+   "calls": 5327
+  },
+  {
+   "day": "2026-12-16",
+   "calls": 4037
+  },
+  {
+   "day": "2026-12-17",
+   "calls": 5812
+  },
+  {
+   "day": "2026-12-18",
+   "calls": 3849
+  },
+  {
+   "day": "2026-12-19",
+   "calls": 7894
+  },
+  {
+   "day": "2026-12-20",
+   "calls": 1550
+  }
+ ]
+}
