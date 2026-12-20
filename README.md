@@ -25,6 +25,7 @@
 [![HuggingFace](https://img.shields.io/badge/🤗-i--Lang-ffcc4d.svg?style=flat-square)](https://huggingface.co/i-Lang)
 [![Status](https://img.shields.io/badge/status-released-2e7d32.svg?style=flat-square)](https://github.com/ilang-ai/ilang-spec#version-history)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22865167.svg)](https://doi.org/10.5281/zenodo.22865167)
+[![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)
 
 [**Website**](https://ilang.ai) · [**Specification**](https://ilang.ai/spec/) · [**Research**](https://ilang.ai/research/) · [**AI See**](https://i.ilang.ai) · [**Dictionary**](https://github.com/ilang-ai/ilang-dict) · [**🤗 Hugging Face**](https://huggingface.co/i-Lang)
 
