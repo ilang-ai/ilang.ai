@@ -61,11 +61,8 @@
 .lt-note [hidden]{display:none}
 .live-chart{margin-top:clamp(20px,2.6vw,32px)}
 .lc-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font-size:.84rem;color:var(--ink-3)}
-.lc-legend i{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin:0 4px 0 10px;background:var(--ink-3);opacity:.55}
-.lc-legend i.sv{background:var(--signal);opacity:1}
 .lc-bars{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:10px;border-bottom:1px solid var(--line)}
-.lc-bars i{flex:1 1 0;min-width:1px;height:var(--h);background:var(--ink-3);opacity:.55}
-.lc-bars i.server{background:var(--signal);opacity:1}
+.lc-bars i{flex:1 1 0;min-width:1px;height:var(--h);background:var(--signal)}
 .anim .lc-bars i{transition:height .9s var(--ease)}
 .lc-axis{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink-3);font-family:var(--f-mono);margin-top:6px}
 .live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);margin:18px 0 0}
