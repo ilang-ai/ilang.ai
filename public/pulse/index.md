@@ -17,7 +17,7 @@ JSON: https://ilang.ai/api/pulse (cached ten minutes, CORS open). Badge (SVG): h
 
 ## How we count
 
-One row per request or JSON-RPC message at each door: the method, the tool name or path, the client software named in the User-Agent, the host the call came in by, and an agent id, a keyed hash of the network address and that software name whose key changes every month. No arguments, no text, no address. The rows live in Cloudflare Workers Analytics Engine and go, as events without the address, to Google Analytics 4. Full statement: https://ilang.ai/privacy#counting
+One row per request or JSON-RPC message at each door: the method, the tool name or path, the client software named in the User-Agent, the host the call came in by, and an agent id, a keyed hash of the network address and that software name whose key changes every month. No arguments, no text, no address.
 
 The Chinese site mirrors the JSON every ten minutes at https://ilang.cn/api/pulse and shows the same board at https://ilang.cn/pulse/.
 
