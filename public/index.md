@@ -81,7 +81,7 @@ Every number here comes with its code and data under a DOI. We ask readers not t
 
 ## Built with iLang.
 
-Live count of the protocol server's use, over the last 30 days: calls, distinct agents and kinds of client software, by tool and by client, at https://ilang.ai/api/pulse (JSON; kept without cookies or addresses, see https://ilang.ai/privacy/#counting). iLang's genesis date is 2026-03-04.
+Live count of the protocol server's use, over the last 30 days: calls, distinct agents and kinds of client software, by tool and by client, at https://ilang.ai/api/pulse (JSON; kept without cookies or addresses, see https://ilang.ai/privacy#counting). iLang's genesis date is 2026-03-04.
 
 - **iLang loader** (pip · npm, v1.1.6): The official iLang in every request, sha256-checked. [GitHub](https://github.com/ilang-ai/ilang) · [PyPI](https://pypi.org/project/ilang-protocol/) · [npm](https://www.npmjs.com/package/ilang-protocol)
 - **iLang runtime** (canon, 31k tokens): What an AI loads, built by CI from the canon. [GitHub](https://github.com/ilang-ai/ilang-spec/tree/main/runtime) · [Manifest](https://runtime.ilang.app/manifest.json) · [Full text](https://ilang.ai/runtime/full)
