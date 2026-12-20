@@ -102,7 +102,7 @@
     var stamp = $('[data-pulse-stamp]', box), chart = $('[data-pulse-chart]', box), rateWrap = $('[data-pulse-rate]', box);
     var genesis = Date.parse(box.getAttribute('data-genesis') + 'T00:00:00Z');
     var T = { none: '(none)', empty: 'Nothing counted yet.', updated: 'Updated ', utc: ' UTC', peak: 'peak ', doors: { mcp: 'The protocol server', 'dsh-mcp': 'The DSH MCP', runtime: 'The runtime files' } };
-    function fmt(v){ return Number(v).toLocaleString('en-US'); }
+    function fmt(v){ return isFinite(Number(v)) ? Number(v).toLocaleString('en-US') : '·'; }
     function put(k, v){ var el = fields[k]; if (el && v != null && isFinite(v)) el.textContent = fmt(v); }
     function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function rows(body, list, key){
@@ -140,7 +140,7 @@
       count(d);
       if (d.peak_day && d.peak_day.calls != null) put('peak', d.peak_day.calls);
       Object.keys(tables).forEach(function(k){
-        if (k === 'doors') rows(tables[k], (d.doors || []).map(function(x){ return { doors: T.doors[x.door] || x.name, calls: x.calls_total }; }), 'doors');
+        if (k === 'doors') rows(tables[k], (d.doors || []).map(function(x){ return { doors: T.doors[x.door] || x.name, calls: x.calls_total != null ? x.calls_total : (Number(x.base_requests) || 0) + (Number(x.calls_since) || 0) }; }), 'doors');
         else rows(tables[k], d[k], k.replace('by_', ''));
       });
       bars(d.by_day);
