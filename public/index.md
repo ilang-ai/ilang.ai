@@ -17,7 +17,7 @@ You keep saying what you want in your own words: your goals, your conditions, wh
 
 ## iLang in use
 
-A live board on the page: calls to the protocol server since 2026-11-01 (a running total that keeps climbing), the day iLang is on (genesis 2026-03-04) and, over the last 30 days, calls, distinct agents and kinds of client software, by client and by tool. The full board is https://ilang.ai/pulse/. The numbers are at https://ilang.ai/api/pulse (JSON, refreshed every ten minutes; kept without cookies or addresses, see https://ilang.ai/privacy#counting). A badge with the same numbers: https://ilang.ai/api/pulse-badge
+A live board on the page: calls to iLang's servers since 2026-11-01 at three doors, the protocol server, the DSH MCP and the runtime files (a running total that keeps climbing), the day iLang is on (genesis 2026-03-04) and, over the last 30 days, calls, distinct agents and kinds of client software, by client and by tool. The full board is https://ilang.ai/pulse/. The numbers are at https://ilang.ai/api/pulse (JSON, refreshed every ten minutes; kept without cookies or addresses, see https://ilang.ai/privacy#counting). A badge with the same numbers: https://ilang.ai/api/pulse-badge
 
 ## Artifacts
 

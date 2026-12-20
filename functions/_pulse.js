@@ -10,9 +10,11 @@ const CLIENTS = [
   [/chatgpt|openai/i, 'openai'], [/codex/i, 'codex'], [/gemini/i, 'gemini'], [/antigravity/i, 'antigravity'],
   [/hermes/i, 'hermes'], [/copilot/i, 'copilot'], [/vscode|visual studio code/i, 'vscode'], [/cline/i, 'cline'],
   [/mcp-remote/i, 'mcp-remote'], [/inspector/i, 'mcp-inspector'],
-  [/glama|smithery|pulsemcp|mcp\.so|mcpmarket|mcp[-.]directory|registry|scanner|crawler|spider|bot\b/i, 'registry-scan'],
+  [/workbuddy/i, 'workbuddy'], [/deepseek[-_ ]?harness|dsh\b/i, 'deepseek-harness'], [/ilang-protocol|ilang-loader/i, 'ilang-loader'],
+  [/glama|smithery|pulsemcp|mcp\.so|mcpmarket|mcp[-.]directory|registry|scanner|crawler|spider|probe|census|prober|collector|bot\b/i, 'registry-scan'],
   [/httpx|python-requests|aiohttp|python/i, 'python-sdk'], [/node|undici|axios/i, 'node-sdk'],
   [/go-http-client/i, 'go-client'], [/okhttp|java/i, 'java-client'], [/curl|wget|httpie/i, 'cli'],
+  [/mozilla|chrome|safari|firefox|edg\//i, 'browser'],
 ];
 export function clientOf(ua) {
   const s = String(ua || '').trim();
@@ -48,13 +50,13 @@ export async function record(context, calls) {
   const agent = (await sha((env.TELEMETRY_SALT || 'ilang') + '|' + month + '|' + ip + '|' + client)).slice(0, 32);
   const work = [];
   if (env.MCP_STATS && typeof env.MCP_STATS.writeDataPoint === 'function') {
-    try { for (const c of calls) env.MCP_STATS.writeDataPoint({ indexes: [agent], blobs: [c.method, c.tool, client, entry, ua.slice(0, 120)], doubles: [1] }); } catch (e) {}
+    try { for (const c of calls) env.MCP_STATS.writeDataPoint({ indexes: [agent], blobs: [c.method, c.tool, client, entry, ua.slice(0, 120), 'mcp'], doubles: [1] }); } catch (e) {}
   }
   if (env.GA4_API_SECRET && env.GA4_MEASUREMENT_ID) {
     const cid = String(parseInt(agent.slice(0, 8), 16)) + '.' + String(parseInt(agent.slice(8, 16), 16));
     const sid = String(parseInt(agent.slice(16, 24), 16));
     const events = calls.slice(0, 25).map((c) => ({ name: 'mcp_call',
-      params: { method: c.method, tool: c.tool || '(none)', client, entry, session_id: sid, engagement_time_msec: 1 } }));
+      params: { method: c.method, tool: c.tool || '(none)', client, entry, door: 'mcp', session_id: sid, engagement_time_msec: 1 } }));
     const url = GA + '?measurement_id=' + encodeURIComponent(env.GA4_MEASUREMENT_ID) + '&api_secret=' + encodeURIComponent(env.GA4_API_SECRET);
     work.push(fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ client_id: cid, events }) }).catch(() => {}));
   }

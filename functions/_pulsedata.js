@@ -1,9 +1,10 @@
-// The live count of the protocol server's use. Two sources, one ledger:
-//   1. functions/_pulse-base.json: what Cloudflare recorded at the mcp.ilang.ai gateway before the server counted for itself
-//      (2026-11-01 to the cutover on 2026-12-20), pulled once and kept as a file.
-//   2. The rows the server writes since the cutover (functions/_pulse.js) in Workers Analytics Engine, which keeps 90 days;
-//      finished days are added to a running total in KV (PULSE_KV, key "cum"), so the total outlives the rows.
-// total = base + finished days since the cutover + today so far. /api/pulse serves it as JSON, /api/pulse-badge as an SVG,
+// The live count of iLang's use at its three doors: the protocol server (mcp.ilang.ai, ilang.ai/mcp), the DSH MCP and site
+// (dsh.ilang.guide) and the runtime files (runtime.ilang.app). Two sources, one ledger:
+//   1. functions/_pulse-base.json: what Cloudflare recorded at each door before that door counted for itself (the gateway from
+//      2026-11-01, the other two from 2026-11-20, to their cutovers on 2026-12-20), pulled once and kept as a file.
+//   2. The rows the doors write since (functions/_pulse.js here, pulse.mjs in the two Workers) in Workers Analytics Engine, which
+//      keeps 90 days; finished days are added to a running total in KV (PULSE_KV, key "cum"), so the total outlives the rows.
+// total = the doors' bases + finished days since the cutover + today so far. /api/pulse serves it as JSON, /api/pulse-badge as an SVG,
 // /pulse/ as the board; all cached in ten-minute buckets.
 import base from './_pulse-base.json';
 export const GENESIS = Date.UTC(2026, 2, 4);   // 2026-03-04, the genesis date iLang declares for itself
@@ -11,7 +12,7 @@ export const SINCE = '2026-12-20';             // the day the server began count
 export const TTL = 600;
 const DATASET = 'ilang_mcp';
 const W30 = " FROM " + DATASET + " WHERE timestamp > NOW() - INTERVAL '30' DAY";
-const HOW = 'One row per JSON-RPC message to the iLang MCP server: method, tool, client software from the User-Agent, entry host, and a keyed hash of network address and client software whose key changes monthly. Nothing a call carries is kept: no arguments, no text, no address. total = requests Cloudflare recorded at the mcp.ilang.ai gateway from ' + base.from.slice(0, 10) + ' to the cutover (base) + every message the server counted since; the 30-day figures are from the rows since the cutover only. agents = distinct hashes in the window; clients = distinct kinds of client software. Counts are weighted by _sample_interval.';
+const HOW = 'One row per request or JSON-RPC message at each of the three doors of iLang (the protocol server mcp.ilang.ai and ilang.ai/mcp, the DSH MCP and site dsh.ilang.guide, the runtime files runtime.ilang.app): method, tool or path, client software from the User-Agent, host, door, and a keyed hash of network address and client software whose key changes monthly. Nothing a call carries is kept: no arguments, no text, no address. total = what Cloudflare recorded at each door before it counted for itself (see doors) + every row counted since; the 30-day figures are from the rows only. agents = distinct hashes in the window; clients = distinct kinds of client software. Counts are weighted by _sample_interval.';
 
 export function bucket() {
   const now = Math.floor(Date.now() / 1000), b = Math.floor(now / TTL);
@@ -47,11 +48,11 @@ async function cumulative(env, daily, today) {
 export async function pulseData(env) {
   const nowIso = new Date().toISOString(), today = dayOf(nowIso);
   const day = Math.floor((Date.now() - GENESIS) / 864e5) + 1;
-  const b = { requests: base.requests, from: base.from, until: base.until, source: base.source };
+  const b = { requests: base.requests, doors: base.doors.map((d) => ({ door: d.door, requests: d.requests, from: d.from, until: d.until, source: d.source })) };
   const out = { protocol: 'iLang', genesis: '2026-03-04', day, window_days: 30, counting_since: SINCE, base: b, updated: nowIso, how: HOW };
   if (!env.CF_PULSE_TOKEN || !env.CF_ACCOUNT_ID) return Object.assign(out, { total: null, calls: null, agents: null, clients: null, note: 'counter not configured' });
   try {
-    const [tot, byClient, byTool, byEntry, byMethod, byDay, lastHour] = await Promise.all([
+    const [tot, byClient, byTool, byEntry, byMethod, byDay, lastHour, byDoor] = await Promise.all([
       sql(env, 'SELECT SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents, COUNT(DISTINCT blob3) AS clients' + W30),
       sql(env, 'SELECT blob3 AS client, SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents' + W30 + ' GROUP BY client ORDER BY calls DESC LIMIT 40'),
       sql(env, 'SELECT blob2 AS tool, SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents' + W30 + " AND blob1 = 'tools/call' GROUP BY tool ORDER BY calls DESC LIMIT 40"),
@@ -59,6 +60,7 @@ export async function pulseData(env) {
       sql(env, 'SELECT blob1 AS method, SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents' + W30 + ' GROUP BY method ORDER BY calls DESC LIMIT 20'),
       sql(env, "SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents FROM " + DATASET + " WHERE timestamp > NOW() - INTERVAL '89' DAY GROUP BY d ORDER BY d"),
       sql(env, 'SELECT SUM(_sample_interval) AS calls FROM ' + DATASET + " WHERE timestamp > NOW() - INTERVAL '1' HOUR"),
+      sql(env, 'SELECT blob6 AS door, SUM(_sample_interval) AS calls, COUNT(DISTINCT index1) AS agents' + W30 + ' GROUP BY door ORDER BY calls DESC LIMIT 10'),
     ]);
     const t = tot[0] || {};
     const daily = byDay.map((x) => ({ day: String(x.d).slice(0, 10), calls: n(x.calls), agents: n(x.agents), source: 'server' }));
@@ -66,10 +68,13 @@ export async function pulseData(env) {
     const todayRow = daily.find((r) => r.day === today);
     const todayCalls = todayRow ? todayRow.calls : 0;
     const total = base.requests + cum.total + todayCalls;
-    // the daily series for the chart: the gateway's days before the cutover, the server's from it
-    const hist = base.by_day.filter((r) => r.day < SINCE).map((r) => ({ day: r.day, calls: r.calls, source: 'gateway' }));
-    const series = hist.concat(daily.filter((r) => r.day >= SINCE));
-    return Object.assign(out, { total, total_from: base.from.slice(0, 10), rate_per_hour: n((lastHour[0] || {}).calls), today_calls: todayCalls,
+    // the daily series for the chart: what Cloudflare recorded at the doors before the cutover day, the doors' own rows from it
+    const hist = {};
+    for (const d of base.doors) for (const r of d.by_day) if (r.day < SINCE) hist[r.day] = (hist[r.day] || 0) + r.calls;
+    const series = Object.keys(hist).sort().map((day) => ({ day, calls: hist[day], source: 'cloudflare' })).concat(daily.filter((r) => r.day >= SINCE));
+    const doors = base.doors.map((d) => ({ door: d.door, name: d.name, hosts: d.hosts, base_requests: d.requests, base_from: d.from, base_until: d.until,
+      calls_30d: n((byDoor.find((x) => (x.door || 'mcp') === d.door) || {}).calls), agents_30d: n((byDoor.find((x) => (x.door || 'mcp') === d.door) || {}).agents) }));
+    return Object.assign(out, { total, total_from: '2026-11-01', rate_per_hour: n((lastHour[0] || {}).calls), today_calls: todayCalls, doors,
       cumulative: { finished_days_total: cum.total, through: cum.through },
       calls: n(t.calls), agents: n(t.agents), clients: n(t.clients),
       by_client: rows(byClient, 'client'), by_tool: rows(byTool, 'tool'), by_entry: rows(byEntry, 'entry'), by_method: rows(byMethod, 'method'),
