@@ -32,12 +32,13 @@ const addDays = (day, k) => new Date(Date.parse(day + 'T00:00:00Z') + k * 864e5)
 // The ledger: running totals since the cutover that only grow. Finished days add their calls per client, tool, door and
 // method; finished months add their distinct agents (the agent id changes monthly, so months are the unit of "distinct").
 // Kept in KV (PULSE_KV, key "ledger") so the totals outlive the 90 days of rows; the current day and month are read live.
-const DIMS = { client: 'blob3', tool: 'blob2', entry: 'blob4', method: 'blob1' };
+const DIMS = { client: 'blob3', tool: 'blob2', entry: 'blob4', method: 'blob1', door: 'blob6' };
 const at = (day) => "toDateTime('" + day + " 00:00:00')";
 const monthOf = (day) => day.slice(0, 7);
 const monthStart = (m) => m + '-01';
 const nextMonth = (m) => { const [y, mo] = m.split('-').map(Number); return (mo === 12 ? (y + 1) + '-01' : y + '-' + String(mo + 1).padStart(2, '0')); };
 const addInto = (map, rows, key, field) => { for (const r of rows) { const k = String(r[key] == null ? '' : r[key]) || '(none)'; map[k] = (map[k] || 0) + n(r[field]); } };
+const doorKey = (k) => (k === '(none)' || k === '' ? 'mcp' : k);  // rows written before the door mark belong to the protocol server
 async function sums(env, fromDay, toDay) {
   // calls per dimension and in all, for timestamp in [fromDay, toDay)
   const w = ' FROM ' + DATASET + ' WHERE timestamp >= ' + at(fromDay) + (toDay ? ' AND timestamp < ' + at(toDay) : '');
@@ -60,7 +61,8 @@ async function ledger(env, today) {
   const yesterday = addDays(today, -1);
   let L = null;
   try { L = env.PULSE_KV ? await env.PULSE_KV.get('ledger', 'json') : null; } catch (e) { L = null; }
-  if (!L || !L.through) L = { through: addDays(SINCE, -1), total: 0, calls: { client: {}, tool: {}, entry: {}, method: {} }, months: {} };
+  if (!L || !L.through) L = { through: addDays(SINCE, -1), total: 0, calls: { client: {}, tool: {}, entry: {}, method: {}, door: {} }, months: {} };
+  for (const d of Object.keys(DIMS)) if (!L.calls[d]) L.calls[d] = {};
   let changed = false;
   if (L.through < yesterday) {
     const add = await sums(env, addDays(L.through, 1), today);
@@ -86,7 +88,8 @@ async function ledger(env, today) {
   }
   const agentsTotal = Object.keys(L.months).reduce((a, m) => a + n(L.months[m].agents), 0) + cur.agents;
   const table = (d) => Object.keys(calls[d]).map((k) => ({ [d]: k, calls: calls[d][k], agents: agents[d][k] || 0 })).sort((a, b) => b.calls - a.calls);
-  return { since_total: L.total + live.total, through: L.through, today_calls: live.total, months: Object.keys(L.months).length + 1,
+  const byDoor = {}; for (const k of Object.keys(calls.door)) byDoor[doorKey(k)] = (byDoor[doorKey(k)] || 0) + calls.door[k];
+  return { since_total: L.total + live.total, through: L.through, today_calls: live.total, months: Object.keys(L.months).length + 1, by_door: byDoor,
     agents_total: agentsTotal, clients_total: Object.keys(calls.client).length, agents_month: cur.agents,
     by_client: table('client').slice(0, 60), by_tool: table('tool').filter((r) => r.tool && !r.tool.startsWith('/') && r.tool !== '(none)').slice(0, 60), by_entry: table('entry').slice(0, 20), by_method: table('method').slice(0, 40) };
 }
@@ -119,6 +122,7 @@ export async function pulseData(env) {
     let calls30 = 0;
     for (const r of series) if (r.day >= from30) calls30 += r.calls;
     const doors = base.doors.map((d) => ({ door: d.door, name: d.name, hosts: d.hosts, base_requests: d.requests, base_from: d.from, base_until: d.until,
+      calls_since: n(led.by_door[d.door]), calls_total: d.requests + n(led.by_door[d.door]),
       calls_30d: n((byDoor.find((x) => (x.door || 'mcp') === d.door) || {}).calls), agents_30d: n((byDoor.find((x) => (x.door || 'mcp') === d.door) || {}).agents) }));
     return Object.assign(out, { total, total_from: '2026-11-01', rate_per_hour: n((lastHour[0] || {}).calls), today_calls: led.today_calls, doors,
       since: { from: SINCE, calls: led.since_total, agents: led.agents_total, clients: led.clients_total, ledger_through: led.through, months: led.months },
