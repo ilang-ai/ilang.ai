@@ -151,6 +151,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ilang.ai/pulse/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ilang.ai/memory/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

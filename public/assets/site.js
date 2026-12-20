@@ -92,14 +92,16 @@
     (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(function(){ get().catch(function(){}); });
   })();
 
-  // ---- the live board on the home page: the day iLang is on, the 30-day count from /api/pulse, by client and by
-  // tool; filled on load and every ten minutes while the page stays open. Without scripts, the links remain.
+  // ---- the live board (home page and /pulse/): the running total since 2026-11-01 ticking at the last hour's rate,
+  // the day iLang is on, the 30-day count, the calls per day and the tables; from /api/pulse on load and every ten
+  // minutes while the page stays open. Without scripts, the links remain.
   (function(){
     var box = $('#live'); if (!box) return;
     var fields = {}; $$('[data-pulse]', box).forEach(function(b){ fields[b.getAttribute('data-pulse')] = b; });
     var tables = {}; $$('[data-pulse-table]', box).forEach(function(t){ tables[t.getAttribute('data-pulse-table')] = t.tBodies[0]; });
-    var stamp = $('[data-pulse-stamp]', box), genesis = Date.parse(box.getAttribute('data-genesis') + 'T00:00:00Z');
-    var T = { none: '(none)', empty: 'Nothing counted yet.', since: 'Counted since ', updated: ' · updated ', utc: ' UTC' };
+    var stamp = $('[data-pulse-stamp]', box), chart = $('[data-pulse-chart]', box), rateWrap = $('[data-pulse-rate]', box);
+    var genesis = Date.parse(box.getAttribute('data-genesis') + 'T00:00:00Z');
+    var T = { none: '(none)', empty: 'Nothing counted yet.', since: 'Counted by the server since ', updated: ' · updated ', utc: ' UTC', peak: 'peak ' };
     function fmt(v){ return Number(v).toLocaleString('en-US'); }
     function put(k, v){ var el = fields[k]; if (el && v != null && isFinite(v)) el.textContent = fmt(v); }
     function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -110,10 +112,33 @@
         return '<tr><td><i style="--w:' + Math.round(100 * (Number(r.calls) || 0) / max) + '%"></i>' + esc(r[key] || T.none) + '</td><td>' + fmt(r.calls) + '</td><td>' + fmt(r.agents) + '</td></tr>';
       }).join('') : '<tr><td colspan="3" class="live-wait">' + T.empty + '</td></tr>';
     }
+    function bars(list){
+      if (!chart || !list || !list.length) return;
+      var days = list.slice(-60), max = Math.max.apply(null, days.map(function(r){ return Number(r.calls) || 0; }).concat([1])), peak = days[0];
+      days.forEach(function(r){ if ((Number(r.calls) || 0) > (Number(peak.calls) || 0)) peak = r; });
+      $('.lc-bars', chart).innerHTML = days.map(function(r){
+        return '<i class="' + (r.source === 'server' ? 'server' : 'gateway') + '" style="--h:' + Math.max(1, Math.round(100 * (Number(r.calls) || 0) / max)) + '%" title="' + esc(r.day) + ': ' + fmt(r.calls) + '"></i>';
+      }).join('');
+      var ax = {}; $$('[data-pulse-axis]', chart).forEach(function(e){ ax[e.getAttribute('data-pulse-axis')] = e; });
+      if (ax.first) ax.first.textContent = days[0].day; if (ax.last) ax.last.textContent = days[days.length - 1].day;
+      if (ax.peak) ax.peak.textContent = T.peak + fmt(peak.calls) + ' · ' + peak.day;
+    }
     put('day', Math.floor((Date.now() - genesis) / 864e5) + 1);
-    var shown = {}, keys = ['calls', 'agents', 'clients'];
+    var shown = {}, keys = ['calls', 'agents', 'clients'], tick = null;
+    function count(d){
+      // the total climbs at the last hour's rate between refreshes and snaps to the server's number on each
+      if (tick) { clearInterval(tick); tick = null; }
+      if (d.total == null) return;
+      var start = Number(d.total), perSec = (Number(d.rate_per_hour) || 0) / 3600, t0 = Date.now(), last = -1;
+      function show(){ var v = Math.floor(start + perSec * (Date.now() - t0) / 1000); if (v !== last) { last = v; put('total', v); } }
+      show();
+      if (rateWrap) { put('rate', d.rate_per_hour); rateWrap.hidden = !(Number(d.rate_per_hour) > 0); }
+      if (!reduce && perSec > 0) tick = setInterval(show, 1000);
+    }
     function render(d){
-      rows(tables.by_client, d.by_client, 'client'); rows(tables.by_tool, d.by_tool, 'tool');
+      count(d);
+      Object.keys(tables).forEach(function(k){ rows(tables[k], d[k], k.replace('by_', '')); });
+      bars(d.by_day);
       if (stamp && d.updated) stamp.textContent = T.since + (d.counting_since || '') + T.updated + new Date(d.updated).toISOString().replace('T', ' ').slice(0, 16) + T.utc;
       if (reduce || !root.classList.contains('anim')) { keys.forEach(function(k){ put(k, d[k]); shown[k] = Number(d[k]); }); return; }
       var from = {}; keys.forEach(function(k){ from[k] = shown[k] || 0; });
