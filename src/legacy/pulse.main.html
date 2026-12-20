@@ -1,23 +1,22 @@
 <main id="main" class="pulse-page">
 <section class="page-hero"><div class="container" data-path="ilang.ai / pulse">
 <h1>iLang in use</h1>
-<p class="sub">iLang’s servers, counted live at three doors: the protocol server, the DSH MCP and the runtime files. Every call since 1 November 2026, who calls and with what, refreshed every ten minutes. Counted at the doors themselves, kept without cookies or addresses.</p>
+<p class="sub">iLang’s servers, counted live. Refreshed every ten minutes.</p>
 </div></section>
 
 <section class="content"><div class="container">
   <section class="live" id="live" aria-labelledby="live-h" data-genesis="2026-03-04">
     <header class="live-head">
       <h2 id="live-h"><span class="live-dot" aria-hidden="true"></span>Live</h2>
-      <p class="live-meta"><span>Last 30 days unless said otherwise</span><span><a class="lk" href="/api/pulse?format=json" target="_blank" rel="noopener">JSON</a> · <a class="lk" href="/api/pulse-badge" target="_blank" rel="noopener">Badge</a></span></p>
+      <p class="live-meta"><span></span><span><a class="lk" href="/api/pulse?format=json" target="_blank" rel="noopener">JSON</a> · <a class="lk" href="/api/pulse-badge" target="_blank" rel="noopener">Badge</a></span></p>
     </header>
     <div class="live-total">
-      <div><p class="lt-label">Calls to iLang’s servers since <time datetime="2026-11-01">1 November 2026</time>: the protocol server, the DSH MCP and the runtime files</p><p class="lt-num" data-pulse="total">·</p></div>
+      <div><p class="lt-label">Calls to iLang’s servers since <time datetime="2026-11-01">1 November 2026</time></p><p class="lt-num" data-pulse="total">·</p></div>
       <p class="lt-note"><span data-pulse-rate hidden><b data-pulse="rate">·</b> an hour right now · </span>and counting</p>
     </div>
     <dl class="live-grid">
       <div class="live-cell"><dt>Day of iLang</dt><dd data-pulse="day">·</dd></div>
-      <div class="live-cell"><dt>Busiest day, calls</dt><dd data-pulse="peak">·</dd></div>
-      <div class="live-cell"><dt>Agents</dt><dd data-pulse="agents_total">·</dd></div>
+      <div class="live-cell"><dt>Calls, last 30 days</dt><dd data-pulse="calls">·</dd></div>
       <div class="live-cell"><dt>Kinds of client software</dt><dd data-pulse="clients_total">·</dd></div>
     </dl>
     <div class="live-chart" data-pulse-chart>
@@ -26,9 +25,9 @@
       <div class="lc-axis"><span data-pulse-axis="first"></span><span data-pulse-axis="peak"></span><span data-pulse-axis="last"></span></div>
     </div>
     <div class="live-tables">
-      <table class="live-t" data-pulse-table="by_client"><caption>By client software</caption><thead><tr><th scope="col">Client</th><th scope="col">Calls</th><th scope="col">Agents</th></tr></thead><tbody><tr><td colspan="3" class="live-wait">The numbers are at <a class="lk" href="/api/pulse?format=json">/api/pulse</a>.</td></tr></tbody></table>
-      <table class="live-t" data-pulse-table="by_tool"><caption>By tool</caption><thead><tr><th scope="col">Tool</th><th scope="col">Calls</th><th scope="col">Agents</th></tr></thead><tbody><tr><td colspan="3" class="live-wait">The numbers are at <a class="lk" href="/api/pulse?format=json">/api/pulse</a>.</td></tr></tbody></table>
-      <table class="live-t" data-pulse-table="by_entry"><caption>By door</caption><thead><tr><th scope="col">Host</th><th scope="col">Calls</th><th scope="col">Agents</th></tr></thead><tbody><tr><td colspan="3" class="live-wait">·</td></tr></tbody></table>
+      <table class="live-t" data-pulse-table="by_client"><caption>By client software</caption><thead><tr><th scope="col">Client</th><th scope="col">Calls</th></tr></thead><tbody><tr><td colspan="2" class="live-wait">The numbers are at <a class="lk" href="/api/pulse?format=json">/api/pulse</a>.</td></tr></tbody></table>
+      <table class="live-t" data-pulse-table="by_tool"><caption>By tool</caption><thead><tr><th scope="col">Tool</th><th scope="col">Calls</th></tr></thead><tbody><tr><td colspan="2" class="live-wait">The numbers are at <a class="lk" href="/api/pulse?format=json">/api/pulse</a>.</td></tr></tbody></table>
+      <table class="live-t" data-pulse-table="by_entry"><caption>By door</caption><thead><tr><th scope="col">Host</th><th scope="col">Calls</th></tr></thead><tbody><tr><td colspan="2" class="live-wait">·</td></tr></tbody></table>
     </div>
     <p class="live-stamp" data-pulse-stamp></p>
   </section>

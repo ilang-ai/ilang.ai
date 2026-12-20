@@ -107,10 +107,11 @@
     function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function rows(body, list, key){
       if (!body || !list) return;
+      var head = body.parentNode.tHead, cols = head && head.rows[0] ? head.rows[0].cells.length : 2;
       var top = list.slice(0, 8), max = Math.max.apply(null, top.map(function(r){ return Number(r.calls) || 0; }).concat([1]));
       body.innerHTML = top.length ? top.map(function(r){
-        return '<tr><td><i style="--w:' + Math.round(100 * (Number(r.calls) || 0) / max) + '%"></i>' + esc(r[key] || T.none) + '</td><td>' + fmt(r.calls) + '</td><td>' + fmt(r.agents) + '</td></tr>';
-      }).join('') : '<tr><td colspan="3" class="live-wait">' + T.empty + '</td></tr>';
+        return '<tr><td><i style="--w:' + Math.round(100 * (Number(r.calls) || 0) / max) + '%"></i>' + esc(r[key] || T.none) + '</td><td>' + fmt(r.calls) + '</td>' + (cols > 2 ? '<td>' + fmt(r.agents) + '</td>' : '') + '</tr>';
+      }).join('') : '<tr><td colspan="' + cols + '" class="live-wait">' + T.empty + '</td></tr>';
     }
     function bars(list){
       if (!chart || !list || !list.length) return;
