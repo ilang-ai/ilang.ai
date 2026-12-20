@@ -58,7 +58,7 @@
 .live-cell dt{font-size:.84rem;color:var(--ink-3);text-wrap:balance}
 .live-cell dd{margin:6px 0 0;font-family:var(--f-display);font-weight:500;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.02;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .live-cell small{display:block;margin-top:6px;font-size:.8rem;color:var(--ink-3)}
-.live-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:18px;margin-top:clamp(20px,2.6vw,32px)}
+.live-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:18px;align-items:start;margin-top:clamp(20px,2.6vw,32px)}
 .live-t{width:100%;border-collapse:collapse;font-size:.9rem}
 .live-t caption{text-align:left;font-size:.84rem;color:var(--ink-3);padding-bottom:8px;letter-spacing:.02em}
 .live-t th{font-weight:500;color:var(--ink-3);font-size:.8rem;text-align:left;border-bottom:1px solid var(--line);padding:0 0 6px}
