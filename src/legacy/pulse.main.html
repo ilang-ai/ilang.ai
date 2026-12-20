@@ -16,9 +16,9 @@
     </div>
     <dl class="live-grid">
       <div class="live-cell"><dt>Day of iLang</dt><dd data-pulse="day">·</dd></div>
-      <div class="live-cell"><dt>Calls, last 30 days</dt><dd data-pulse="calls">·</dd></div>
-      <div class="live-cell"><dt>Agents today</dt><dd data-pulse="agents_today">·</dd></div>
-      <div class="live-cell"><dt>Kinds of client software today</dt><dd data-pulse="clients_today">·</dd></div>
+      <div class="live-cell"><dt>Busiest day, calls</dt><dd data-pulse="peak">·</dd></div>
+      <div class="live-cell"><dt>Agents</dt><dd data-pulse="agents_total">·</dd></div>
+      <div class="live-cell"><dt>Kinds of client software</dt><dd data-pulse="clients_total">·</dd></div>
     </dl>
     <div class="live-chart" data-pulse-chart>
       <div class="lc-head"><span>Calls per day</span><span class="lc-legend"><i class="gw"></i> what Cloudflare recorded at the doors, before 2026-12-20 <i class="sv"></i> the doors themselves, since</span></div>
@@ -44,11 +44,11 @@
   <dl class="fields">
     <dt>total</dt><dd>calls at the three doors since <code>total_from</code>: what Cloudflare recorded at each door before its cutover (<code>doors</code>) plus every row the doors counted since</dd>
     <dt>rate_per_hour</dt><dd>messages in the last 60 minutes</dd>
-    <dt>calls</dt><dd>the last 30 days at the three doors</dd>
-    <dt>agents_today, clients_today</dt><dd>today, UTC: distinct agent ids and distinct kinds of client software</dd>
-    <dt>calls_rows_30d, agents, clients</dt><dd>the doors’ own rows of the last 30 days</dd>
+    <dt>since</dt><dd>the rows since 2026-12-20, running: calls, agents (distinct agent ids, added up month by month), clients (distinct kinds of client software)</dd>
+    <dt>agents_total, clients_total, peak_day</dt><dd>the same agents and clients; the busiest day of the series</dd>
+    <dt>calls, calls_rows_30d, agents_30d, clients_30d</dt><dd>the last 30 days: at the three doors; the doors’ own rows</dd>
     <dt>doors</dt><dd>each door with its base, its hosts and its last 30 days</dd>
-    <dt>by_client, by_tool, by_entry, by_method</dt><dd>the last 30 days, each row with calls and agents</dd>
+    <dt>by_client, by_tool, by_entry, by_method</dt><dd>running totals since 2026-12-20, each row with calls and agents</dd>
     <dt>by_day</dt><dd>calls per day with the source of each day, <code>cloudflare</code> (before the cutover) or <code>server</code> (the doors themselves)</dd>
     <dt>day, genesis</dt><dd>the day iLang is on, from its genesis date 2026-03-04</dd>
   </dl>

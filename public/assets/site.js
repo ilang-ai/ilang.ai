@@ -101,7 +101,7 @@
     var tables = {}; $$('[data-pulse-table]', box).forEach(function(t){ tables[t.getAttribute('data-pulse-table')] = t.tBodies[0]; });
     var stamp = $('[data-pulse-stamp]', box), chart = $('[data-pulse-chart]', box), rateWrap = $('[data-pulse-rate]', box);
     var genesis = Date.parse(box.getAttribute('data-genesis') + 'T00:00:00Z');
-    var T = { none: '(none)', empty: 'Nothing counted yet.', since: 'Counted by the server since ', updated: ' · updated ', utc: ' UTC', peak: 'peak ' };
+    var T = { none: '(none)', empty: 'Nothing counted yet.', since: 'Running totals since ', updated: ' · updated ', utc: ' UTC', peak: 'peak ' };
     function fmt(v){ return Number(v).toLocaleString('en-US'); }
     function put(k, v){ var el = fields[k]; if (el && v != null && isFinite(v)) el.textContent = fmt(v); }
     function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -124,7 +124,7 @@
       if (ax.peak) ax.peak.textContent = T.peak + fmt(peak.calls) + ' · ' + peak.day;
     }
     put('day', Math.floor((Date.now() - genesis) / 864e5) + 1);
-    var shown = {}, keys = Object.keys(fields).filter(function(k){ return k !== 'day' && k !== 'total' && k !== 'rate'; }), tick = null;
+    var shown = {}, keys = Object.keys(fields).filter(function(k){ return k !== 'day' && k !== 'total' && k !== 'rate' && k !== 'peak'; }), tick = null;
     function count(d){
       // the total climbs at the last hour's rate between refreshes and snaps to the server's number on each
       if (tick) { clearInterval(tick); tick = null; }
@@ -137,6 +137,7 @@
     }
     function render(d){
       count(d);
+      if (d.peak_day && d.peak_day.calls != null) put('peak', d.peak_day.calls);
       Object.keys(tables).forEach(function(k){ rows(tables[k], d[k], k.replace('by_', '')); });
       bars(d.by_day);
       if (stamp && d.updated) stamp.textContent = T.since + (d.counting_since || '') + T.updated + new Date(d.updated).toISOString().replace('T', ' ').slice(0, 16) + T.utc;
