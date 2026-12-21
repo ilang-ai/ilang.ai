@@ -15,7 +15,7 @@ The result tables are at [`/data/ilang-conformance-v2/`](/data/ilang-conformance
 | [`pairs.tsv`](/data/ilang-conformance-v2/pairs.tsv) | The eleven pairs with both scores, the difference and whether the arms match in parameters |
 | [`SCOREBOARD-2026-12-10.md`](/data/ilang-conformance-v2/SCOREBOARD-2026-12-10.md) | The board section for these runs, verbatim |
 
-Code, corpus and per-run manifests: [github.com/ilang-ai/ilang-conformance](https://github.com/ilang-ai/ilang-conformance), concept DOI [10.5281/zenodo.22864929](https://doi.org/10.5281/zenodo.22864929). The [v1 dataset](/datasets/ilang-conformance/) of September 2026 was scored against an earlier canon and is not comparable.
+Code, corpus and per-run manifests: [github.com/ilang-ai/ilang-conformance](https://github.com/ilang-ai/ilang-conformance), concept DOI [10.5281/zenodo.22864929](https://doi.org/10.5281/zenodo.22864929). The corpus itself is on Hugging Face as [i-Lang/ilang-conformance](https://huggingface.co/datasets/i-Lang/ilang-conformance), one config per track for `datasets.load_dataset`. The [v1 dataset](/datasets/ilang-conformance/) of September 2026 was scored against an earlier canon and is not comparable.
 
 ## Quick stats
 

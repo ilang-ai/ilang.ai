@@ -9,7 +9,7 @@ The stream is the Hugging Face dataset [i-Lang/ilang-judge-observations](https:/
 
 ## What one line is
 
-An observation records what the judgment layer saw and decided at one moment of a bot's loop: before a reply was generated, before a tool ran, or before an outgoing reply was sent. It carries the eleven dimensions of the iLang v5.0 vector (two decimals), the three-level probabilities each came from, the model's confidence per dimension, the mode `f_v5` computed (M1 to M8) and the step that decided it, the direct five-class answer the same model (TypeSafe Jev) gave in the same call and whether it disagreed with the f_v5 mode, latencies, token usage and version pins (canon commit `cad65e2`, the sealed v5.0 Pre 2.4.1). Identifiers are HMAC pseudonyms; no message text, text hash or tool argument leaves the operator's machine, and every export runs a leak check against its own input before anything is uploaded.
+An observation records what the judgment layer saw and decided at one moment of a bot's loop: before a reply was generated, before a tool ran, or before an outgoing reply was sent. It carries the eleven dimensions of the iLang v5.0 vector (two decimals), the three-level probabilities each came from, the model's confidence per dimension, the mode `f_v5` computed (M1 to M8) and the step that decided it, the direct five-class answer the same model (TypeSafe Jev) gave in the same call and whether it disagreed with the f_v5 mode, latencies, token usage and version pins (canon commit `cad65e2`, the sealed v5.0 Pre 2.4.1). Identifiers are HMAC pseudonyms; no message text, text hash or tool argument is in it.
 
 ## Why it matters
 
