@@ -44,7 +44,7 @@ iLang is an AI-native communication protocol: 88 verbs, 29 core modifiers plus a
 ::STATE{@SITE, name:ilang.ai, role:protocol_canon, auth:none}
 ::STATE{@LOOKUP, url:https://ilang.ai/api/agent/lookup, method:GET, param:q}
 ::STATE{@FAQ, url:https://ilang.ai/api/agent/faq, method:GET, param:q}
-::STATE{@MCP, url:https://mcp.ilang.ai/mcp, cn:https://mcp.ilang.cn/mcp, transport:streamable_http, tools:ilang_runtime+ilang_runtime_lite+ilang_full+ilang_validate+ilang_lookup+ilang_faq+ilang_soul+ilang_source_book+ilang_book_check, prompt:ilang}
+::STATE{@MCP, url:https://mcp.ilang.ai/mcp, cn:https://mcp.ilang.cn/mcp, transport:streamable_http, tools:ilang_runtime+ilang_runtime_lite+ilang_full+ilang_validate+ilang_lookup+ilang_faq+ilang_soul+ilang_source_book+ilang_book_check+ilang_mem_forever+ilang_route+ilang_audit+ilang_video, prompts:ilang+source_book+route+audit+video+memory}
 ::STATE{@SOUL, url:https://ilang.ai/soul/SOUL.ilang.md, iml:https://ilang.ai/soul/SOUL.iml, page:https://ilang.ai/soul/, version:2.1, doi:10.5281/zenodo.24641900, license:MIT}
 ::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.ilang.md, iml:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.iml, page:https://ilang.ai/source-book/, version:2.13, doi:10.5281/zenodo.25317249, license:MIT}
 ::STATE{@FIELD_MAP, url:https://ilang.ai/research/protocol/field-map/index.md, page:https://ilang.ai/research/protocol/field-map/, doi:10.5281/zenodo.25202311, terms:12, type_in_lookup:field_term}

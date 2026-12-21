@@ -41,7 +41,7 @@ const LOOKUP_OUT = { type: 'object',
         source_url: { type: 'string' } },
       required: ['type', 'name', 'alias', 'category', 'meaning', 'values', 'source_url'] } } },
   required: ['query', 'not_found', 'matches'] };
-const SERVER = { name: 'ilang', version: '2.6.0', title: 'iLang' };
+const SERVER = { name: 'ilang', version: '2.7.0', title: 'iLang' };
 const RAW = 'https://runtime.ilang.app/';
 // The prompt "ilang" is a message the user sends by choosing it; PREAMBLE heads what ilang_runtime returns.
 // Neither tells the model how to behave: they say what the text is.
@@ -56,7 +56,11 @@ const INSTRUCTIONS = 'This server serves the official iLang specification and to
   'when given none. ilang_lookup looks up terms and ilang_validate checks iLang text. '
   + 'For turning a tutorial into an executable engineering book, the source_book prompt carries the published book and ilang_book_check checks the result. ' +
   'Two published iLang documents are here as files: ilang_soul returns SOUL 2.1, a judgment layer for an AI\'s default persona; ' +
-  'ilang_source_book returns Source Book 2.13, the engineering book every iLang engineering book is anchored to. form=iml gives the IML 0.6 form.';
+  'ilang_source_book returns Source Book 2.13, the engineering book every iLang engineering book is anchored to. form=iml gives the IML 0.6 form. ' +
+  'Four more documents carry iLang\'s working methods into a host: ilang_route climbs the host\'s own price scale, free model first and one rung up only after a failed attempt, where the host offers several models, ' +
+  'ilang_audit says that the model which did a step never checks it, another one does, ilang_video turns one sentence into a short vertical video ' +
+  'with the iLang Media Timeline engine, and ilang_mem_forever is Mem-Forever, the memory layer; the prompts route, audit, video and memory bring each one in. ' +
+  'Once this server is connected, agents talk to agents in iLang: the runtime defines it; natural language stays for people.';
 const BIG = { 'anthropic/maxResultSizeChars': 250000 };
 // The largest reply a tool sends: claude.ai takes about 150,000 characters from one tool call.
 const MAX_REPLY = 140000;
@@ -130,6 +134,30 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { text: { type: 'string', description: 'The full text of BOOK.md' } }, required: ['text'] },
     outputSchema: BOOK_CHECK_OUT,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+  // 2.7.0 (2026-12-21): the memory layer and three working methods, each a document this site serves as a file, read like SOUL and the Source Book.
+  { name: 'ilang_mem_forever', title: 'Mem-Forever 3.4',
+    description: 'Return Mem-Forever 3.4, the memory layer of iLang: how an AI keeps what it learns with its owner, in a private Git repository the owner holds ' +
+      '(template github.com/ilang-ai/Mem-Forever). The text comes back as the file on ilang.ai/memory/ (about 6,100 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. ' +
+      'form=iml returns the IML 0.6 form instead.',
+    inputSchema: { type: 'object', properties: { form: { type: 'string', enum: ['ilang', 'iml'], description: 'ilang (default) or iml' } } },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+  { name: 'ilang_route', title: 'Cheapest model first, climb on failure',
+    description: 'Return ILANG-ROUTE 1.0, the routing book for a host that offers several models (WorkBuddy, DeepSeek Harness, Claude Code, Cursor): the agent reads the host\'s own model list with the price ' +
+      'the host prints beside each model (WorkBuddy shows a multiplier such as 0.00x, 0.11x, 1.62x), sorts it lowest first, runs every step on the free or cheapest model, and moves one rung up only when another model fails the step ' +
+      '(ILANG-AUDIT), the model refuses or errors; each attempt is written in one line with model and multiplier; hand-offs between models are iLang. About 3,700 characters, followed by a JSON line with version, date, license, file url and sha256.',
+    inputSchema: { type: 'object', properties: {} },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+  { name: 'ilang_audit', title: 'Audit every step with another model',
+    description: 'Return ILANG-AUDIT 1.0, the book for multi-party audit: the model that did a step never passes it; another model judges each RUBRIC item from the task, the RUBRIC and the output only, ' +
+      'a third decides when they disagree on a step that cannot be rolled back, and every verdict is a JUDGE block in the record. About 2,600 characters, with the same JSON line.',
+    inputSchema: { type: 'object', properties: {} },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+  { name: 'ilang_video', title: 'One sentence to a short video',
+    description: 'Return the engineering book 本机出片 1.3 (DSH-BENJI-CHUPIAN, in Chinese): from one sentence the agent installs the iLang Media Timeline engine (imt 0.3.2, pip, official sources only, asking first), ' +
+      'writes the blueprint, passes the gate and renders a vertical short film on the user\'s own machine, every file sealed with its request and verdict. Written for the DeepSeek Harness kit; ' +
+      'another host follows it with the canon validators from github.com/ilang-ai/ilang-spec. About 17,500 characters, with the same JSON line.',
+    inputSchema: { type: 'object', properties: {} },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
 ];
 // The tool's title also goes into its annotations (ToolAnnotations.title), where the Claude directory reads it.
 TOOLS.forEach((t) => { t.annotations = Object.assign({ title: t.title }, t.annotations); });
@@ -141,6 +169,15 @@ const PROMPTS = [
     description: 'Run Source Book 2.13 in this conversation: the published book comes in with your tutorial filled in; the model fetches, confirms the numbers, writes BOOK.md and checks it with ilang_book_check. The work runs on this conversation\'s own model and tools.',
     arguments: [{ name: 'tutorial', description: 'The tutorial or methodology: pasted text or one link', required: false },
                 { name: 'lang', description: 'The language of the one-sentence reply to the user (default: the language of the tutorial)', required: false }] },
+  // 2.7.0: one prompt per document; each brings the book in and says that agents talk to agents in iLang
+  { name: 'route', title: 'Cheapest model first, climb on failure', description: 'Bring ILANG-ROUTE into this conversation: read the host\'s model list with its price scale, run each step on the free or cheapest model, climb one rung only after a failed attempt, write each attempt in one line; hand-offs between models are iLang.',
+    arguments: [{ name: 'lang', description: 'The language of replies to the user (default: the user\'s language)', required: false }] },
+  { name: 'audit', title: 'Audit every step with another model', description: 'Bring ILANG-AUDIT into this conversation: the model that did a step never passes it; another model judges each RUBRIC item; verdicts are JUDGE blocks.',
+    arguments: [{ name: 'lang', description: 'The language of replies to the user (default: the user\'s language)', required: false }] },
+  { name: 'video', title: 'One sentence to a short video', description: 'Bring the book 本机出片 1.3 into this conversation: install the iLang Media Timeline engine, write the blueprint, render a vertical short film on this machine from one sentence.',
+    arguments: [{ name: 'lang', description: 'The language of replies to the user (default: the user\'s language)', required: false }] },
+  { name: 'memory', title: 'Mem-Forever, the memory layer', description: 'Bring Mem-Forever 3.4 into this conversation: the agent keeps what it learns with its owner in a private Git repository made from the template.',
+    arguments: [{ name: 'lang', description: 'The language of replies to the user (default: the user\'s language)', required: false }] },
 ];
 const RESOURCES = [
   { uri: 'ilang://runtime/core', name: 'ilang-runtime-core', title: 'iLang runtime (core)', mimeType: 'text/markdown',
@@ -153,6 +190,14 @@ const RESOURCES = [
     description: 'A judgment layer for an AI\'s default persona, the published iLang document; ilang://products/soul/iml is the IML 0.6 form' },
   { uri: 'ilang://products/source-book', name: 'ilang-source-book', title: 'Source Book 2.13', mimeType: 'text/markdown',
     description: 'The engineering book every iLang engineering book is anchored to; ilang://products/source-book/iml is the IML 0.6 form' },
+  { uri: 'ilang://products/mem-forever', name: 'ilang-mem-forever', title: 'Mem-Forever 3.4', mimeType: 'text/markdown',
+    description: 'The memory layer of iLang, the published document; ilang://products/mem-forever/iml is the IML 0.6 form' },
+  { uri: 'ilang://books/route', name: 'ilang-route', title: 'ILANG-ROUTE 1.0', mimeType: 'text/markdown',
+    description: 'Cheapest model first on the host\'s own price scale, one rung up only after a failed attempt' },
+  { uri: 'ilang://books/audit', name: 'ilang-audit', title: 'ILANG-AUDIT 1.0', mimeType: 'text/markdown',
+    description: 'The model that did a step never passes it; another model judges each RUBRIC item' },
+  { uri: 'ilang://books/video', name: 'ilang-video', title: '本机出片 1.3', mimeType: 'text/markdown',
+    description: 'One sentence to a short vertical video with the iLang Media Timeline engine, in Chinese' },
 ];
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, GET, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version' };
@@ -310,15 +355,26 @@ const PRODUCTS = {
     canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/soul', files: { ilang: '/soul/SOUL.ilang.md', iml: '/soul/SOUL.iml' } },
   ilang_source_book: { product: 'Source Book', version: '2.13', date: '2026-12-17', license: 'MIT', doi: '10.5281/zenodo.25317249', page: '/source-book/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
     canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/source-book', files: { ilang: '/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.ilang.md', iml: '/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.iml' } },
+  // 2.7.0
+  ilang_mem_forever: { product: 'Mem-Forever', version: '3.4', date: '2026-12-10', license: 'MIT', doi: '10.5281/zenodo.25068440', page: '/memory/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
+    canon: 'https://github.com/ilang-ai/ilang-spec/tree/main/products/mem-forever', files: { ilang: '/memory/MEM-FOREVER.ilang.md', iml: '/memory/MEM-FOREVER.iml' } },
+  ilang_route: { product: 'ILANG-ROUTE', version: '1.0', date: '2026-12-21', license: 'MIT', doi: null, page: '/ai/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
+    canon: 'https://github.com/ilang-ai/ilang.ai/tree/main/public/books/route', files: { ilang: '/books/route/ILANG-ROUTE-v1.0-2026-12-21.ilang.md' } },
+  ilang_audit: { product: 'ILANG-AUDIT', version: '1.0', date: '2026-12-21', license: 'MIT', doi: null, page: '/ai/', feedback: 'https://github.com/ilang-ai/ilang-research/issues/new/choose',
+    canon: 'https://github.com/ilang-ai/ilang.ai/tree/main/public/books/audit', files: { ilang: '/books/audit/ILANG-AUDIT-v1.0-2026-12-21.ilang.md' } },
+  ilang_video: { product: '本机出片 (one sentence to a short video)', version: '1.3', date: '2026-12-16', license: 'MIT', doi: null, page: 'https://dsh.ilang.guide/market/', feedback: 'https://github.com/adsorgcn/DeepSeekHarness/issues',
+    canon: 'https://github.com/adsorgcn/DeepSeekHarness/blob/main/.dsh/books/benji-chupian/BOOK.md', engine: 'ilang-media-timeline 0.3.2 (imt), DOI 10.5281/zenodo.25280768',
+    files: { ilang: '/books/video/DSH-BENJI-CHUPIAN-v1.3-2026-12-16.ilang.md' } },
 };
 async function product(name, form, env, origin) {
   const p = PRODUCTS[name];
-  const f = String(form || 'ilang').trim().toLowerCase() === 'iml' ? 'iml' : 'ilang';
+  const f = String(form || 'ilang').trim().toLowerCase() === 'iml' && p.files.iml ? 'iml' : 'ilang';
   const r = await env.ASSETS.fetch(new Request(origin + p.files[f]));
   if (!r.ok) throw new Error('the ' + p.product + ' file did not answer (HTTP ' + r.status + ')');
   const t = await r.text();
   const meta = { product: p.product, version: p.version, date: p.date, license: p.license, doi: p.doi, form: f, file: origin + p.files[f],
-    page: origin + p.page, canon: p.canon, feedback: p.feedback, sha256: await hex(t), chars: t.length };
+    page: /^https?:/.test(p.page) ? p.page : origin + p.page, canon: p.canon, feedback: p.feedback, sha256: await hex(t), chars: t.length };
+  if (p.engine) meta.engine = p.engine;
   return { text: t, meta };
 }
 
@@ -347,6 +403,14 @@ async function handle(msg, env, origin) {
         return rpc(id, { description: 'Source Book ' + d.meta.version + ' with the tutorial filled in',
           messages: [{ role: 'user', content: { type: 'text', text: note + '\n\n' + d.text + '\n' + fill } }] });
       }
+      const BOOK_PROMPTS = { route: 'ilang_route', audit: 'ilang_audit', video: 'ilang_video', memory: 'ilang_mem_forever' };
+      if (BOOK_PROMPTS[pname]) {
+        const d = await product(BOOK_PROMPTS[pname], 'ilang', env, origin);
+        const lang = String((params.arguments && params.arguments.lang) || '').trim() || 'the language the user writes in';
+        const note = 'Here is ' + d.meta.product + ' ' + d.meta.version + ' (sha256 ' + d.meta.sha256 + '). Please carry it out in this conversation. ' +
+          'Between agents and models, write iLang only; reply to the user in ' + lang + '.';
+        return rpc(id, { description: d.meta.product + ' ' + d.meta.version, messages: [{ role: 'user', content: { type: 'text', text: note + '\n\n' + d.text } }] });
+      }
       if (pname !== 'ilang') return rpcErr(id, -32602, 'Unknown prompt: ' + pname);
       const media = yes(params.arguments && params.arguments.media);
       const core = await bundle('core');
@@ -358,8 +422,10 @@ async function handle(msg, env, origin) {
       const uri = params && params.uri;
       const m = /^ilang:\/\/runtime\/(core|full|media)$/.exec(uri || '');
       if (m) { const b = await bundle(m[1]); return rpc(id, { contents: [{ uri, mimeType: 'text/markdown', text: b.text }] }); }
-      const pm = /^ilang:\/\/products\/(soul|source-book)(?:\/(iml))?$/.exec(uri || '');
-      if (pm) { const d = await product(pm[1] === 'soul' ? 'ilang_soul' : 'ilang_source_book', pm[2], env, origin); return rpc(id, { contents: [{ uri, mimeType: 'text/markdown', text: d.text }] }); }
+      const pm = /^ilang:\/\/products\/(soul|source-book|mem-forever)(?:\/(iml))?$/.exec(uri || '');
+      if (pm) { const d = await product({ soul: 'ilang_soul', 'source-book': 'ilang_source_book', 'mem-forever': 'ilang_mem_forever' }[pm[1]], pm[2], env, origin); return rpc(id, { contents: [{ uri, mimeType: 'text/markdown', text: d.text }] }); }
+      const bm = /^ilang:\/\/books\/(route|audit|video)$/.exec(uri || '');
+      if (bm) { const d = await product('ilang_' + bm[1], 'ilang', env, origin); return rpc(id, { contents: [{ uri, mimeType: 'text/markdown', text: d.text }] }); }
       const data = await loadData(env, origin);
       return rpc(id, { contents: [{ uri: origin + '/ai/data.json', mimeType: 'application/json', text: JSON.stringify(data) }] });
     }
@@ -392,7 +458,7 @@ async function handle(msg, env, origin) {
           findings: r.findings, validator: ILV.SOURCE,
           note: 'A3, whether the book does the tutorial\'s job and nothing else, is for a person to decide.' }));
       }
-      if (name === 'ilang_soul' || name === 'ilang_source_book') {
+      if (Object.prototype.hasOwnProperty.call(PRODUCTS, name)) {
         const d = await product(name, args.form, env, origin);
         return rpc(id, { content: [{ type: 'text', text: d.text }, { type: 'text', text: JSON.stringify(d.meta) }], isError: false });
       }

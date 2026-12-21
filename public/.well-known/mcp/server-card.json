@@ -2,10 +2,10 @@
   "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
   "serverInfo": {
     "name": "ilang",
-    "version": "2.5.2",
+    "version": "2.7.0",
     "title": "iLang"
   },
-  "description": "Gives a model the official iLang: the runtime a model loads (about 30,700 tokens, verified against the canon's sha256), its syntax and vocabulary alone (about 19,000 characters) for writing and checking iLang, the full text for any section it leaves out, the canon grammar validator, lookup over the dictionary and the ilang.ai FAQ, and the two published iLang documents, SOUL 2.1 and Source Book 2.13, as files with version, DOI and sha256. Read-only, no authentication. A China node answers the same at https://mcp.ilang.cn/mcp.",
+  "description": "Gives a model the official iLang: the runtime a model loads (about 30,700 tokens, verified against the canon's sha256), its syntax and vocabulary alone (about 19,000 characters) for writing and checking iLang, the full text for any section it leaves out, the canon grammar validator, lookup over the dictionary and the ilang.ai FAQ, the three published iLang documents, SOUL 2.1, Source Book 2.13 and Mem-Forever 3.4 (the memory layer), as files with version, DOI and sha256, and three working books: ILANG-ROUTE (the cheapest model first on the host's own price scale, one rung up only after a failed attempt, discounts included), ILANG-AUDIT (every step judged by a model other than the one that did it) and 本机出片 1.3 (one sentence to a short vertical video on the user's own machine). Read-only, no authentication. A China node answers the same at https://mcp.ilang.cn/mcp. Once connected, agents talk to agents in iLang; natural language stays for people.",
   "protocolVersion": "2025-06-18",
   "endpoint": "https://mcp.ilang.ai/mcp",
   "transport": {
@@ -34,8 +34,9 @@
   "tools": [
     {
       "name": "ilang_runtime",
-      "description": "Return the official iLang runtime, the working text of the specification; media=true returns the media extension instead.",
+      "description": "iLang is a specification between humans and AI: before the AI acts, it defines what that action is authorized to become; after, code checks whether it was done right. Return the official iLang runtime, the working text of the specification (about 30,700 tokens), verified against the canon's sha256, for tasks that need iLang's execution or judgment rules; ilang_runtime_lite is enough to read and write iLang. media=true returns the image, video and audio extension instead (about 18,100 tokens), for media work after the core.",
       "annotations": {
+        "title": "Load iLang",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -44,8 +45,9 @@
     },
     {
       "name": "ilang_runtime_lite",
-      "description": "Load the syntax and vocabulary of iLang alone (verbs, aliases, modifiers, entities, declaration forms, error codes), word for word from the canon, about a fifth of the runtime.",
+      "description": "Return iLang runtime lite: the two syntaxes, the verb table (88 verbs with their 13 Greek aliases), the 29 modifiers, the error codes, the declaration body forms, the registry of 33 declarations and the entity registry (25 entities), taken word for word from the canon's full runtime and checked against its sha256. About 19,000 characters, where ilang_runtime returns about 115,000. Enough to write iLang and check it with ilang_validate; the execution and judgment layers it leaves out are in ilang_runtime.",
       "annotations": {
+        "title": "Load iLang (syntax and vocabulary)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -54,8 +56,9 @@
     },
     {
       "name": "ilang_full",
-      "description": "Read a section of the full specification that the core runtime leaves out, by heading; with no heading, the list of headings.",
+      "description": "Return a section of the full specification that the core runtime leaves out, found by its heading (for example \"Declaration Grammar\" or \"Boundary Cases\"). With no heading it returns the list of headings with the size of each section; the whole full text (about 213,000 characters) is too large for one reply and stays the resource ilang://runtime/full.",
       "annotations": {
+        "title": "Read the full iLang text",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -64,8 +67,9 @@
     },
     {
       "name": "ilang_validate",
-      "description": "Check iLang text with the canon grammar and registry validator; an unknown modifier (E302) may come back with did_you_mean.",
+      "description": "Check iLang text with the canon grammar and registry validator. Returns error, warning and info counts and each finding with its line, code and message. An E302 finding (unknown modifier) may also carry did_you_mean, the registered modifier this server suggests for the key; the suggestion is added here and is not part of the canon validator's output.",
       "annotations": {
+        "title": "Validate iLang",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -74,8 +78,9 @@
     },
     {
       "name": "ilang_lookup",
-      "description": "Look up an iLang verb, modifier, entity or declaration by name, alias or meaning.",
+      "description": "Look up an iLang verb, modifier, entity, declaration, or a language-model agent failure and control term (hallucination, faithfulness, sycophancy, goal drift, specification gaming, reward hacking, rollback, AI control, scalable oversight, LLM-as-a-judge, process supervision, prompt injection, instruction hierarchy, corrigibility, Constitutional AI, Model Spec, AGENTS.md) by name, alias or meaning. Returns type, name, alias, category, meaning, values and source_url; a field term points at its section of the Field Vocabulary Map with the canon DOI. not_found=true when nothing matches.",
       "annotations": {
+        "title": "iLang dictionary lookup",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -84,8 +89,9 @@
     },
     {
       "name": "ilang_faq",
-      "description": "Return the published FAQ entry closest to a question about the iLang protocol.",
+      "description": "Return the published ilang.ai FAQ entries closest to a question about the protocol (what it is, MCP/A2A comparison, prompt compression, versions, judgment layer, SOUL, the Source Book, the Field Vocabulary Map of agent failure and control terms). Includes source_url.",
       "annotations": {
+        "title": "iLang FAQ",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -94,8 +100,9 @@
     },
     {
       "name": "ilang_soul",
-      "description": "Return SOUL 2.1, a judgment layer for an AI's default persona, as the published iLang file with version, date, DOI and sha256; form=iml for the IML 0.6 form.",
+      "description": "Return SOUL 2.1, the published iLang document that sets how an AI behaves by default: a judgment layer for its default persona. The text comes back as the file on ilang.ai/soul/ (about 2,000 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. It is meant for a person to add to their own AI's instructions. form=iml returns the IML 0.6 form instead.",
       "annotations": {
+        "title": "SOUL 2.1",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -104,8 +111,9 @@
     },
     {
       "name": "ilang_source_book",
-      "description": "Return Source Book 2.13, the engineering book every iLang engineering book is anchored to, as the published iLang file with version, date, DOI and sha256; form=iml for the IML 0.6 form.",
+      "description": "Return Source Book 2.13, the engineering book every iLang engineering book is anchored to: pasted into an agent app that has a shell, files and the web, and given a tutorial, the agent confirms the tutorial's numbers against official sources and writes BOOK.md, an English iLang book any agent can carry out. The text comes back as the file on ilang.ai/source-book/ (about 9,500 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. form=iml returns the IML 0.6 form instead.",
       "annotations": {
+        "title": "Source Book 2.13",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -114,8 +122,53 @@
     },
     {
       "name": "ilang_book_check",
-      "description": "Run the Source Book's two code checks on an engineering book: A1, the marker opens and closes it; A2, the canon grammar validator reports zero errors and warnings. For agents without a shell.",
+      "description": "Run the Source Book's two code checks on an engineering book: A1, the text opens and closes with the ::ILANG::v5.0::ENGINEERING_BOOK marker (exactly two such lines), and A2, the canon grammar validator reports zero errors and zero warnings (strict). Returns pass or fail per item with the validator's findings. For an agent that has no shell to run ilang_grammar_validator.py; same validator, same result.",
       "annotations": {
+        "title": "Check an engineering book",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ilang_mem_forever",
+      "description": "Return Mem-Forever 3.4, the memory layer of iLang: how an AI keeps what it learns with its owner, in a private Git repository the owner holds (template github.com/ilang-ai/Mem-Forever). The text comes back as the file on ilang.ai/memory/ (about 6,100 characters), followed by a JSON line with version, date, license, DOI, file url and the sha256 of the text served. form=iml returns the IML 0.6 form instead.",
+      "annotations": {
+        "title": "Mem-Forever 3.4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ilang_route",
+      "description": "Return ILANG-ROUTE 1.0, the routing book for a host that offers several models (WorkBuddy, DeepSeek Harness, Claude Code, Cursor): the agent reads the host's own model list with the price the host prints beside each model (WorkBuddy shows a multiplier such as 0.00x, 0.11x, 1.62x), sorts it lowest first, runs every step on the free or cheapest model, and moves one rung up only when another model fails the step (ILANG-AUDIT), the model refuses or errors; each attempt is written in one line with model and multiplier; hand-offs between models are iLang. About 3,700 characters, followed by a JSON line with version, date, license, file url and sha256.",
+      "annotations": {
+        "title": "Cheapest model first, climb on failure",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ilang_audit",
+      "description": "Return ILANG-AUDIT 1.0, the book for multi-party audit: the model that did a step never passes it; another model judges each RUBRIC item from the task, the RUBRIC and the output only, a third decides when they disagree on a step that cannot be rolled back, and every verdict is a JUDGE block in the record. About 2,600 characters, with the same JSON line.",
+      "annotations": {
+        "title": "Audit every step with another model",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ilang_video",
+      "description": "Return the engineering book 本机出片 1.3 (DSH-BENJI-CHUPIAN, in Chinese): from one sentence the agent installs the iLang Media Timeline engine (imt 0.3.2, pip, official sources only, asking first), writes the blueprint, passes the gate and renders a vertical short film on the user's own machine, every file sealed with its request and verdict. Written for the DeepSeek Harness kit; another host follows it with the canon validators from github.com/ilang-ai/ilang-spec. About 17,500 characters, with the same JSON line.",
+      "annotations": {
+        "title": "One sentence to a short video",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -130,11 +183,27 @@
   "prompts": [
     {
       "name": "ilang",
-      "description": "Put the official iLang runtime in the conversation."
+      "description": "Put the official iLang runtime in this conversation, verified against the canon. Nothing to paste."
     },
     {
       "name": "source_book",
-      "description": "Bring Source Book 2.13 into the conversation with a tutorial filled in; the host's own model writes BOOK.md and checks it with ilang_book_check."
+      "description": "Run Source Book 2.13 in this conversation: the published book comes in with your tutorial filled in; the model fetches, confirms the numbers, writes BOOK.md and checks it with ilang_book_check. The work runs on this conversation's own model and tools."
+    },
+    {
+      "name": "route",
+      "description": "Bring ILANG-ROUTE into this conversation: read the host's model list with its price scale, run each step on the free or cheapest model, climb one rung only after a failed attempt, write each attempt in one line; hand-offs between models are iLang."
+    },
+    {
+      "name": "audit",
+      "description": "Bring ILANG-AUDIT into this conversation: the model that did a step never passes it; another model judges each RUBRIC item; verdicts are JUDGE blocks."
+    },
+    {
+      "name": "video",
+      "description": "Bring the book 本机出片 1.3 into this conversation: install the iLang Media Timeline engine, write the blueprint, render a vertical short film on this machine from one sentence."
+    },
+    {
+      "name": "memory",
+      "description": "Bring Mem-Forever 3.4 into this conversation: the agent keeps what it learns with its owner in a private Git repository made from the template."
     }
   ],
   "resources": [
@@ -154,7 +223,19 @@
       "uri": "ilang://products/source-book"
     },
     {
-      "uri": "https://ilang.ai/ai/data.json"
+      "uri": "ilang://products/mem-forever"
+    },
+    {
+      "uri": "ilang://books/route"
+    },
+    {
+      "uri": "ilang://books/audit"
+    },
+    {
+      "uri": "ilang://books/video"
+    },
+    {
+      "uri": "https://mcp.ilang.ai/ai/data.json"
     }
   ]
 }

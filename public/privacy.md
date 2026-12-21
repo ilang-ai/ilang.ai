@@ -19,7 +19,7 @@ When you use interactive features such as the prompt structuring tool on ilang.a
 
 ## MCP server
 
-The iLang MCP server (https://mcp.ilang.ai/mcp, which also answers at https://ilang.ai/mcp) serves the iLang specification, its dictionary and FAQ, and two published iLang documents, and checks iLang text. It needs no account and no authentication, and sets no cookies.
+The iLang MCP server (https://mcp.ilang.ai/mcp, which also answers at https://ilang.ai/mcp) serves the iLang specification, its dictionary and FAQ, the published iLang documents and working books, and checks iLang text. It needs no account and no authentication, and sets no cookies.
 
 What it receives: the arguments of each call you or your AI make, namely the search term given to ilang_lookup or ilang_faq, the iLang text given to ilang_validate, the full text of an engineering book given to ilang_book_check, and the tutorial text or link given to the source_book prompt, along with the technical data every web request carries, such as your IP address.
 
