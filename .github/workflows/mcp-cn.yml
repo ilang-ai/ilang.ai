@@ -13,6 +13,8 @@ on:
       - 'public/ai/data.json'
       - 'public/soul/**'
       - 'public/source-book/**'
+      - 'public/memory/**'
+      - 'public/books/**'
       - 'public/playground/ilang-validator.js'
       - 'public/.well-known/mcp/server-card.json'
       - 'deploy/mcp-cn/**'
@@ -36,7 +38,7 @@ jobs:
           mkdir -p $B/site/functions $B/site/public/playground $B/site/public/.well-known/mcp
           cp functions/mcp.js functions/_lib.js functions/_pulse.js functions/_modifier-hints.js $B/site/functions/
           cp public/playground/ilang-validator.js $B/site/public/playground/
-          cp -r public/ai public/soul public/source-book $B/site/public/
+          cp -r public/ai public/soul public/source-book public/memory public/books $B/site/public/
           cp public/.well-known/mcp/server-card.json $B/site/public/.well-known/mcp/
           cp deploy/mcp-cn/server.mjs $B/
           echo "bundle: $(find $B -type f | wc -l) files"
