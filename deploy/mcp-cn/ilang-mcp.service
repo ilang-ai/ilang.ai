@@ -1,0 +1,23 @@
+[Unit]
+Description=iLang MCP server (mcp.ilang.cn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ilang
+Group=ilang
+WorkingDirectory=/opt/ilang-mcp
+Environment=PORT=8787
+Environment=ENTRY=mcp.ilang.cn
+Environment=PULSE_LOG=/var/lib/ilang-mcp/calls.jsonl
+EnvironmentFile=-/etc/ilang-mcp.env
+ExecStart=/opt/node/bin/node /opt/ilang-mcp/server.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ilang-mcp
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

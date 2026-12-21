@@ -1,0 +1,74 @@
+# Deploy the China node of the iLang MCP server (mcp.ilang.cn) from this repository.
+# Runs when the MCP server, the files it reads, or deploy/mcp-cn change on main; also by hand.
+name: Deploy mcp.ilang.cn
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'functions/mcp.js'
+      - 'functions/_lib.js'
+      - 'functions/_pulse.js'
+      - 'functions/_modifier-hints.js'
+      - 'public/ai/data.json'
+      - 'public/soul/**'
+      - 'public/source-book/**'
+      - 'public/playground/ilang-validator.js'
+      - 'public/.well-known/mcp/server-card.json'
+      - 'deploy/mcp-cn/**'
+      - '.github/workflows/mcp-cn.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: mcp-cn
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the bundle the node runs
+        run: |
+          set -e
+          B=bundle
+          mkdir -p $B/site/functions $B/site/public/playground $B/site/public/.well-known/mcp
+          cp functions/mcp.js functions/_lib.js functions/_pulse.js functions/_modifier-hints.js $B/site/functions/
+          cp public/playground/ilang-validator.js $B/site/public/playground/
+          cp -r public/ai public/soul public/source-book $B/site/public/
+          cp public/.well-known/mcp/server-card.json $B/site/public/.well-known/mcp/
+          cp deploy/mcp-cn/server.mjs $B/
+          echo "bundle: $(find $B -type f | wc -l) files"
+
+      - name: SSH key and host key
+        env:
+          KEY: ${{ secrets.MCP_CN_SSH_KEY }}
+          KNOWN: ${{ vars.MCP_CN_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/mcp_cn && chmod 600 ~/.ssh/mcp_cn
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+
+      - name: Copy the bundle and the page
+        env:
+          HOST: ${{ vars.MCP_CN_HOST }}
+        run: |
+          set -e
+          RS="ssh -i $HOME/.ssh/mcp_cn -o StrictHostKeyChecking=yes"
+          rsync -az --delete -e "$RS" bundle/site/ deploy@$HOST:/opt/ilang-mcp/site/
+          rsync -az -e "$RS" bundle/server.mjs deploy@$HOST:/opt/ilang-mcp/server.mjs
+          rsync -az --delete -e "$RS" deploy/mcp-cn/page/ deploy@$HOST:/var/www/mcp.ilang.cn/
+          $RS deploy@$HOST 'sudo -n systemctl restart ilang-mcp && sleep 1 && sudo -n systemctl is-active ilang-mcp'
+
+      - name: Check the node answers like the global server
+        run: |
+          set -e
+          sleep 3
+          curl -fsS https://mcp.ilang.cn/healthz
+          body='{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+          cn=$(curl -fsS -X POST https://mcp.ilang.cn/mcp -H 'Content-Type: application/json' -H 'User-Agent: github-actions mcp-cn deploy check' -d "$body" | python3 -c 'import sys,json;print(json.dumps(json.load(sys.stdin)["result"]["tools"],sort_keys=True))' | sha256sum | cut -c1-16)
+          ai=$(curl -fsS -X POST https://mcp.ilang.ai/mcp -H 'Content-Type: application/json' -H 'User-Agent: github-actions mcp-cn deploy check' -d "$body" | python3 -c 'import sys,json;print(json.dumps(json.load(sys.stdin)["result"]["tools"],sort_keys=True))' | sha256sum | cut -c1-16)
+          echo "tools sha cn=$cn ai=$ai"
+          test "$cn" = "$ai"
+          curl -fsS -o /dev/null -w 'page %{http_code} %{content_type}\n' -H 'Accept: text/html' https://mcp.ilang.cn/
