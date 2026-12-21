@@ -3,7 +3,8 @@
 //   1. functions/_pulse-base.json: what Cloudflare recorded at each door before that door counted for itself (the gateway from
 //      2026-11-01, the other two from 2026-11-20, to their cutovers on 2026-12-20), pulled once and kept as a file.
 //   2. The rows the doors write since (functions/_pulse.js here, pulse.mjs in the two Workers) in Workers Analytics Engine, which
-//      keeps 90 days; finished days are added to a running total in KV (PULSE_KV, key "cum"), so the total outlives the rows.
+//      keeps 90 days; finished days are added to a running total and a per-day table in KV (PULSE_KV, key "ledger"), so the
+//      total and the daily series outlive the rows.
 // total = the doors' bases + finished days since the cutover + today so far. /api/pulse serves it as JSON, /api/pulse-badge as an SVG,
 // /pulse/ as the board; all cached in ten-minute buckets.
 import base from './_pulse-base.json';
@@ -56,16 +57,24 @@ async function distincts(env, fromDay, toDay) {
   Object.keys(DIMS).forEach((d, x) => { out.by[d] = {}; addInto(out.by[d], dims[x], 'k', 'agents'); });
   return out;
 }
+async function perDay(env, fromDay, toDay) {
+  // calls per day, for timestamp in [fromDay, toDay)
+  const list = await sql(env, "SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, SUM(_sample_interval) AS calls FROM " + DATASET +
+    ' WHERE timestamp >= ' + at(fromDay) + ' AND timestamp < ' + at(toDay) + ' GROUP BY d ORDER BY d');
+  const out = {}; for (const r of list) out[String(r.d).slice(0, 10)] = n(r.calls); return out;
+}
 async function ledger(env, today) {
   const yesterday = addDays(today, -1);
   let L = null;
   try { L = env.PULSE_KV ? await env.PULSE_KV.get('ledger', 'json') : null; } catch (e) { L = null; }
-  if (!L || !L.through) L = { through: addDays(SINCE, -1), total: 0, calls: { client: {}, tool: {}, entry: {}, method: {}, door: {} }, months: {} };
+  if (!L || !L.through) L = { through: addDays(SINCE, -1), total: 0, calls: { client: {}, tool: {}, entry: {}, method: {}, door: {} }, months: {}, days: {} };
   for (const d of Object.keys(DIMS)) if (!L.calls[d]) L.calls[d] = {};
   let changed = false;
+  if (!L.days) { L.days = L.through >= SINCE ? await perDay(env, SINCE, addDays(L.through, 1)) : {}; changed = true; }
   if (L.through < yesterday) {
     const add = await sums(env, addDays(L.through, 1), today);
     L.total += add.total;
+    Object.assign(L.days, await perDay(env, addDays(L.through, 1), today));
     for (const d of Object.keys(DIMS)) for (const k of Object.keys(add.calls[d])) L.calls[d][k] = (L.calls[d][k] || 0) + add.calls[d][k];
     L.through = yesterday; changed = true;
   }
@@ -88,7 +97,7 @@ async function ledger(env, today) {
   const agentsTotal = Object.keys(L.months).reduce((a, m) => a + n(L.months[m].agents), 0) + cur.agents;
   const table = (d) => Object.keys(calls[d]).map((k) => ({ [d]: k, calls: calls[d][k], agents: agents[d][k] || 0 })).sort((a, b) => b.calls - a.calls);
   const byDoor = {}; for (const k of Object.keys(calls.door)) byDoor[doorKey(k)] = (byDoor[doorKey(k)] || 0) + calls.door[k];
-  return { since_total: L.total + live.total, through: L.through, today_calls: live.total, months: Object.keys(L.months).length + 1, by_door: byDoor,
+  return { since_total: L.total + live.total, through: L.through, days: L.days, today_calls: live.total, months: Object.keys(L.months).length + 1, by_door: byDoor,
     agents_total: agentsTotal, clients_total: Object.keys(calls.client).length, agents_month: cur.agents,
     by_client: table('client').slice(0, 60), by_tool: table('tool').filter((r) => r.tool && !r.tool.startsWith('/') && r.tool !== '(none)').slice(0, 60), by_entry: table('entry').slice(0, 20), by_method: table('method').slice(0, 40) };
 }
@@ -112,7 +121,8 @@ export async function pulseData(env) {
     // the daily series for the chart: what Cloudflare recorded at the doors before the cutover day, the doors' own rows from it
     const hist = {};
     for (const d of base.doors) for (const r of d.by_day) if (r.day < SINCE) hist[r.day] = (hist[r.day] || 0) + r.calls;
-    const series = Object.keys(hist).sort().map((day) => ({ day, calls: hist[day], source: 'cloudflare' })).concat(daily.filter((r) => r.day >= SINCE));
+    const kept = Object.keys(led.days || {}).sort().map((day) => ({ day, calls: led.days[day], source: 'server' }));
+    const series = Object.keys(hist).sort().map((day) => ({ day, calls: hist[day], source: 'cloudflare' })).concat(kept, daily.filter((r) => r.day > led.through));
     let peak = { day: null, calls: 0 };
     for (const r of series) if (r.calls > peak.calls) peak = { day: r.day, calls: r.calls };
     const from30 = addDays(today, -29);
