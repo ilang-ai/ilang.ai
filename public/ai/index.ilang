@@ -6,7 +6,7 @@
 ::STATE{@FAQ, url:https://ilang.ai/api/agent/faq, method:GET, param:q, auth:none}
 ::STATE{@OPENAPI, url:https://ilang.ai/openapi.json}
 ::STATE{@CATALOG, url:https://ilang.ai/.well-known/api-catalog, fmt:linkset}
-::STATE{@MCP, url:https://mcp.ilang.ai/mcp, transport:streamable_http, card:https://ilang.ai/.well-known/mcp/server-card.json, auth:none}
+::STATE{@MCP, url:https://mcp.ilang.ai/mcp, cn:https://mcp.ilang.cn/mcp, transport:streamable_http, card:https://ilang.ai/.well-known/mcp/server-card.json, auth:none}
 ::STATE{@SKILLS, url:https://ilang.ai/.well-known/agent-skills/index.json}
 ::STATE{@SOUL, url:https://ilang.ai/soul/SOUL.ilang.md, iml:https://ilang.ai/soul/SOUL.iml, version:2.1, doi:10.5281/zenodo.24641900, auth:none}
 ::STATE{@SOURCE_BOOK, url:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.ilang.md, iml:https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.13-2026-12-17.iml, version:2.13, doi:10.5281/zenodo.25317249, auth:none}

@@ -101,7 +101,7 @@
     var tables = {}; $$('[data-pulse-table]', box).forEach(function(t){ tables[t.getAttribute('data-pulse-table')] = t.tBodies[0]; });
     var stamp = $('[data-pulse-stamp]', box), chart = $('[data-pulse-chart]', box), rateWrap = $('[data-pulse-rate]', box);
     var genesis = Date.parse(box.getAttribute('data-genesis') + 'T00:00:00Z');
-    var T = { none: '(none)', empty: 'Nothing counted yet.', updated: 'Updated ', utc: ' UTC', peak: 'peak ', doors: { mcp: 'The protocol server', 'dsh-mcp': 'The DSH MCP', runtime: 'The runtime files' } };
+    var T = { none: '(none)', empty: 'Nothing counted yet.', updated: 'Updated ', utc: ' UTC', peak: 'peak ', doors: { mcp: 'The protocol server', 'dsh-mcp': 'The DSH MCP', runtime: 'The runtime files', 'cn-mcp': 'The China node' } };
     function fmt(v){ return isFinite(Number(v)) ? Number(v).toLocaleString('en-US') : '·'; }
     function put(k, v){ var el = fields[k]; if (el && v != null && isFinite(v)) el.textContent = fmt(v); }
     function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

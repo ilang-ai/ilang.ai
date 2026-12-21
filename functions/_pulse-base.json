@@ -493,6 +493,18 @@
     }
    ],
    "note": "Every request for a runtime bundle, from the loader, the copy buttons and anything else, before the Worker began counting for itself at 07:00Z. Cloudflare keeps 30 days, so the series starts 2026-11-20; the Worker is older."
+  },
+  {
+   "door": "cn-mcp",
+   "name": "the China node",
+   "hosts": [
+    "mcp.ilang.cn"
+   ],
+   "source": "none: the node counts for itself from its first day, 2026-12-21; no Cloudflare history",
+   "from": "2026-12-21T06:40:00Z",
+   "until": "2026-12-21T06:40:00Z",
+   "requests": 0,
+   "by_day": []
   }
  ]
 }

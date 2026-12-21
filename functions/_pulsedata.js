@@ -1,4 +1,4 @@
-// The live count of iLang's use at its three doors: the protocol server (mcp.ilang.ai, ilang.ai/mcp), the DSH MCP and site
+// The live count of iLang's use at its four doors: the protocol server (mcp.ilang.ai, ilang.ai/mcp), the DSH MCP and site, the runtime files, and since 2026-12-21 the China node (mcp.ilang.cn, door cn-mcp, same server on a machine in Guangzhou);
 // (dsh.ilang.guide) and the runtime files (runtime.ilang.app). Two sources, one ledger:
 //   1. functions/_pulse-base.json: what Cloudflare recorded at each door before that door counted for itself (the gateway from
 //      2026-11-01, the other two from 2026-11-20, to their cutovers on 2026-12-20), pulled once and kept as a file.
