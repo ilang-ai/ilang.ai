@@ -1,0 +1,87 @@
+# Keep the book 本机出片 (DSH-BENJI-CHUPIAN), served by the MCP tool ilang_video, equal to the copy released in
+# adsorgcn/DeepSeekHarness. Once a day and by hand: fetch BOOK.md from DeepSeekHarness main; if it differs from
+# the pinned copy, check it (two ENGINEERING_BOOK markers, strict validator with zero errors and zero warnings)
+# and rewrite the four places that name it (see .github/sync_video_book.mjs), commit, push, wait for the global
+# server to serve the new file, then redeploy mcp.ilang.cn so both nodes answer the same. A book that fails the
+# check changes nothing here; an issue is opened instead.
+name: Follow the video book from DeepSeekHarness
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: sync-video-book
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compare with DeepSeekHarness main and patch when it moved
+        id: sync
+        run: |
+          set +e
+          node .github/sync_video_book.mjs
+          code=$?
+          set -e
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != "0" ] && [ "$code" != "2" ]; then exit "$code"; fi
+
+      - name: Commit and push the new book
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.sync.outputs.version }}
+          DATE: ${{ steps.sync.outputs.date }}
+          FILE: ${{ steps.sync.outputs.file }}
+          ENGINE: ${{ steps.sync.outputs.engine }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/books/video functions/mcp.js public/.well-known/mcp/server-card.json
+          git commit -m "ilang_video follows DeepSeekHarness: 本机出片 $VERSION ($DATE)" \
+            -m "Pinned copy $FILE taken from adsorgcn/DeepSeekHarness main (.dsh/books/benji-chupian/BOOK.md) after the strict check passed; engine $ENGINE. Version, date and engine come from the book's own header. Written by .github/workflows/sync-video-book.yml."
+          git push origin HEAD:main
+          echo "本机出片 $VERSION ($DATE) committed: $FILE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Wait until mcp.ilang.ai serves the new file, then redeploy mcp.ilang.cn
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.sync.outputs.file }}
+        run: |
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://ilang.ai$FILE")
+            if [ "$code" = "200" ]; then echo "ilang.ai serves $FILE"; break; fi
+            echo "ilang.ai$FILE -> $code, waiting ($i/40)"; sleep 15
+          done
+          if [ "$code" != "200" ]; then echo "ilang.ai did not serve $FILE within 10 minutes; mcp.ilang.cn not redeployed" >&2; exit 1; fi
+          gh workflow run mcp-cn.yml --ref main
+          echo "mcp.ilang.cn redeploy dispatched" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue when the new book fails the check
+        if: steps.sync.outputs.blocked == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REASON: ${{ steps.sync.outputs.blocked_reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="ilang_video: DeepSeekHarness BOOK.md fails the strict check, pinned copy not moved"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          body="DeepSeekHarness main has a new .dsh/books/benji-chupian/BOOK.md but it does not pass the check ilang_book_check runs ($REASON). The pinned copy under public/books/video/ was left as it is. Findings are in the run log: $RUN_URL"
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          echo "blocked: $REASON" >> "$GITHUB_STEP_SUMMARY"
+          exit 2
