@@ -2,20 +2,20 @@
 
 Source: https://ilang.ai/research/opensource/repositories/ (this page, HTML). Author: iLang Inc.. Date: 2026-09-21.
 
-Every public repository of iLang Inc., each archived on Zenodo with a concept DOI that resolves to all versions. Nineteen repositories, all MIT, as of 21 December 2026.
+Every public repository of iLang Inc., each archived on Zenodo with a concept DOI that resolves to all versions. Nineteen repositories, all MIT, as of 23 December 2026.
 
 
 ##### Why this page exists
 
 A repository can be rewritten; an archived release cannot. Every public repository below is archived on Zenodo, and each release since 21 September 2026 is archived automatically: a version bump in the repository's `CITATION.cff` tags the release, and the archive and its DOI follow from the release event. The **concept DOI** in the table resolves to all versions of that work, so it stays correct as the code moves.
 
-All nineteen are MIT licensed. Versions are as of 21 December 2026.
+All nineteen are MIT licensed. Versions are as of 23 December 2026.
 
 ##### The protocol
 
 | Work | What it is | Version | Concept DOI |
 |---|---|---|---|
-| [ilang-spec](https://github.com/ilang-ai/ilang-spec) | The iLang canon: 88 verbs, two syntaxes, the v5.0 judgment layer | 5.2.7 | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452) |
+| [ilang-spec](https://github.com/ilang-ai/ilang-spec) | The iLang canon: 88 verbs, two syntaxes, the v5.0 judgment layer | 5.2.8 | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452) |
 | [ilang-dict](https://github.com/ilang-ai/ilang-dict) | The complete vocabulary: verbs, modifiers, entities, declarations, plus a machine-readable table | 2.3.3 | [10.5281/zenodo.22865123](https://doi.org/10.5281/zenodo.22865123) |
 | [iml-protocol](https://github.com/ilang-ai/iml-protocol) | [The machine layer](/protocol/machine-layer/): fixed-width codes for the declaration set. Experimental | 0.6.2 | [10.5281/zenodo.22823285](https://doi.org/10.5281/zenodo.22823285) |
 | [ilang](https://github.com/ilang-ai/ilang) | The loader: gives any model the official iLang runtime, sha256-verified and cached. `pip install ilang-protocol` or `npm install ilang-protocol` | 1.1.6 | [10.5281/zenodo.22899027](https://doi.org/10.5281/zenodo.22899027) |
