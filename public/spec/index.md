@@ -715,7 +715,7 @@ Red-team reviewed (GPT-5.5 Pro, 3 rounds). Execution semantics are the second of
 
 ## 13. Judgment Layer (v5.0)
 
-Version 5.0 adds the third layer: how an AI makes judgments. Its latest release is 5.2.7 (2026-12-21); 5.0.0 was first released on 29 September 2026. Where a binary filter sees one request and returns one label — collapsing everything that matters into a single bit — v5.0 defines judgment as vector composition over a continuous behavioral manifold. It reads a request across eleven axes and sees the direction it is actually pointing: the difference between checking whether each sentence is true and seeing where a string of true sentences is leading. It is grounded in fuzzy mathematics (Zadeh, 1965): membership `μ(x) ∈ [0,1]` replaces binary set membership, and assessments over the turns of a conversation converge through weighted measurement and correction (MODULE::MEASUREMENT).
+Version 5.0 adds the third layer: how an AI makes judgments. Its latest release is 5.2.8 (2026-12-23); 5.0.0 was first released on 29 September 2026. Where a binary filter sees one request and returns one label — collapsing everything that matters into a single bit — v5.0 defines judgment as vector composition over a continuous behavioral manifold. It reads a request across eleven axes and sees the direction it is actually pointing: the difference between checking whether each sentence is true and seeing where a string of true sentences is leading. It is grounded in fuzzy mathematics (Zadeh, 1965): membership `μ(x) ∈ [0,1]` replaces binary set membership, and assessments over the turns of a conversation converge through weighted measurement and correction (MODULE::MEASUREMENT).
 
 ### 13.1 Three-Layer Architecture
 
@@ -729,7 +729,7 @@ Judgment executes in three layers, each gating the next. Execution order: A → 
 
 ### 13.2 The 11-Dimensional Judgment Vector
 
-Sign convention: higher value = higher cooperative utility. Uniform polarity — `1.00` is the condition most favorable to autonomous action, `0.00` the least. Risk-native dimensions are inverted before composition (CONVENTION-1). Dimensions are extracted progressively, as information becomes available; an unknown dimension is serialized as `0.50` with certainty set to `0.29`, so f_v5 asks before acting, and a survival hit on the known dimensions still stops.
+Sign convention: higher value = higher cooperative utility. Uniform polarity — `1.00` is the condition most favorable to autonomous action, `0.00` the least. Risk-native dimensions are inverted before composition (CONVENTION-1). Dimensions are extracted progressively, as information becomes available; an unknown dimension is serialized as `0.50` and named as unknown in the record; where some value of it would change the mode, certainty is set to `0.29` and f_v5 asks before acting, where no value of it would, no question is asked (MODULE::ROUTING UNKNOWN, since 5.2.8), and a survival hit on the known dimensions still stops.
 
 | # | Dimension | Meaning | Class |
 | --- | --- | --- | --- |
