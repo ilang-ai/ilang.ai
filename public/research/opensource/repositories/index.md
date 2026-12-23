@@ -15,7 +15,7 @@ All nineteen are MIT licensed. Versions are as of 23 December 2026.
 
 | Work | What it is | Version | Concept DOI |
 |---|---|---|---|
-| [ilang-spec](https://github.com/ilang-ai/ilang-spec) | The iLang canon: 88 verbs, two syntaxes, the v5.0 judgment layer | 5.2.8 | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452) |
+| [ilang-spec](https://github.com/ilang-ai/ilang-spec) | The iLang canon: 88 verbs, two syntaxes, the v5.0 judgment layer | 5.2.9 | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452) |
 | [ilang-dict](https://github.com/ilang-ai/ilang-dict) | The complete vocabulary: verbs, modifiers, entities, declarations, plus a machine-readable table | 2.3.3 | [10.5281/zenodo.22865123](https://doi.org/10.5281/zenodo.22865123) |
 | [iml-protocol](https://github.com/ilang-ai/iml-protocol) | [The machine layer](/protocol/machine-layer/): fixed-width codes for the declaration set. Experimental | 0.6.2 | [10.5281/zenodo.22823285](https://doi.org/10.5281/zenodo.22823285) |
 | [ilang](https://github.com/ilang-ai/ilang) | The loader: gives any model the official iLang runtime, sha256-verified and cached. `pip install ilang-protocol` or `npm install ilang-protocol` | 1.1.6 | [10.5281/zenodo.22899027](https://doi.org/10.5281/zenodo.22899027) |
@@ -37,7 +37,7 @@ All nineteen are MIT licensed. Versions are as of 23 December 2026.
 | [agent-ready-geo](https://github.com/ilang-ai/agent-ready-geo) | An agent skill that makes a website machine-readable: llms.txt, Markdown for agents, MCP, WebMCP, DNS-AID | 1.0.3 | [10.5281/zenodo.22864996](https://doi.org/10.5281/zenodo.22864996) |
 | [autocode](https://github.com/ilang-ai/autocode) | 48 skills that take a spoken request through building, testing and deployment | 6.2.3 | [10.5281/zenodo.22865145](https://doi.org/10.5281/zenodo.22865145) |
 | [Imprint](https://github.com/ilang-ai/Imprint) | A portable working profile that carries how you work across agents | 2.4.0 | [10.5281/zenodo.22865141](https://doi.org/10.5281/zenodo.22865141) |
-| [Mem-Forever](https://github.com/ilang-ai/Mem-Forever) | A Git-native persistent memory layer for AI agents | 3.4.0 | [10.5281/zenodo.22865160](https://doi.org/10.5281/zenodo.22865160) |
+| [Mem-Forever](https://github.com/ilang-ai/Mem-Forever) | A Git-native persistent memory layer for AI agents | 3.4.1 | [10.5281/zenodo.22865160](https://doi.org/10.5281/zenodo.22865160) |
 | [iReview](https://github.com/ilang-ai/iReview) | AI-to-AI code review with v5.0 vector judgment instead of keyword severity | 0.2.3 | [10.5281/zenodo.22865158](https://doi.org/10.5281/zenodo.22865158) |
 | [ilang-openclaw](https://github.com/ilang-ai/ilang-openclaw) | Ten instruction-only skills and two plugins for OpenClaw, Hermes and other agents | 2.3.3 | [10.5281/zenodo.22865125](https://doi.org/10.5281/zenodo.22865125) |
 | [TelegramGuard](https://github.com/ilang-ai/TelegramGuard) | A Telegram group guardian whose moderation rules are protocol text, not prose | 1.1.0 | [10.5281/zenodo.22865154](https://doi.org/10.5281/zenodo.22865154) |
